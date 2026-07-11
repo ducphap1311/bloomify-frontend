@@ -1,10 +1,10 @@
 // components
-import AccountMenu from "../../components/AccountMenu";
-import HeaderLogo from "../../components/HeaderLogo";
-import ThemeSwitch from "../../components/ThemeSwitch";
-import VideoSearchInput from "../../components/VideoSearchInput";
+import AccountMenu from "./components/AccountMenu";
+import HeaderLogo from "./components/HeaderLogo";
+import ThemeSwitch from "./components/ThemeSwitch";
+import VideoSearchInput from "./components/VideoSearchInput";
 
-const HomeHeader = () => {
+const Header = () => {
   return (
     <header className="bg-background flex h-[72] items-center gap-4 border-b px-16">
       <div className="flex flex-1 items-center">
@@ -21,4 +21,4 @@ const HomeHeader = () => {
   );
 };
 
-export default HomeHeader;
+export default Header;

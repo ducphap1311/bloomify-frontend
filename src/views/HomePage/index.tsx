@@ -1,11 +1,5 @@
-import HomeHeader from "./mains/HomeHeader";
-
 const HomePage = () => {
-  return (
-    <>
-      <HomeHeader />
-    </>
-  );
+  return <>Home page</>;
 };
 
 export default HomePage;
