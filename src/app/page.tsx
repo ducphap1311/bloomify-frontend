@@ -1,3 +1,6 @@
-export default function Home() {
-  return <div>Hello world</div>;
-}
+// components
+import HomePage from "@/views/HomePage";
+
+const Home = () => <HomePage />;
+
+export default Home;
