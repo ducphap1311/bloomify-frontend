@@ -125,3 +125,16 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes bubble {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

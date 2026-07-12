@@ -1,19 +1,19 @@
 // components
-import AccountMenu from "./components/AccountMenu";
-import HeaderLogo from "./components/HeaderLogo";
-import ThemeSwitch from "./components/ThemeSwitch";
-import VideoSearchInput from "./components/VideoSearchInput";
+import AccountMenu from "./mains/AccountMenu";
+import HeaderLogo from "./mains/HeaderLogo";
+import ThemeSwitch from "./mains/ThemeSwitch";
+import VideoSearch from "./mains/VideoSearch";
 
 const Header = () => {
   return (
     <header className="bg-background flex h-[72] items-center gap-4 border-b px-16">
-      <div className="flex flex-1 items-center">
+      <div className="flex items-center">
         <HeaderLogo />
       </div>
       <div className="flex flex-1 justify-center">
-        <VideoSearchInput />
+        <VideoSearch />
       </div>
-      <div className="flex flex-1 items-center justify-end gap-10">
+      <div className="flex items-center justify-end gap-10">
         <ThemeSwitch />
         <AccountMenu />
       </div>
