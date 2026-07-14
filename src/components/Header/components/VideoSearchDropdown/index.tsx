@@ -22,7 +22,7 @@ const VideoSearchDropdown = ({
 }) => {
   const debouncedVideoSearchInput = useDebounce(videoSearchInput, 400);
   const { data: videos, isFetching } = useSearchVideos(
-    debouncedVideoSearchInput
+    debouncedVideoSearchInput.toLowerCase().trim()
   );
 
   const isSearching = debouncedVideoSearchInput.trim().length > 0;

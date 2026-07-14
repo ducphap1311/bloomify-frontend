@@ -1,3 +1,5 @@
+// libs
+import Image from "next/image";
 // components
 import { CommandItem } from "@/components/ui/command";
 // types
@@ -17,9 +19,11 @@ const VideoItem = ({
       onSelect={() => handleSelect(video.title)}
       className="flex cursor-pointer items-center gap-3"
     >
-      <img
+      <Image
         src={video.thumbnail}
         alt={video.title}
+        width={80}
+        height={80}
         className="size-10 shrink-0 rounded-full object-cover"
       />
       <div className="flex min-w-0 flex-col">
