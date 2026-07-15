@@ -1,8 +1,11 @@
+"use client";
 // libs
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 // types
 import type { SetState } from "@/types/common";
-import { IVideo } from "@/types/Header";
+import type { IVideo } from "@/types/Header";
+// others
+import { PLAYER_ELEMENT_ID } from "@/constants/common";
 
 interface PlayerContextValue {
   currentTrack: IVideo | null;
@@ -13,6 +16,32 @@ const PlayerContext = createContext<PlayerContextValue | null>(null);
 
 export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentTrack, setCurrentTrack] = useState<IVideo | null>(null);
+  const playerRef = useRef<YT.Player | null>(null);
+
+  useEffect(() => {
+    const createPlayer = () => {
+      playerRef.current = new window.YT.Player(PLAYER_ELEMENT_ID, {
+        height: "270",
+        width: "480",
+        playerVars: {
+          playsinline: 1,
+          controls: 0,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: () => console.log("Youtube player ready")
+        }
+      });
+    };
+
+    if (window.YT?.Player) createPlayer();
+    else window.onYouTubeIframeAPIReady = createPlayer;
+
+    return () => {
+      playerRef.current?.destroy();
+      playerRef.current = null;
+    };
+  }, []);
 
   return (
     <PlayerContext.Provider value={{ currentTrack, setCurrentTrack }}>

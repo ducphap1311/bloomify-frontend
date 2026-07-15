@@ -8,6 +8,7 @@ import Providers from "./providers";
 import Player from "@/components/Player";
 // others
 import "./globals.css";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,10 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Player />
         </Providers>
+        <Script
+          src="https://www.youtube.com/iframe_api"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
