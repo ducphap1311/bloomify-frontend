@@ -4,6 +4,8 @@ import Image from "next/image";
 import { CommandItem } from "@/components/ui/command";
 // types
 import type { IVideo } from "@/types/Header";
+// hooks
+import { usePlayer } from "@/contexts/PlayerProvider";
 
 const VideoItem = ({
   video,
@@ -12,11 +14,16 @@ const VideoItem = ({
   video: IVideo;
   handleSelect: (value: string) => void;
 }) => {
+  const { setCurrentTrack } = usePlayer();
+
   return (
     <CommandItem
-      key={video.videoId}
-      value={video.videoId}
-      onSelect={() => handleSelect(video.title)}
+      key={video.id}
+      value={video.id}
+      onSelect={() => {
+        setCurrentTrack(video);
+        handleSelect(video.title);
+      }}
       className="flex cursor-pointer items-center gap-3"
     >
       <Image

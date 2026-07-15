@@ -9,7 +9,7 @@ const AccountMenu = () => {
     >
       <span className="bg-muted size-8 rounded-full" />
       <span className="pr-1 text-base font-medium text-gray-800">
-        Ho Duc Phap
+        Bông hay dỗi
       </span>
     </button>
   );

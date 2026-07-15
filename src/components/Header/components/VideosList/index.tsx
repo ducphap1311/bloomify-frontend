@@ -14,7 +14,7 @@ const VideoList = ({
   return (
     <CommandGroup>
       {videos.map((video) => (
-        <VideoItem {...{ video, handleSelect }} key={video.videoId} />
+        <VideoItem {...{ video, handleSelect }} key={video.id} />
       ))}
     </CommandGroup>
   );
