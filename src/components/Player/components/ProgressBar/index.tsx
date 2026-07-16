@@ -1,33 +1,37 @@
 "use client";
 // libs
 import { Slider } from "@/components/ui/slider";
-import { useState } from "react";
+// hooks
+import { usePlayer } from "@/contexts/PlayerProvider";
 
-const DURATION = 252;
 const formatTime = (seconds: number) => {
-  const m = Math.floor(seconds / 60);
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
   const s = Math.floor(seconds % 60);
 
+  if (h > 0) {
+    return `${h}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+  }
   return `${m}:${s.toString().padStart(2, "0")}`;
 };
 
 const ProgressBar = () => {
-  const [current, setCurrent] = useState<number>(83);
+  const { currentTime, duration, seek } = usePlayer();
 
   return (
     <div className="flex w-full items-center gap-2">
       <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">
-        {formatTime(current)}
+        {formatTime(currentTime)}
       </span>
       <Slider
-        value={current}
-        onValueChange={(value) => setCurrent(value as number)}
+        value={currentTime}
+        onValueChange={(value) => seek(value as number)}
         min={0}
-        max={DURATION}
+        max={duration || 1}
         className="flex-1"
       />
       <span className="text-muted-foreground w-10 text-xs tabular-nums">
-        {formatTime(DURATION)}
+        {formatTime(duration)}
       </span>
     </div>
   );

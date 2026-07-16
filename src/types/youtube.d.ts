@@ -29,6 +29,8 @@ declare global {
       pauseVideo(): void;
       seekTo(seconds: number, allowSeekAhead?: boolean): void;
       setVolume(volume: number): void;
+      getDuration(): number;
+      getCurrentTime(): number;
     }
 
     enum PlayerState {

@@ -18,6 +18,9 @@ interface PlayerContextValue {
   toggleRepeat: () => void;
   volume: number;
   changeVolume: (value: number) => void;
+  currentTime: number;
+  duration: number;
+  seek: (seconds: number) => void;
 }
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -30,12 +33,38 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const [isPlayerRepeat, setIsPlayerRepeat] = useState<boolean>(false);
   const isRepeatPlayerRef = useRef(isPlayerRepeat);
   const [volume, setVolume] = useState<number>(75);
+  const [currentTime, setCurrentTime] = useState<number>(0);
+  const [duration, setDuration] = useState<number>(0);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const id = setInterval(() => {
+      const player = playerRef.current;
+      if (!player) return;
+
+      const time = player.getCurrentTime();
+      const total = player.getDuration();
+
+      setCurrentTime(Number.isFinite(time) ? time : 0);
+      setDuration(Number.isFinite(total) ? total : 0);
+    }, 500);
+
+    return () => clearInterval(id);
+  }, [isPlaying]);
+
+  const seek = (seconds: number) => {
+    if (!Number.isFinite(seconds)) return;
+
+    playerRef.current?.seekTo(seconds, true);
+    setCurrentTime(seconds);
+  };
 
   useEffect(() => {
     const createPlayer = () => {
       playerRef.current = new window.YT.Player(PLAYER_ELEMENT_ID, {
-        height: "270",
-        width: "480",
+        height: "100%",
+        width: "100%",
         playerVars: {
           playsinline: 1,
           controls: 0,
@@ -108,7 +137,10 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
         isPlayerRepeat,
         toggleRepeat,
         volume,
-        changeVolume
+        changeVolume,
+        currentTime,
+        duration,
+        seek
       }}
     >
       {children}
