@@ -5,11 +5,15 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { SetState } from "@/types/common";
 import type { IVideo } from "@/types/Header";
 // others
-import { PLAYER_ELEMENT_ID } from "@/constants/common";
+import CONSTANTS from "@/constants";
+
+const { PLAYER_ELEMENT_ID } = CONSTANTS;
 
 interface PlayerContextValue {
   currentTrack: IVideo | null;
   setCurrentTrack: SetState<IVideo | null>;
+  isPlaying: boolean;
+  togglePlay: () => void;
 }
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -17,6 +21,8 @@ const PlayerContext = createContext<PlayerContextValue | null>(null);
 export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentTrack, setCurrentTrack] = useState<IVideo | null>(null);
   const playerRef = useRef<YT.Player | null>(null);
+  const [isPlayerReady, setIsPlayerReady] = useState<boolean>(false);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
   useEffect(() => {
     const createPlayer = () => {
@@ -29,7 +35,14 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
           origin: window.location.origin
         },
         events: {
-          onReady: () => console.log("Youtube player ready")
+          onReady: () => {
+            console.log("Youtube player ready");
+            setIsPlayerReady(true);
+          },
+          onStateChange: (event) => {
+            console.log(event);
+            setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
+          }
         }
       });
     };
@@ -43,8 +56,27 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (isPlayerReady && currentTrack) {
+      playerRef.current?.loadVideoById(currentTrack.id);
+    }
+  }, [isPlayerReady, currentTrack]);
+
+  const togglePlay = () => {
+    const player = playerRef.current;
+    if (!player) return;
+
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      player.playVideo();
+    }
+  };
+
   return (
-    <PlayerContext.Provider value={{ currentTrack, setCurrentTrack }}>
+    <PlayerContext.Provider
+      value={{ currentTrack, setCurrentTrack, isPlaying, togglePlay }}
+    >
       {children}
     </PlayerContext.Provider>
   );

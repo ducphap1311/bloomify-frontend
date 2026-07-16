@@ -1,13 +1,15 @@
 "use client";
-import { useState } from "react";
+// libs
 import { Pause, Play } from "lucide-react";
+// hooks
+import { usePlayer } from "@/contexts/PlayerProvider";
 
 const PlayBackButton = () => {
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const { isPlaying, togglePlay } = usePlayer();
 
   return (
     <button
-      onClick={() => setIsPlaying((prev) => !prev)}
+      onClick={togglePlay}
       className="bg-primary text-primary-foreground hover:bg-primary/90 flex size-9 cursor-pointer items-center justify-center rounded-full transition hover:scale-105 active:scale-95"
     >
       {isPlaying ? (

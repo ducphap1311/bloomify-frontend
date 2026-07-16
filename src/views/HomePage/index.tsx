@@ -1,5 +1,7 @@
 // others
-import { PLAYER_ELEMENT_ID } from "@/constants/common";
+import CONSTANTS from "@/constants";
+
+const { PLAYER_ELEMENT_ID } = CONSTANTS;
 
 const HomePage = () => {
   return (
