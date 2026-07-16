@@ -14,6 +14,10 @@ interface PlayerContextValue {
   setCurrentTrack: SetState<IVideo | null>;
   isPlaying: boolean;
   togglePlay: () => void;
+  isPlayerRepeat: boolean;
+  toggleRepeat: () => void;
+  volume: number;
+  changeVolume: (value: number) => void;
 }
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -23,6 +27,9 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const playerRef = useRef<YT.Player | null>(null);
   const [isPlayerReady, setIsPlayerReady] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isPlayerRepeat, setIsPlayerRepeat] = useState<boolean>(false);
+  const isRepeatPlayerRef = useRef(isPlayerRepeat);
+  const [volume, setVolume] = useState<number>(75);
 
   useEffect(() => {
     const createPlayer = () => {
@@ -36,12 +43,19 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
         },
         events: {
           onReady: () => {
-            console.log("Youtube player ready");
             setIsPlayerReady(true);
+            playerRef.current?.setVolume(75);
           },
           onStateChange: (event) => {
-            console.log(event);
             setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
+
+            if (
+              event.data === window.YT.PlayerState.ENDED &&
+              isRepeatPlayerRef.current
+            ) {
+              event.target.seekTo(0);
+              event.target.playVideo();
+            }
           }
         }
       });
@@ -73,9 +87,29 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  useEffect(() => {
+    isRepeatPlayerRef.current = isPlayerRepeat;
+  }, [isPlayerRepeat]);
+
+  const toggleRepeat = () => setIsPlayerRepeat((prev) => !prev);
+
+  const changeVolume = (value: number) => {
+    playerRef.current?.setVolume(value);
+    setVolume(value);
+  };
+
   return (
     <PlayerContext.Provider
-      value={{ currentTrack, setCurrentTrack, isPlaying, togglePlay }}
+      value={{
+        currentTrack,
+        setCurrentTrack,
+        isPlaying,
+        togglePlay,
+        isPlayerRepeat,
+        toggleRepeat,
+        volume,
+        changeVolume
+      }}
     >
       {children}
     </PlayerContext.Provider>
