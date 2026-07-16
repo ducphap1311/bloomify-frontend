@@ -6,7 +6,7 @@ const { PLAYER_ELEMENT_ID } = CONSTANTS;
 const HomePage = () => {
   return (
     <div className="p-8">
-      <div className="mx-auto aspect-video w-full max-w-xl overflow-hidden rounded-xl bg-black">
+      <div className="pointer-events-none fixed top-0 left-[9999px] size-50 opacity-0">
         <div id={PLAYER_ELEMENT_ID} />
       </div>
     </div>
