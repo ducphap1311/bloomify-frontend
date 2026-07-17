@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Providers from "./providers";
 import Player from "@/components/Player";
+import Sidebar from "@/components/Sidebar";
 // others
 import "./globals.css";
 import Script from "next/script";
@@ -35,10 +36,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex h-screen flex-col overflow-hidden">
         <Providers>
           <Header />
-          <main className="flex-1">{children}</main>
+          <div className="flex min-h-0 flex-1">
+            <Sidebar />
+            <main className="flex-1 overflow-y-auto">{children}</main>
+          </div>
           <Player />
         </Providers>
         <Script
