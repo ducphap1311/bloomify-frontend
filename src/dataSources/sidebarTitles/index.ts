@@ -2,7 +2,7 @@
 import { Heart, Home, Library, Plus, Search } from "lucide-react";
 
 export const MAIN_NAV = [
-  { icon: Home, label: "Home", active: true },
+  { icon: Home, label: "Home" },
   { icon: Search, label: "Search" },
   { icon: Library, label: "Your Library" }
 ];

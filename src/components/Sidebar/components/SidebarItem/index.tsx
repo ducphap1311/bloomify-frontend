@@ -6,14 +6,17 @@ import { cn } from "@/lib/utils";
 const SidebarItem = ({
   icon: Icon,
   label,
-  active
+  active,
+  onClick
 }: {
   icon: LucideIcon;
   label: string;
   active?: boolean;
+  onClick: () => void;
 }) => {
   return (
     <button
+      onClick={onClick}
       className={cn(
         "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition",
         active
