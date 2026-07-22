@@ -2,34 +2,34 @@
 import type { SetState } from "@/types/common";
 // components
 import { CommandList } from "@/components/ui/command";
-import VideosList from "../VideosList";
+import SongsList from "../SongsList";
 import DotsLoader from "../DotsLoader";
-import VideoNotFound from "../VideosNotFound";
+import SongNotFound from "../SongsNotFound";
 // hooks
-import useSearchVideos from "@/hooks/useSearchVideos";
+import useSearchSongs from "@/hooks/useSearchSongs";
 import useDebounce from "@/hooks/useDebounce";
 
-const VideoSearchDropdown = ({
-  videoSearchInput,
+const SongSearchDropdown = ({
+  songSearchInput,
   setIsResultDropdownOpen,
-  setVideoSearchInput,
+  setSongSearchInput,
   isResultDropdownOpen
 }: {
-  videoSearchInput: string;
+  songSearchInput: string;
   setIsResultDropdownOpen: SetState<boolean>;
-  setVideoSearchInput: SetState<string>;
+  setSongSearchInput: SetState<string>;
   isResultDropdownOpen: boolean;
 }) => {
-  const debouncedVideoSearchInput = useDebounce(videoSearchInput, 400);
-  const { data: videos, isFetching } = useSearchVideos(
-    debouncedVideoSearchInput.toLowerCase().trim()
+  const debouncedSongSearchInput = useDebounce(songSearchInput, 400);
+  const { data: songs, isFetching } = useSearchSongs(
+    debouncedSongSearchInput.toLowerCase().trim()
   );
 
-  const isSearching = debouncedVideoSearchInput.trim().length > 0;
+  const isSearching = debouncedSongSearchInput.trim().length > 0;
 
   const handleSelect = (value: string) => {
     setIsResultDropdownOpen(false);
-    setVideoSearchInput(value);
+    setSongSearchInput(value);
   };
 
   return (
@@ -41,14 +41,14 @@ const VideoSearchDropdown = ({
       >
         {isFetching ? (
           <DotsLoader />
-        ) : videos && videos.length > 0 ? (
-          <VideosList {...{ videos, handleSelect }} />
+        ) : songs && songs.length > 0 ? (
+          <SongsList {...{ songs, handleSelect }} />
         ) : (
-          <VideoNotFound />
+          <SongNotFound />
         )}
       </CommandList>
     )
   );
 };
 
-export default VideoSearchDropdown;
+export default SongSearchDropdown;

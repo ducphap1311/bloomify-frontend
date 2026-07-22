@@ -4,14 +4,14 @@ import { Command as CommandPrimitive } from "cmdk";
 // types
 import type { SetState } from "@/types/common";
 
-const VideoSearchInput = ({
+const SongSearchInput = ({
   setIsResultDropdownOpen,
-  videoSearchInput,
-  setVideoSearchInput
+  songSearchInput,
+  setSongSearchInput
 }: {
   setIsResultDropdownOpen: SetState<boolean>;
-  videoSearchInput: string;
-  setVideoSearchInput: SetState<string>;
+  songSearchInput: string;
+  setSongSearchInput: SetState<string>;
 }) => {
   return (
     <div className="relative">
@@ -19,12 +19,12 @@ const VideoSearchInput = ({
       <CommandPrimitive.Input
         placeholder="Search for songs, artists, or albums"
         onFocus={() => setIsResultDropdownOpen(true)}
-        onValueChange={(value) => setVideoSearchInput(value)}
-        value={videoSearchInput}
+        onValueChange={(value) => setSongSearchInput(value)}
+        value={songSearchInput}
         className="placeholder:text-muted-foreground bg-muted-foreground/5 h-11 w-full rounded-full border border-gray-300 pr-4 pl-12 text-sm outline-none focus:bg-white"
       />
     </div>
   );
 };
 
-export default VideoSearchInput;
+export default SongSearchInput;

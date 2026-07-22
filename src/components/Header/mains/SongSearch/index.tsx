@@ -3,13 +3,13 @@
 import { useState } from "react";
 // components
 import { Command } from "@/components/ui/command";
-import VideoSearchInput from "../../components/VideoSearchInput";
-import VideoSearchDropdown from "../../components/VideoSearchDropdown";
+import SongSearchInput from "../../components/SongSearchInput";
+import SongSearchDropdown from "../../components/SongSearchDropdown";
 
-const VideoSearch = () => {
+const SongSearch = () => {
   const [isResultDropdownOpen, setIsResultDropdownOpen] =
     useState<boolean>(false);
-  const [videoSearchInput, setVideoSearchInput] = useState<string>("");
+  const [songSearchInput, setSongSearchInput] = useState<string>("");
 
   return (
     <div
@@ -23,18 +23,18 @@ const VideoSearch = () => {
         className="overflow-visible bg-transparent p-0"
         shouldFilter={false}
       >
-        <VideoSearchInput
+        <SongSearchInput
           {...{
             setIsResultDropdownOpen,
-            videoSearchInput,
-            setVideoSearchInput
+            songSearchInput,
+            setSongSearchInput
           }}
         />
-        <VideoSearchDropdown
+        <SongSearchDropdown
           {...{
-            videoSearchInput,
+            songSearchInput,
             setIsResultDropdownOpen,
-            setVideoSearchInput,
+            setSongSearchInput,
             isResultDropdownOpen
           }}
         />
@@ -43,4 +43,4 @@ const VideoSearch = () => {
   );
 };
 
-export default VideoSearch;
+export default SongSearch;

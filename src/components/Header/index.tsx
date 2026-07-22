@@ -2,7 +2,7 @@
 import AccountMenu from "./mains/AccountMenu";
 import HeaderLogo from "./mains/HeaderLogo";
 import ThemeSwitch from "./mains/ThemeSwitch";
-import VideoSearch from "./mains/VideoSearch";
+import SongSearch from "./mains/SongSearch";
 
 const Header = () => {
   return (
@@ -11,7 +11,7 @@ const Header = () => {
         <HeaderLogo />
       </div>
       <div className="flex flex-1 justify-center">
-        <VideoSearch />
+        <SongSearch />
       </div>
       <div className="flex items-center justify-end gap-10">
         <ThemeSwitch />

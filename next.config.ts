@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: process.env.NEXT_PUBLIC_VIDEO_IMAGE_HOSTNAME || ""
+        hostname: process.env.NEXT_PUBLIC_SONG_IMAGE_HOSTNAME || ""
       }
     ]
   }

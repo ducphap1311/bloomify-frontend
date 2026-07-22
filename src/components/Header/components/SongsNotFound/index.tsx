@@ -1,7 +1,7 @@
 // libs
 import { SearchX } from "lucide-react";
 
-const VideoNotFound = () => {
+const SongNotFound = () => {
   return (
     <div className="flex flex-col items-center justify-center gap-3 px-4 py-12 text-center">
       <div className="bg-muted flex size-12 items-center justify-center rounded-full">
@@ -17,4 +17,4 @@ const VideoNotFound = () => {
   );
 };
 
-export default VideoNotFound;
+export default SongNotFound;

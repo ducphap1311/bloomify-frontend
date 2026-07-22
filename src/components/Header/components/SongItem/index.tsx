@@ -3,44 +3,44 @@ import Image from "next/image";
 // components
 import { CommandItem } from "@/components/ui/command";
 // types
-import type { IVideo } from "@/types/Header";
+import type { ISong } from "@/types/Header";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 
-const VideoItem = ({
-  video,
+const SongItem = ({
+  song,
   handleSelect
 }: {
-  video: IVideo;
+  song: ISong;
   handleSelect: (value: string) => void;
 }) => {
   const { setCurrentTrack } = usePlayer();
 
   return (
     <CommandItem
-      key={video.id}
-      value={video.id}
+      key={song.id}
+      value={song.id}
       onSelect={() => {
-        setCurrentTrack(video);
-        handleSelect(video.title);
+        setCurrentTrack(song);
+        handleSelect(song.title);
       }}
       className="flex cursor-pointer items-center gap-3"
     >
       <Image
-        src={video.thumbnail}
-        alt={video.title}
+        src={song.thumbnail}
+        alt={song.title}
         width={80}
         height={80}
         className="size-10 shrink-0 rounded-full object-cover"
       />
       <div className="flex min-w-0 flex-col">
-        <span className="truncate text-sm font-medium">{video.title}</span>
+        <span className="truncate text-sm font-medium">{song.title}</span>
         <span className="text-muted-foreground truncate text-xs">
-          {video.author}
+          {song.author}
         </span>
       </div>
     </CommandItem>
   );
 };
 
-export default VideoItem;
+export default SongItem;

@@ -1,18 +1,18 @@
 // libs
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 // types
-import type { IVideo } from "@/types/Header";
+import type { ISong } from "@/types/Header";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
 
 const { GET_SONGS } = CONSTANTS.ENDPOINTS;
 
-const useSearchVideos = (query: string) =>
+const useSearchSongs = (query: string) =>
   useQuery({
     queryKey: [GET_SONGS, query],
     queryFn: async ({ signal }) => {
-      const response = await axiosClient.get<IVideo[]>("/videos/search", {
+      const response = await axiosClient.get<ISong[]>(GET_SONGS, {
         params: { q: query },
         signal
       });
@@ -23,4 +23,4 @@ const useSearchVideos = (query: string) =>
     placeholderData: keepPreviousData
   });
 
-export default useSearchVideos;
+export default useSearchSongs;
