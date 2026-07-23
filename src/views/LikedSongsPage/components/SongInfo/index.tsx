@@ -11,7 +11,7 @@ const SongInfo = ({ song, isActive }: { song: ISong; isActive: boolean }) => {
         <span
           className={cn(
             "text-foreground truncate text-sm font-medium",
-            isActive ? "text-green-500" : "text-foreground"
+            isActive ? "text-blue-600" : "text-foreground"
           )}
         >
           {song.title}

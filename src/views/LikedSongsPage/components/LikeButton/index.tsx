@@ -15,9 +15,9 @@ const LikeButton = () => {
         setIsLiked((prev) => !prev);
       }}
       className={cn(
-        "transition",
+        "cursor-pointer transition",
         isLiked
-          ? "text-green-500"
+          ? "text-red-500/80"
           : "text-muted-foreground hover:text-foreground"
       )}
     >

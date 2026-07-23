@@ -4,7 +4,7 @@ import LikedSongsInfo from "../../components/LikedSongsInfo";
 
 const LikedSongsBanner = () => {
   return (
-    <div className="to-background bg-linear-to-b from-blue-500/20 p-8">
+    <div className="to-background bg-linear-to-b from-violet-500/10 p-8">
       <div className="flex items-center gap-6">
         <LikedSongsCover />
         <LikedSongsInfo />

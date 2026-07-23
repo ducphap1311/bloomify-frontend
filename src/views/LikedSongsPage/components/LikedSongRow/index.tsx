@@ -6,7 +6,7 @@ import { usePlayer } from "@/contexts/PlayerProvider";
 // components
 import SongIndex from "../SongIndex";
 import SongInfo from "../SongInfo";
-import LikeButton from "../LikeButton";
+import SongDuration from "../SongDuration";
 // others
 import { cn } from "@/lib/utils";
 
@@ -25,12 +25,7 @@ const LikedSongRow = ({ song, index }: { song: ISong; index: number }) => {
       <SongIndex index={index} />
       <SongInfo {...{ song, isActive }} />
       <span className="text-muted-foreground truncate text-sm">5 days ago</span>
-      <div className="flex items-center justify-end gap-3">
-        <LikeButton />
-        <span className="text-muted-foreground text-sm tabular-nums">
-          {song.duration}
-        </span>
-      </div>
+      <SongDuration song={song} />
     </div>
   );
 };
