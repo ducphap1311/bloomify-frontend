@@ -4,5 +4,4 @@ export interface ISong {
   author: string;
   thumbnail: string;
   duration: string;
-  views: string;
 }

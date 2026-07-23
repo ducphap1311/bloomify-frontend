@@ -138,3 +138,9 @@
     opacity: 1;
   }
 }
+
+@keyframes spin-disc {
+  to {
+    transform: rotate(360deg);
+  }
+}
