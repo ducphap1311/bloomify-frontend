@@ -1,9 +1,9 @@
 // components
 import LikeButton from "../LikeButton";
 // types
-import type { IVideoSong } from "@/types/Header";
+import type { ILikedSong } from "@/types/LikedSongs";
 
-const SongDuration = ({ song }: { song: IVideoSong }) => {
+const SongDuration = ({ song }: { song: ILikedSong }) => {
   return (
     <div className="flex items-center justify-end gap-3">
       <LikeButton />
