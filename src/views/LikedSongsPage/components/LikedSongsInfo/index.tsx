@@ -1,7 +1,10 @@
-// others
-import { LIKED_SONGS } from "@/mocks/likedSongs";
+"use client";
+// hooks
+import useLikedSongs from "@/hooks/useLikedSongs";
 
 const LikedSongsInfo = () => {
+  const { data: songs } = useLikedSongs();
+
   return (
     <div className="flex flex-col gap-2">
       <span className="text-muted-foreground text-xs font-semibold tracking-wide">
@@ -9,7 +12,7 @@ const LikedSongsInfo = () => {
       </span>
       <h1 className="text-foreground text-5xl font-bold">Liked Songs</h1>
       <span className="text-muted-foreground text-sm">
-        <b className="text-foreground">{LIKED_SONGS.length} tracks</b> - Your
+        <b className="text-foreground">{songs?.length || 0} tracks</b> - Your
         personal collection
       </span>
     </div>

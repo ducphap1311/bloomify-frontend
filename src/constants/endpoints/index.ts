@@ -1,5 +1,6 @@
 const ENDPOINTS = {
-  GET_SONGS: "/songs/search"
+  SEARCH_SONGS: "/songs/search",
+  GET_LIKED_SONGS: "/songs"
 };
 
 export default ENDPOINTS;

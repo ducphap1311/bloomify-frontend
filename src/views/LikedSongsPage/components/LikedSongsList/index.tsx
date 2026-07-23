@@ -1,13 +1,27 @@
+"use client";
 // components
 import LikedSongRow from "../LikedSongRow";
-// others
-import { LIKED_SONGS } from "@/mocks/likedSongs";
+// hooks
+import useLikedSongs from "@/hooks/useLikedSongs";
 
 const LikedSongsList = () => {
+  const { data: songs, isLoading, isError } = useLikedSongs();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+  if (isError) {
+    return <div>Failed to load favorite songs</div>;
+  }
+
+  if (!songs?.length) {
+    return <div>No songs yet to play</div>;
+  }
+
   return (
     <div className="mt-2 flex flex-col">
-      {LIKED_SONGS.map((song, index) => (
-        <LikedSongRow key={song.id} song={song} index={index} />
+      {songs.map((song, index) => (
+        <LikedSongRow key={song._id} song={song} index={index} />
       ))}
     </div>
   );

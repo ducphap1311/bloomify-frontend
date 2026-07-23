@@ -3,15 +3,15 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 // types
 import type { SetState } from "@/types/common";
-import type { ISong } from "@/types/Header";
+import type { IVideoSong } from "@/types/Header";
 // others
 import CONSTANTS from "@/constants";
 
 const { PLAYER_ELEMENT_ID } = CONSTANTS;
 
 interface PlayerContextValue {
-  currentTrack: ISong | null;
-  setCurrentTrack: SetState<ISong | null>;
+  currentTrack: IVideoSong | null;
+  setCurrentTrack: SetState<IVideoSong | null>;
   isPlaying: boolean;
   togglePlay: () => void;
   isPlayerRepeat: boolean;
@@ -26,7 +26,7 @@ interface PlayerContextValue {
 const PlayerContext = createContext<PlayerContextValue | null>(null);
 
 export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
-  const [currentTrack, setCurrentTrack] = useState<ISong | null>(null);
+  const [currentTrack, setCurrentTrack] = useState<IVideoSong | null>(null);
   const playerRef = useRef<YT.Player | null>(null);
   const [isPlayerReady, setIsPlayerReady] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -101,7 +101,7 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (isPlayerReady && currentTrack) {
-      playerRef.current?.loadVideoById(currentTrack.id);
+      playerRef.current?.loadVideoById(currentTrack.videoId);
     }
   }, [isPlayerReady, currentTrack]);
 

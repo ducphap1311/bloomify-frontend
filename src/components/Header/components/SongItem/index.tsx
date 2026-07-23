@@ -3,7 +3,7 @@ import Image from "next/image";
 // components
 import { CommandItem } from "@/components/ui/command";
 // types
-import type { ISong } from "@/types/Header";
+import type { IVideoSong } from "@/types/Header";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 
@@ -11,15 +11,15 @@ const SongItem = ({
   song,
   handleSelect
 }: {
-  song: ISong;
+  song: IVideoSong;
   handleSelect: (value: string) => void;
 }) => {
   const { setCurrentTrack } = usePlayer();
 
   return (
     <CommandItem
-      key={song.id}
-      value={song.id}
+      key={song.videoId}
+      value={song.videoId}
       onSelect={() => {
         setCurrentTrack(song);
         handleSelect(song.title);

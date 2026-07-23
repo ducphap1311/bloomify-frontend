@@ -15,7 +15,7 @@ const Player = () => {
         <PlaybackControls />
         <PlayerOptions />
       </footer>
-      <div className="left[9999px] pointer-events-none fixed top-0 size-50 opacity-0">
+      <div className="pointer-events-none fixed top-0 left-[9999px] size-50 opacity-0">
         <div id={PLAYER_ELEMENT_ID} />
       </div>
     </>

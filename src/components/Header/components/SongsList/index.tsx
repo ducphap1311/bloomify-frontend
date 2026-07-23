@@ -1,20 +1,20 @@
+// types
+import type { IVideoSong } from "@/types/Header";
 // components
 import { CommandGroup } from "@/components/ui/command";
 import SongItem from "../SongItem";
-// types
-import type { ISong } from "@/types/Header";
 
 const SongList = ({
   songs,
   handleSelect
 }: {
-  songs: ISong[];
+  songs: IVideoSong[];
   handleSelect: (value: string) => void;
 }) => {
   return (
     <CommandGroup>
       {songs.map((song) => (
-        <SongItem {...{ song, handleSelect }} key={song.id} />
+        <SongItem {...{ song, handleSelect }} key={song.videoId} />
       ))}
     </CommandGroup>
   );

@@ -1,18 +1,19 @@
 "use client";
 // types
-import type { ISong } from "@/types/Header";
+import type { ILikedSong } from "@/types/LikedSongs";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 // components
 import SongIndex from "../SongIndex";
 import SongInfo from "../SongInfo";
 import SongDuration from "../SongDuration";
+import SongDateAdded from "../SongDateAdded";
 // others
 import { cn } from "@/lib/utils";
 
-const LikedSongRow = ({ song, index }: { song: ISong; index: number }) => {
+const LikedSongRow = ({ song, index }: { song: ILikedSong; index: number }) => {
   const { setCurrentTrack, currentTrack } = usePlayer();
-  const isActive = currentTrack?.id === song.id;
+  const isActive = currentTrack?.videoId === song.videoId;
 
   return (
     <div
@@ -24,7 +25,7 @@ const LikedSongRow = ({ song, index }: { song: ISong; index: number }) => {
     >
       <SongIndex index={index} />
       <SongInfo {...{ song, isActive }} />
-      <span className="text-muted-foreground truncate text-sm">5 days ago</span>
+      <SongDateAdded song={song} />
       <SongDuration song={song} />
     </div>
   );
