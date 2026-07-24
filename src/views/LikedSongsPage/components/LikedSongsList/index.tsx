@@ -1,21 +1,31 @@
 "use client";
 // components
 import LikedSongRow from "../LikedSongRow";
+import SongRowSkeleton from "../SongRowSkeleton";
+import LikedSongsError from "../LikedSongsError";
+import LikedSongEmpty from "../LikedSongEmpty";
 // hooks
 import useLikedSongs from "@/hooks/useLikedSongs";
 
 const LikedSongsList = () => {
-  const { data: songs, isLoading, isError } = useLikedSongs();
+  const { data: songs, isLoading, isError, refetch } = useLikedSongs();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className="mt-2 flex flex-col">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <SongRowSkeleton key={i} />
+        ))}
+      </div>
+    );
   }
+
   if (isError) {
-    return <div>Failed to load favorite songs</div>;
+    return <LikedSongsError onRetry={() => refetch()} />;
   }
 
   if (!songs?.length) {
-    return <div>No songs yet to play</div>;
+    return <LikedSongEmpty />;
   }
 
   return (
