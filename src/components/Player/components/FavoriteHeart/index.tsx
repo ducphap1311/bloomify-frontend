@@ -1,23 +1,43 @@
 "use client";
+// libs
 import { Heart } from "lucide-react";
 import { useState } from "react";
+// hooks
+import { usePlayer } from "@/contexts/PlayerProvider";
+import useAddLikedSongs from "@/hooks/useAddLikedSong";
 // others
 import { cn } from "@/lib/utils";
 
 const FavoriteHeart = () => {
-  const [isFavorite, setIsFavorite] = useState<boolean>(false);
+  const { currentTrack } = usePlayer();
+  const { mutate: addLikedSong, isPending } = useAddLikedSongs();
+  const [isLiked, setIsLiked] = useState<boolean>(
+    currentTrack?.isLiked ?? false
+  );
+
+  const toggleFavorite = () => {
+    if (!currentTrack) return;
+
+    const next = !isLiked;
+    setIsLiked(next);
+
+    if (next) {
+      addLikedSong(currentTrack, {
+        onError: () => setIsLiked(false)
+      });
+    }
+  };
 
   return (
     <button
-      onClick={() => setIsFavorite((prev) => !prev)}
+      onClick={toggleFavorite}
+      disabled={!currentTrack || isPending}
       className={cn(
         "ml-2 shrink-0 cursor-pointer transition hover:scale-110 active:scale-90",
-        isFavorite
-          ? "text-red-500/80"
-          : "text-muted-foreground hover:text-red-500"
+        isLiked ? "text-red-500/80" : "text-muted-foreground hover:text-red-500"
       )}
     >
-      <Heart className={cn("size-5", isFavorite && "fill-current")} />
+      <Heart className={cn("size-5", isLiked && "fill-current")} />
     </button>
   );
 };

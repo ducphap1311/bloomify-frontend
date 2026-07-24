@@ -1,12 +1,16 @@
+"use client";
+import { usePlayer } from "@/contexts/PlayerProvider";
 // components
 import FavoriteHeart from "../../components/FavoriteHeart";
 import TrackDetails from "../../components/TrackDetails";
 
 const TrackInfo = () => {
+  const { currentTrack } = usePlayer();
+
   return (
     <div className="flex items-center gap-3">
       <TrackDetails />
-      <FavoriteHeart />
+      <FavoriteHeart key={currentTrack?.videoId} />
     </div>
   );
 };

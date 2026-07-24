@@ -6,14 +6,16 @@ import SongThumbnail from "../SongThumbnail";
 
 const SongInfo = ({
   song,
-  isActive
+  isActive,
+  isPlaying
 }: {
   song: ILikedSong;
   isActive: boolean;
+  isPlaying: boolean;
 }) => {
   return (
-    <div className="flex items-center gap-3">
-      <SongThumbnail song={song} />
+    <div className="flex min-w-0 items-center gap-3">
+      <SongThumbnail {...{ song, isPlaying }} />
       <SongMeta {...{ song, isActive }} />
     </div>
   );

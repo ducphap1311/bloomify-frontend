@@ -23,7 +23,7 @@ interface PlayerContextValue {
   seek: (seconds: number) => void;
 }
 
-const PlayerContext = createContext<PlayerContextValue | null>(null);
+export const PlayerContext = createContext<PlayerContextValue | null>(null);
 
 export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentTrack, setCurrentTrack] = useState<IVideoSong | null>(null);
@@ -76,7 +76,10 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
             playerRef.current?.setVolume(75);
           },
           onStateChange: (event) => {
-            setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
+            setIsPlaying(
+              event.data === window.YT.PlayerState.PLAYING ||
+                event.data === window.YT.PlayerState.BUFFERING
+            );
 
             if (
               event.data === window.YT.PlayerState.ENDED &&

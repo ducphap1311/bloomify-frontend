@@ -4,5 +4,5 @@ export interface IVideoSong {
   author: string;
   thumbnail: string;
   duration: string;
-  isFavorite?: boolean;
+  isLiked?: boolean;
 }
