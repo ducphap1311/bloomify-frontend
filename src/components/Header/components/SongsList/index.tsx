@@ -1,5 +1,5 @@
 // types
-import type { IVideoSong } from "@/types/Header";
+import type { ISong } from "@/types/common";
 // components
 import { CommandGroup } from "@/components/ui/command";
 import SongItem from "../SongItem";
@@ -8,7 +8,7 @@ const SongList = ({
   songs,
   handleSelect
 }: {
-  songs: IVideoSong[];
+  songs: ISong[];
   handleSelect: (value: string) => void;
 }) => {
   return (

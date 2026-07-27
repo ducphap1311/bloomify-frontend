@@ -2,16 +2,15 @@
 // libs
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 // types
-import type { SetState } from "@/types/common";
-import type { IVideoSong } from "@/types/Header";
+import type { ISong, SetState } from "@/types/common";
 // others
 import CONSTANTS from "@/constants";
 
 const { PLAYER_ELEMENT_ID } = CONSTANTS;
 
 interface PlayerContextValue {
-  currentTrack: IVideoSong | null;
-  setCurrentTrack: SetState<IVideoSong | null>;
+  currentTrack: ISong | null;
+  setCurrentTrack: SetState<ISong | null>;
   isPlaying: boolean;
   togglePlay: () => void;
   isPlayerRepeat: boolean;
@@ -26,7 +25,7 @@ interface PlayerContextValue {
 export const PlayerContext = createContext<PlayerContextValue | null>(null);
 
 export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
-  const [currentTrack, setCurrentTrack] = useState<IVideoSong | null>(null);
+  const [currentTrack, setCurrentTrack] = useState<ISong | null>(null);
   const playerRef = useRef<YT.Player | null>(null);
   const [isPlayerReady, setIsPlayerReady] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);

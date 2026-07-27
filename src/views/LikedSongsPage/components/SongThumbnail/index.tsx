@@ -1,7 +1,7 @@
 // libs
 import Image from "next/image";
 // types
-import type { ILikedSong } from "@/types/LikedSongs";
+import type { ISong } from "@/types/common";
 // components
 import NowPlayingBars from "@/components/NowPlayingBars";
 
@@ -9,7 +9,7 @@ const SongThumbnail = ({
   song,
   isPlaying
 }: {
-  song: ILikedSong;
+  song: ISong;
   isPlaying: boolean;
 }) => {
   return (

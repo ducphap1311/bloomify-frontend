@@ -1,5 +1,5 @@
 // types
-import type { ILikedSong } from "@/types/LikedSongs";
+import type { ISong } from "@/types/common";
 // components
 import SongMeta from "../SongMeta";
 import SongThumbnail from "../SongThumbnail";
@@ -9,7 +9,7 @@ const SongInfo = ({
   isActive,
   isPlaying
 }: {
-  song: ILikedSong;
+  song: ISong;
   isActive: boolean;
   isPlaying: boolean;
 }) => {

@@ -1,9 +1,9 @@
 // libs
 import Image from "next/image";
+// types
+import type { ISong } from "@/types/common";
 // components
 import { CommandItem } from "@/components/ui/command";
-// types
-import type { IVideoSong } from "@/types/Header";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 
@@ -11,7 +11,7 @@ const SongItem = ({
   song,
   handleSelect
 }: {
-  song: IVideoSong;
+  song: ISong;
   handleSelect: (value: string) => void;
 }) => {
   const { setCurrentTrack } = usePlayer();

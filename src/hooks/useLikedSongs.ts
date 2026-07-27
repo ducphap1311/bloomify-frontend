@@ -2,7 +2,7 @@
 // libs
 import { useQuery } from "@tanstack/react-query";
 // types
-import type { ILikedSong } from "@/types/LikedSongs";
+import type { ISong } from "@/types/common";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
@@ -13,7 +13,7 @@ const useLikedSongs = () => {
   return useQuery({
     queryKey: [GET_LIKED_SONGS],
     queryFn: async ({ signal }) => {
-      const { data } = await axiosClient.get<{ songs: ILikedSong[] }>(
+      const { data } = await axiosClient.get<{ songs: ISong[] }>(
         GET_LIKED_SONGS,
         {
           signal

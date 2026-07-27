@@ -1,15 +1,9 @@
 // types
-import type { ILikedSong } from "@/types/LikedSongs";
+import type { ISong } from "@/types/common";
 // others
 import { cn } from "@/lib/utils";
 
-const SongMeta = ({
-  song,
-  isActive
-}: {
-  song: ILikedSong;
-  isActive: boolean;
-}) => {
+const SongMeta = ({ song, isActive }: { song: ISong; isActive: boolean }) => {
   return (
     <div className="flex min-w-0 flex-col">
       <span

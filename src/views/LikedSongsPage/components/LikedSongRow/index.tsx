@@ -1,6 +1,6 @@
 "use client";
 // types
-import type { ILikedSong } from "@/types/LikedSongs";
+import type { ISong } from "@/types/common";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 // components
@@ -11,7 +11,7 @@ import SongDateAdded from "../SongDateAdded";
 // others
 import { cn } from "@/lib/utils";
 
-const LikedSongRow = ({ song, index }: { song: ILikedSong; index: number }) => {
+const LikedSongRow = ({ song, index }: { song: ISong; index: number }) => {
   const { setCurrentTrack, currentTrack, isPlaying } = usePlayer();
   const isActive = currentTrack?.videoId === song.videoId;
   const isCurrentlyPlaying = isActive && isPlaying;

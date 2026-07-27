@@ -1,11 +1,11 @@
 // libs
 import { Pause, Play } from "lucide-react";
 // types
-import type { ILikedSong } from "@/types/LikedSongs";
+import type { ISong } from "@/types/common";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 
-const SongIndex = ({ song, index }: { song: ILikedSong; index: number }) => {
+const SongIndex = ({ song, index }: { song: ISong; index: number }) => {
   const { currentTrack, isPlaying, togglePlay, setCurrentTrack } = usePlayer();
   const isActive = currentTrack?.videoId === song.videoId;
 

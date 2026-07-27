@@ -2,7 +2,7 @@
 // libs
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
-import type { IVideoSong } from "@/types/Header";
+import type { ISong } from "@/types/common";
 // others
 import CONSTANTS from "@/constants";
 import axiosClient from "@/lib/axios";
@@ -13,7 +13,7 @@ const useAddLikedSongs = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (song: IVideoSong) => axiosClient.post(ADD_LIKED_SONG, song),
+    mutationFn: (song: ISong) => axiosClient.post(ADD_LIKED_SONG, song),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [GET_LIKED_SONGS] });
     }
