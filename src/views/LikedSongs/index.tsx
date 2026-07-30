@@ -3,7 +3,7 @@ import LikedSongsBanner from "./mains/LikedSongsBanner";
 import LikedSongsControls from "./mains/LikedSongsControls";
 import LikedSongsTable from "./mains/LikedSongsTable";
 
-const LikedSongsPage = () => {
+const LikedSongs = () => {
   return (
     <div className="flex flex-col">
       <LikedSongsBanner />
@@ -13,4 +13,4 @@ const LikedSongsPage = () => {
   );
 };
 
-export default LikedSongsPage;
+export default LikedSongs;
