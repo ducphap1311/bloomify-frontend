@@ -4,7 +4,11 @@ import { useFormContext } from "react-hook-form";
 import type { TSignInValues } from "@/types/SignIn";
 // components
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/PasswordInput";
+// others
+import CONSTANTS from "@/constants";
+
+const { PASSWORD } = CONSTANTS.FIELD_NAMES.SIGN_IN;
 
 const PasswordField = () => {
   const {
@@ -15,13 +19,12 @@ const PasswordField = () => {
   return (
     <Field data-invalid={errors.password ? true : undefined}>
       <FieldLabel htmlFor="password">Password</FieldLabel>
-      <Input
+      <PasswordInput
         id="password"
-        type="password"
-        aria-invalid={!!errors.password}
         placeholder="Enter your password"
-        {...register("password")}
+        aria-invalid={!!errors.password}
         className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        {...register(PASSWORD)}
       />
       <FieldError errors={[errors.password]} />
     </Field>
