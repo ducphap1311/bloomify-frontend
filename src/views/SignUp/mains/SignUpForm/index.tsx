@@ -7,11 +7,11 @@ import type { TSignUpValues } from "@/types/SignUp";
 import SignUpTitles from "../../components/SignUpTitles";
 import { FieldGroup } from "@/components/ui/field";
 import UserNameField from "../../components/UserNameField";
-import EmailField from "@/views/SignIn/components/EmailField";
-import PasswordField from "@/views/SignIn/components/PasswordField";
 import ConfirmPasswordField from "../../components/ConfirmPasswordField";
 import SignUpButton from "../../components/SignUpButton";
 import SignInLink from "../../components/SignInLink";
+import EmailField from "@/components/EmailField";
+import PasswordField from "@/components/PasswordField";
 // forms
 import { signUpProps } from "@/forms/SignUp/props";
 

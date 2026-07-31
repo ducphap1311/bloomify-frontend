@@ -1,11 +1,11 @@
 // components
+import BrandLogo from "@/components/BrandLogo";
 import SignInForm from "./mains/SignInForm";
-import SignInLogo from "./mains/SignLogo";
 
 const SignIn = () => {
   return (
     <div className="w-full max-w-md space-y-6">
-      <SignInLogo />
+      <BrandLogo />
       <SignInForm />
     </div>
   );

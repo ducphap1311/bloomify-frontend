@@ -6,9 +6,9 @@ import { FormProvider, useForm } from "react-hook-form";
 // types
 import type { TSignInValues } from "@/types/SignIn";
 // components
-import EmailField from "../../components/EmailField";
-import PasswordField from "../../components/PasswordField";
 import SignInButton from "../../components/SignInButton";
+import EmailField from "@/components/EmailField";
+import PasswordField from "@/components/PasswordField";
 import SignUpLink from "../../components/SignUpLink";
 import SignInTitles from "../../components/SignInTitles";
 // forms
