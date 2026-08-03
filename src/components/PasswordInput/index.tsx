@@ -24,9 +24,9 @@ const PasswordInput = ({
         aria-label={show ? "Hide password" : "Show password"}
         type="button"
         onClick={() => setShow((prev) => !prev)}
-        className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2.5 -translate-y-1/2"
+        className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer"
       >
-        {show ? <EyeOff /> : <Eye />}
+        {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>
     </div>
   );

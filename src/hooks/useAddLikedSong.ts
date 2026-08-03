@@ -13,7 +13,8 @@ const useAddLikedSongs = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (song: ISong) => axiosClient.post(ADD_LIKED_SONG, song),
+    mutationFn: ({ _id, ...song }: ISong) =>
+      axiosClient.post(ADD_LIKED_SONG, song),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [GET_LIKED_SONGS] });
     }

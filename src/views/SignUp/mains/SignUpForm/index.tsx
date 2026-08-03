@@ -1,3 +1,4 @@
+"use client";
 // libs
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
