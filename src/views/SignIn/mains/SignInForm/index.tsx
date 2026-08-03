@@ -2,6 +2,7 @@
 // libs
 import { FieldGroup } from "@/components/ui/field";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 // types
 import type { TSignInValues } from "@/types/SignIn";
@@ -11,8 +12,14 @@ import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
 import SignUpLink from "../../components/SignUpLink";
 import SignInTitles from "../../components/SignInTitles";
+// hooks
+import { useSignIn } from "@/hooks";
 // forms
 import { signInFormProps } from "@/forms/SignIn/props";
+// others
+import CONSTANTS from "@/constants";
+
+const { HOME } = CONSTANTS.ROUTES;
 
 const SignInForm = () => {
   const methods = useForm<TSignInValues>({
@@ -21,9 +28,16 @@ const SignInForm = () => {
     defaultValues: signInFormProps.signInInitialValues
   });
   const { handleSubmit } = methods;
+  const { mutateAsync: signIn } = useSignIn();
+  const router = useRouter();
 
-  const onSubmit = (values: TSignInValues) => {
-    console.log(values);
+  const onSubmit = async (values: TSignInValues) => {
+    try {
+      await signIn(values);
+      router.push(HOME);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (

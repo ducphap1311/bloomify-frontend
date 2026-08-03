@@ -2,6 +2,7 @@
 // libs
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 // types
 import type { TSignUpValues } from "@/types/SignUp";
 // components
@@ -13,8 +14,14 @@ import SignUpButton from "../../components/SignUpButton";
 import SignInLink from "../../components/SignInLink";
 import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
+// hooks
+import { useSignUp } from "@/hooks";
 // forms
 import { signUpProps } from "@/forms/SignUp/props";
+// others
+import CONSTANTS from "@/constants";
+
+const { SIGN_IN } = CONSTANTS.ROUTES;
 
 const SignUpForm = () => {
   const methods = useForm<TSignUpValues>({
@@ -23,9 +30,16 @@ const SignUpForm = () => {
     defaultValues: signUpProps.signUpInitialValues
   });
   const { handleSubmit } = methods;
+  const { mutateAsync: signUp } = useSignUp();
+  const router = useRouter();
 
-  const onSubmit = (values: TSignUpValues) => {
-    console.log(values);
+  const onSubmit = async (values: TSignUpValues) => {
+    try {
+      await signUp(values);
+      router.push(SIGN_IN);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (

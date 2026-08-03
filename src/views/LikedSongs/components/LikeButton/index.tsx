@@ -5,8 +5,7 @@ import { useState } from "react";
 // types
 import type { ISong } from "@/types/common";
 // hooks
-import useAddLikedSongs from "@/hooks/useAddLikedSong";
-import useDeleteLikedSong from "@/hooks/useDeleteLikedSong";
+import { useAddLikedSongs, useDeleteLikedSong } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 

@@ -5,7 +5,7 @@ import SongRowSkeleton from "../SongRowSkeleton";
 import LikedSongsError from "../LikedSongsError";
 import LikedSongEmpty from "../LikedSongEmpty";
 // hooks
-import useLikedSongs from "@/hooks/useLikedSongs";
+import { useLikedSongs } from "@/hooks";
 
 const LikedSongsList = () => {
   const { data: songs, isLoading, isError, refetch } = useLikedSongs();

@@ -6,8 +6,7 @@ import SongsList from "../SongsList";
 import DotsLoader from "../DotsLoader";
 import SongNotFound from "../SongsNotFound";
 // hooks
-import useSearchSongs from "@/hooks/useSearchSongs";
-import useDebounce from "@/hooks/useDebounce";
+import { useDebounce, useSearchSongs } from "@/hooks";
 
 const SongSearchDropdown = ({
   songSearchInput,

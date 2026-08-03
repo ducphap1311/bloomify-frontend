@@ -4,8 +4,7 @@ import { Heart } from "lucide-react";
 import { useState } from "react";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
-import useDeleteLikedSong from "@/hooks/useDeleteLikedSong";
-import useAddLikedSongs from "@/hooks/useAddLikedSong";
+import { useAddLikedSongs, useDeleteLikedSong } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 

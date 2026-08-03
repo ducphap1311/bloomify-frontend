@@ -1,6 +1,6 @@
 "use client";
 // hooks
-import useLikedSongs from "@/hooks/useLikedSongs";
+import { useLikedSongs } from "@/hooks";
 
 const LikedSongsInfo = () => {
   const { data: songs } = useLikedSongs();

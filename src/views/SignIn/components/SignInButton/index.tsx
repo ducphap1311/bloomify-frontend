@@ -1,5 +1,6 @@
 // libs
 import { useFormContext } from "react-hook-form";
+import { Loader2 } from "lucide-react";
 // types
 import type { TSignInValues } from "@/types/SignIn";
 // components
@@ -13,10 +14,10 @@ const SignInButton = () => {
   return (
     <Button
       type="submit"
-      className="w-full cursor-pointer bg-blue-600 py-5 text-white transition hover:bg-blue-600/90 active:bg-blue-600"
+      className="w-full cursor-pointer bg-blue-600 py-5 text-white transition hover:bg-blue-600/90 active:bg-blue-600 active:not-aria-[haspopup]:translate-y-0"
       disabled={isSubmitting}
     >
-      {isSubmitting ? "Sign in ..." : "Sign in"}
+      {isSubmitting && <Loader2 className="size-4 animate-spin" />} Sign in
     </Button>
   );
 };
