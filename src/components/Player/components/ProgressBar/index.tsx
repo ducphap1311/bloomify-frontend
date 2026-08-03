@@ -27,7 +27,7 @@ const ProgressBar = () => {
         value={currentTime}
         onValueChange={(value) => seek(value as number)}
         min={0}
-        max={duration || 1}
+        max={duration || 0}
         className="flex-1"
       />
       <span className="text-muted-foreground w-10 text-xs tabular-nums">
