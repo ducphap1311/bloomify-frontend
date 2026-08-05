@@ -36,7 +36,7 @@ const SignUpForm = () => {
   const onSubmit = async (values: TSignUpValues) => {
     try {
       await signUp(values);
-      router.push(SIGN_IN);
+      router.replace(SIGN_IN);
     } catch (error) {
       console.log(error);
     }

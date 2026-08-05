@@ -23,7 +23,7 @@ const PasswordField = () => {
         id="password"
         placeholder="Enter your password"
         aria-invalid={!!errors.password}
-        className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        className="placeholder:text-muted-foreground/60 focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register(PASSWORD)}
       />
       <FieldError errors={[errors.password]} />

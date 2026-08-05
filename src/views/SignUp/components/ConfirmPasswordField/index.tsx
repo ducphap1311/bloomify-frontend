@@ -23,7 +23,7 @@ const ConfirmPasswordField = () => {
         id="confirmPassword"
         placeholder="Re-enter your password"
         aria-invalid={!!errors.confirmPassword}
-        className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        className="placeholder:text-muted-foreground/60 focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register(CONFIRM_PASSWORD)}
       />
       <FieldError errors={[errors.confirmPassword]} />

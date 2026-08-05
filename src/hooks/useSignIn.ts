@@ -2,7 +2,7 @@
 // libs
 import { useMutation } from "@tanstack/react-query";
 // types
-import type { TSignInValues } from "@/types/SignIn";
+import type { ISignInResponse, TSignInValues } from "@/types/SignIn";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
@@ -11,7 +11,13 @@ const { SIGN_IN } = CONSTANTS.ENDPOINTS;
 
 const useSignIn = () =>
   useMutation({
-    mutationFn: (payload: TSignInValues) => axiosClient.post(SIGN_IN, payload)
+    mutationFn: async (payload: TSignInValues) => {
+      const { data } = await axiosClient.post<ISignInResponse>(
+        SIGN_IN,
+        payload
+      );
+      return data;
+    }
   });
 
 export default useSignIn;

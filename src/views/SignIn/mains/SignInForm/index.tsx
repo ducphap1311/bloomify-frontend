@@ -18,6 +18,7 @@ import { useSignIn } from "@/hooks";
 import { signInFormProps } from "@/forms/SignIn/props";
 // others
 import CONSTANTS from "@/constants";
+import { setAccessToken } from "@/lib/auth";
 
 const { HOME } = CONSTANTS.ROUTES;
 
@@ -33,8 +34,9 @@ const SignInForm = () => {
 
   const onSubmit = async (values: TSignInValues) => {
     try {
-      await signIn(values);
-      router.push(HOME);
+      const { accessToken } = await signIn(values);
+      setAccessToken(accessToken);
+      router.replace(HOME);
     } catch (error) {
       console.log(error);
     }

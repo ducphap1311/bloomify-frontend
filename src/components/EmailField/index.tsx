@@ -20,7 +20,7 @@ const EmailField = () => {
         type="email"
         placeholder="Enter your email"
         aria-invalid={!!errors.email}
-        className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        className="placeholder:text-muted-foreground/60 focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register("email")}
       />
       <FieldError errors={[errors.email]} />
