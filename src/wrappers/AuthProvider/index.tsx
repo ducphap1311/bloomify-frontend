@@ -1,11 +1,12 @@
+"use client";
 // libs
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 // others
 import { refreshAccessToken } from "@/lib/axios";
 import { removeAccessToken } from "@/lib/auth";
 import CONSTANTS from "@/constants";
-import { Loader2 } from "lucide-react";
 
 const { SIGN_IN } = CONSTANTS.ROUTES;
 
