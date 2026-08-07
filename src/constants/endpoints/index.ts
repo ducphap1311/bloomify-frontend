@@ -4,7 +4,8 @@ const ENDPOINTS = {
   ADD_LIKED_SONG: "/songs",
   SIGN_UP: "/auth/sign-up",
   SIGN_IN: "auth/sign-in",
-  REFRESH: "/auth/refresh"
+  REFRESH: "/auth/refresh",
+  SIGN_OUT: "/auth/sign-out"
 };
 
 export default ENDPOINTS;

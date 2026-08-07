@@ -6,6 +6,7 @@ import usePlayer from "./usePlayer";
 import useSearchSongs from "./useSearchSongs";
 import useSignIn from "./useSignIn";
 import useSignUp from "./useSignUp";
+import useSignOut from "./useSignOut";
 
 export {
   useAddLikedSongs,
@@ -15,5 +16,6 @@ export {
   usePlayer,
   useSearchSongs,
   useSignIn,
-  useSignUp
+  useSignUp,
+  useSignOut
 };
