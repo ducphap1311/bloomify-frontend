@@ -20,6 +20,13 @@ interface PlayerContextValue {
   currentTime: number;
   duration: number;
   seek: (seconds: number) => void;
+  queue: ISong[];
+  currentSongIndex: number;
+  isShuffle: boolean;
+  playQueue: (songs: ISong[], startIndex: number) => void;
+  playNext: () => void;
+  playPrevious: () => void;
+  toggleShuffle: () => void;
 }
 
 export const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -34,6 +41,19 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const [volume, setVolume] = useState<number>(75);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
+  const [queue, setQueue] = useState<ISong[]>([]);
+  const [currentSongIndex, setCurrentSongIndex] = useState<number>(-1);
+  const [isShuffle, setIsShuffle] = useState<boolean>(false);
+  const queueRef = useRef(queue);
+  const songIndexRef = useRef(currentSongIndex);
+
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
+
+  useEffect(() => {
+    songIndexRef.current = currentSongIndex;
+  }, [currentSongIndex]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -80,12 +100,17 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
                 event.data === window.YT.PlayerState.BUFFERING
             );
 
-            if (
-              event.data === window.YT.PlayerState.ENDED &&
-              isRepeatPlayerRef.current
-            ) {
-              event.target.seekTo(0);
-              event.target.playVideo();
+            if (event.data === window.YT.PlayerState.ENDED) {
+              if (isRepeatPlayerRef.current) {
+                event.target.seekTo(0);
+                event.target.playVideo();
+              } else {
+                const next = songIndexRef.current + 1;
+                if (next < queueRef.current.length) {
+                  setCurrentSongIndex(next);
+                  setCurrentTrack(queueRef.current[next]);
+                }
+              }
             }
           }
         }
@@ -129,6 +154,32 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     setVolume(value);
   };
 
+  const playQueue = (songs: ISong[], startIndex = 0) => {
+    if (!songs.length) return;
+
+    setQueue(songs);
+    setCurrentSongIndex(startIndex);
+    setCurrentTrack(songs[startIndex]);
+  };
+
+  const playNext = () => {
+    const next = songIndexRef.current + 1;
+    if (next < queueRef.current.length) {
+      setCurrentSongIndex(next);
+      setCurrentTrack(queueRef.current[next]);
+    }
+  };
+
+  const playPrevious = () => {
+    const prev = songIndexRef.current - 1;
+    if (prev >= 0) {
+      setCurrentSongIndex(prev);
+      setCurrentTrack(queueRef.current[prev]);
+    }
+  };
+
+  const toggleShuffle = () => setIsShuffle((prev) => !prev);
+
   return (
     <PlayerContext.Provider
       value={{
@@ -142,7 +193,14 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
         changeVolume,
         currentTime,
         duration,
-        seek
+        seek,
+        queue,
+        currentSongIndex,
+        isShuffle,
+        playQueue,
+        playNext,
+        playPrevious,
+        toggleShuffle
       }}
     >
       {children}
