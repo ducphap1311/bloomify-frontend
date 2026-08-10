@@ -1,9 +1,19 @@
+"use client";
 // libs
 import { SkipForward } from "lucide-react";
+// hooks
+import { usePlayer } from "@/contexts/PlayerProvider";
 
 const SkipForwardButton = () => {
+  const { playNext, currentSongIndex, queue } = usePlayer();
+  const disabled = currentSongIndex < 0 || currentSongIndex >= queue.length;
+
   return (
-    <button className="text-muted-foreground hover:text-foreground cursor-pointer">
+    <button
+      onClick={playNext}
+      disabled={disabled}
+      className="text-muted-foreground hover:text-foreground cursor-pointer"
+    >
       <SkipForward className="size-5" />
     </button>
   );
