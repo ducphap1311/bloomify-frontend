@@ -6,7 +6,7 @@ import { usePlayer } from "@/contexts/PlayerProvider";
 
 const SkipForwardButton = () => {
   const { playNext, currentSongIndex, queue } = usePlayer();
-  const disabled = currentSongIndex < 0 || currentSongIndex >= queue.length;
+  const disabled = currentSongIndex < 0 || currentSongIndex >= queue.length - 1;
 
   return (
     <button

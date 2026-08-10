@@ -11,20 +11,33 @@ import SongDateAdded from "../SongDateAdded";
 // others
 import { cn } from "@/lib/utils";
 
-const LikedSongRow = ({ song, index }: { song: ISong; index: number }) => {
-  const { setCurrentTrack, currentTrack, isPlaying } = usePlayer();
-  const isActive = currentTrack?.videoId === song.videoId;
+const LikedSongRow = ({
+  song,
+  index,
+  songs
+}: {
+  song: ISong;
+  index: number;
+  songs: ISong[];
+}) => {
+  const { togglePlay, currentTrack, isPlaying, playQueue } = usePlayer();
+  const isActive = currentTrack?._id === song._id;
   const isCurrentlyPlaying = isActive && isPlaying;
+
+  const handleRowClick = () => {
+    if (isActive) togglePlay();
+    else playQueue(songs, index);
+  };
 
   return (
     <div
-      onClick={() => setCurrentTrack(song)}
+      onClick={handleRowClick}
       className={cn(
         "group hover:bg-muted grid cursor-pointer grid-cols-[2rem_minmax(0,2fr)_minmax(0,1fr)_5rem] items-center gap-4 rounded-md px-4 py-2 transition",
         isActive ? "bg-muted" : "hover:bg-muted"
       )}
     >
-      <SongIndex {...{ index, song }} />
+      <SongIndex {...{ index, song, songs }} />
       <SongInfo {...{ song, isActive, isPlaying: isCurrentlyPlaying }} />
       <SongDateAdded song={song} />
       <SongDuration song={song} />

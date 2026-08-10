@@ -5,14 +5,22 @@ import type { ISong } from "@/types/common";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 
-const SongIndex = ({ song, index }: { song: ISong; index: number }) => {
-  const { currentTrack, isPlaying, togglePlay, setCurrentTrack } = usePlayer();
-  const isActive = currentTrack?.videoId === song.videoId;
+const SongIndex = ({
+  song,
+  index,
+  songs
+}: {
+  song: ISong;
+  index: number;
+  songs: ISong[];
+}) => {
+  const { currentTrack, isPlaying, togglePlay, playQueue } = usePlayer();
+  const isActive = currentTrack?._id === song._id;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (isActive) togglePlay();
-    else setCurrentTrack(song);
+    else playQueue(songs, index);
   };
 
   return (
