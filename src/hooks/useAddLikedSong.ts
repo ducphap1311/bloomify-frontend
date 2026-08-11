@@ -15,7 +15,21 @@ const useAddLikedSongs = () => {
   return useMutation({
     mutationFn: ({ _id, ...song }: ISong) =>
       axiosClient.post(ADD_LIKED_SONG, song),
-    onSuccess: () => {
+    onMutate: async (song) => {
+      await queryClient.cancelQueries({ queryKey: [GET_LIKED_SONGS] });
+      const previous = queryClient.getQueryData<ISong[]>([GET_LIKED_SONGS]);
+
+      queryClient.setQueryData<ISong[]>([GET_LIKED_SONGS], (old = []) =>
+        old.some((s) => s.videoId === song.videoId) ? old : [song, ...old]
+      );
+
+      return { previous };
+    },
+    onError: (_err, _song, context) => {
+      if (context?.previous)
+        queryClient.setQueryData([GET_LIKED_SONGS], context.previous);
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: [GET_LIKED_SONGS] });
     }
   });

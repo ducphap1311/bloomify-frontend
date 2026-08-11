@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
+import { ISong } from "@/types/common";
 
 const { GET_LIKED_SONGS } = CONSTANTS.ENDPOINTS;
 
@@ -11,7 +12,21 @@ const useDeleteLikedSong = () => {
 
   return useMutation({
     mutationFn: (id: string) => axiosClient.delete(`${GET_LIKED_SONGS}/${id}`),
-    onSuccess: () => {
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: [GET_LIKED_SONGS] });
+      const previous = queryClient.getQueryData<ISong[]>([GET_LIKED_SONGS]);
+
+      queryClient.setQueryData<ISong[]>([GET_LIKED_SONGS], (old = []) =>
+        old.filter((s) => s._id !== id)
+      );
+
+      return { previous };
+    },
+    onError: (_err, _id, context) => {
+      if (context?.previous)
+        queryClient.setQueryData([GET_LIKED_SONGS], context.previous);
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: [GET_LIKED_SONGS] });
     }
   });

@@ -1,5 +1,5 @@
 // libs
-import { Heart, Home, Library, Plus, Search } from "lucide-react";
+import { Heart, Home, Library, Search } from "lucide-react";
 
 export const MAIN_NAV = [
   { icon: Home, label: "Home", href: "/" },
@@ -8,6 +8,5 @@ export const MAIN_NAV = [
 ];
 
 export const ACTIONS = [
-  { icon: Plus, label: "Create Playlist", href: "/create-playlist" },
   { icon: Heart, label: "Liked Songs", href: "/liked-songs" }
 ];
