@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ISong, SetState } from "@/types/common";
 // others
 import CONSTANTS from "@/constants";
+import { shuffle } from "@/utils";
 
 const { PLAYER_ELEMENT_ID } = CONSTANTS;
 
@@ -23,10 +24,16 @@ interface PlayerContextValue {
   queue: ISong[];
   currentSongIndex: number;
   isShuffle: boolean;
-  playQueue: (songs: ISong[], startIndex: number) => void;
   playNext: () => void;
   playPrevious: () => void;
   toggleShuffle: () => void;
+  currentQueueId: string | null;
+  playQueue: (
+    songs: ISong[],
+    startIndex: number,
+    queueId?: string | null
+  ) => void;
+  startShuffled: (songs: ISong[], queueId?: string | null) => void;
 }
 
 export const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -46,6 +53,8 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   const [isShuffle, setIsShuffle] = useState<boolean>(false);
   const queueRef = useRef(queue);
   const songIndexRef = useRef(currentSongIndex);
+  const [currentQueueId, setCurrentQueueId] = useState<string | null>(null);
+  const [originalQueue, setOriginalQueue] = useState<ISong[]>([]);
 
   useEffect(() => {
     queueRef.current = queue;
@@ -154,12 +163,19 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     setVolume(value);
   };
 
-  const playQueue = (songs: ISong[], startIndex = 0) => {
+  const playQueue = (
+    songs: ISong[],
+    startIndex = 0,
+    queueId: string | null = null
+  ) => {
     if (!songs.length) return;
 
     setQueue(songs);
     setCurrentSongIndex(startIndex);
     setCurrentTrack(songs[startIndex]);
+    setCurrentQueueId(queueId);
+    setOriginalQueue(songs);
+    setIsShuffle(false);
   };
 
   const playNext = () => {
@@ -178,7 +194,37 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const toggleShuffle = () => setIsShuffle((prev) => !prev);
+  const toggleShuffle = () => {
+    const next = !isShuffle;
+    setIsShuffle((prev) => !prev);
+
+    if (!currentTrack) return;
+
+    if (next) {
+      const rest = originalQueue.filter((s) => s._id !== currentTrack._id);
+      setQueue([currentTrack, ...shuffle(rest)]);
+      setCurrentSongIndex(0);
+    } else {
+      const idx = originalQueue.findIndex((s) => s._id === currentTrack._id);
+      setQueue(originalQueue);
+      setCurrentSongIndex(idx >= 0 ? idx : 0);
+    }
+  };
+
+  const startShuffled = (songs: ISong[], queueId: string | null = null) => {
+    if (!songs.length) return;
+
+    const start = Math.floor(Math.random() * songs.length);
+    const first = songs[start];
+    const rest = songs.filter((_, i) => i !== start);
+
+    setOriginalQueue(songs);
+    setQueue([first, ...shuffle(rest)]);
+    setCurrentSongIndex(0);
+    setCurrentTrack(first);
+    setCurrentQueueId(queueId);
+    setIsShuffle(true);
+  };
 
   return (
     <PlayerContext.Provider
@@ -200,7 +246,9 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
         playQueue,
         playNext,
         playPrevious,
-        toggleShuffle
+        toggleShuffle,
+        currentQueueId,
+        startShuffled
       }}
     >
       {children}

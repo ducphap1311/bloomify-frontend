@@ -20,7 +20,7 @@ const useAddLikedSongs = () => {
       const previous = queryClient.getQueryData<ISong[]>([GET_LIKED_SONGS]);
 
       queryClient.setQueryData<ISong[]>([GET_LIKED_SONGS], (old = []) =>
-        old.some((s) => s.videoId === song.videoId) ? old : [song, ...old]
+        old.some((s) => s.videoId === song.videoId) ? old : [...old, song]
       );
 
       return { previous };

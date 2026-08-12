@@ -1,42 +1,40 @@
 "use client";
 // libs
 import { Shuffle } from "lucide-react";
-// types
-import type { ISong } from "@/types/common";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
 import { useLikedSongs } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
+import CONSTANTS from "@/constants";
 
-const shuffle = (songs: ISong[]) => {
-  const arr = [...songs];
-
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-
-  return arr;
-};
+const { LIKED_QUEUE_ID } = CONSTANTS;
 
 const ShuffleButton = () => {
-  const { playQueue, isShuffle, toggleShuffle } = usePlayer();
+  const { isShuffle, toggleShuffle, startShuffled, currentQueueId } =
+    usePlayer();
   const { data: likedSongs } = useLikedSongs();
 
   const handleShuffle = () => {
     if (!likedSongs?.length) return;
 
-    toggleShuffle();
-    playQueue(shuffle(likedSongs), 0);
+    if (currentQueueId === LIKED_QUEUE_ID) {
+      toggleShuffle();
+    } else {
+      startShuffled(likedSongs, LIKED_QUEUE_ID);
+    }
   };
 
   return (
     <button
       onClick={handleShuffle}
+      disabled={!likedSongs?.length}
+      aria-pressed={isShuffle}
       className={cn(
-        "text-muted-foreground hover:text-foreground cursor-pointer transition",
-        isShuffle && "text-foreground"
+        "relative cursor-pointer transition disabled:opacity-50",
+        isShuffle
+          ? "text-blue-500"
+          : "text-muted-foreground hover:text-foreground"
       )}
     >
       <Shuffle className="size-5" />
