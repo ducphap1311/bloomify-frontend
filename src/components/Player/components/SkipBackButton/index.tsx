@@ -17,7 +17,7 @@ const SkipBackButton = () => {
     <button
       onClick={handlePrev}
       disabled={disabled}
-      className="text-muted-foreground hover:text-foreground cursor-pointer"
+      className="text-muted-foreground hover:text-foreground cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
     >
       <SkipBack className="size-5" />
     </button>

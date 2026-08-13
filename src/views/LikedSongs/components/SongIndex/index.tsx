@@ -4,6 +4,10 @@ import { Pause, Play } from "lucide-react";
 import type { ISong } from "@/types/common";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
+// others
+import CONSTANTS from "@/constants";
+
+const { LIKED_QUEUE_ID } = CONSTANTS;
 
 const SongIndex = ({
   song,
@@ -20,7 +24,7 @@ const SongIndex = ({
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (isActive) togglePlay();
-    else playQueue(songs, index);
+    else playQueue(songs, index, LIKED_QUEUE_ID);
   };
 
   return (

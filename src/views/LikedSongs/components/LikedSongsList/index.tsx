@@ -4,11 +4,13 @@ import LikedSongRow from "../LikedSongRow";
 import SongRowSkeleton from "../SongRowSkeleton";
 import LikedSongsError from "../LikedSongsError";
 import LikedSongEmpty from "../LikedSongEmpty";
+import LikedSongNoResults from "../LikedSongNoResults";
 // hooks
-import { useLikedSongs } from "@/hooks";
+import { useLikedSongsFilter } from "@/contexts/LikedSongFilterProvider";
 
 const LikedSongsList = () => {
-  const { data: songs, isLoading, isError, refetch } = useLikedSongs();
+  const { visibleSongs, songs, isLoading, isError, refetch, query } =
+    useLikedSongsFilter();
 
   if (isLoading) {
     return (
@@ -28,10 +30,17 @@ const LikedSongsList = () => {
     return <LikedSongEmpty />;
   }
 
+  if (!visibleSongs.length) {
+    return <LikedSongNoResults query={query} />;
+  }
+
   return (
     <div className="mt-2 flex flex-col">
-      {songs.map((song, index) => (
-        <LikedSongRow key={song._id} {...{ song, index, songs }} />
+      {visibleSongs.map((song, index) => (
+        <LikedSongRow
+          key={song._id}
+          {...{ song, index, songs: visibleSongs }}
+        />
       ))}
     </div>
   );

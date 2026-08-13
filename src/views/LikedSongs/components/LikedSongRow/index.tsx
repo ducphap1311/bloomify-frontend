@@ -10,6 +10,9 @@ import SongDuration from "../SongDuration";
 import SongDateAdded from "../SongDateAdded";
 // others
 import { cn } from "@/lib/utils";
+import CONSTANTS from "@/constants";
+
+const { LIKED_QUEUE_ID } = CONSTANTS;
 
 const LikedSongRow = ({
   song,
@@ -26,7 +29,7 @@ const LikedSongRow = ({
 
   const handleRowClick = () => {
     if (isActive) togglePlay();
-    else playQueue(songs, index);
+    else playQueue(songs, index, LIKED_QUEUE_ID);
   };
 
   return (

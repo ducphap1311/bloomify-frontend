@@ -196,7 +196,7 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
 
   const toggleShuffle = () => {
     const next = !isShuffle;
-    setIsShuffle((prev) => !prev);
+    setIsShuffle(next);
 
     if (!currentTrack) return;
 

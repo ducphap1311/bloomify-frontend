@@ -34,7 +34,15 @@ const CreatePlaylistForm = ({ onClose }: { onClose: () => void }) => {
       </div>
 
       <div className="flex justify-end gap-2 pt-1">
-        <DialogClose render={<Button type="button" variant="outline" />}>
+        <DialogClose
+          render={
+            <Button
+              type="button"
+              variant="outline"
+              className="cursor-pointer"
+            />
+          }
+        >
           Cancel
         </DialogClose>
         <Button

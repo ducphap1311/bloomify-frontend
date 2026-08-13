@@ -12,7 +12,7 @@ const SkipForwardButton = () => {
     <button
       onClick={playNext}
       disabled={disabled}
-      className="text-muted-foreground hover:text-foreground cursor-pointer"
+      className="text-muted-foreground hover:text-foreground cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
     >
       <SkipForward className="size-5" />
     </button>
