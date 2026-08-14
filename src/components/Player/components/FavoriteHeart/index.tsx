@@ -1,37 +1,29 @@
 "use client";
 // libs
 import { Heart } from "lucide-react";
-import { useState } from "react";
 // hooks
 import { usePlayer } from "@/contexts/PlayerProvider";
-import { useAddLikedSongs, useDeleteLikedSong } from "@/hooks";
+import { useAddLikedSongs, useDeleteLikedSong, useLikedSongs } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 
 const FavoriteHeart = () => {
   const { currentTrack } = usePlayer();
+  const { data: likedSongs = [] } = useLikedSongs();
   const { mutate: addLikedSong, isPending: isAdding } = useAddLikedSongs();
   const { mutate: deleteLikedSong, isPending: isDeleting } =
     useDeleteLikedSong();
 
-  const [isLiked, setIsLiked] = useState<boolean>(
-    currentTrack?.isLiked ?? false
-  );
+  const liked = likedSongs.find((s) => s.videoId === currentTrack?.videoId);
+  const isLiked = Boolean(liked);
 
   const toggleFavorite = () => {
     if (!currentTrack) return;
 
-    const next = !isLiked;
-    setIsLiked(next);
-
-    if (next) {
-      addLikedSong(currentTrack, {
-        onError: () => setIsLiked(false)
-      });
-    } else {
-      deleteLikedSong(currentTrack?._id as string, {
-        onError: () => setIsLiked(true)
-      });
+    if (!isLiked) {
+      addLikedSong(currentTrack);
+    } else if (liked?._id) {
+      deleteLikedSong(liked._id);
     }
   };
 

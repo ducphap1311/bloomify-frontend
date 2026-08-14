@@ -19,11 +19,24 @@ const useAddLikedSongs = () => {
       await queryClient.cancelQueries({ queryKey: [GET_LIKED_SONGS] });
       const previous = queryClient.getQueryData<ISong[]>([GET_LIKED_SONGS]);
 
+      const optimistic: ISong = {
+        ...song,
+        isLiked: true,
+        likedAt: new Date().toISOString()
+      };
       queryClient.setQueryData<ISong[]>([GET_LIKED_SONGS], (old = []) =>
-        old.some((s) => s.videoId === song.videoId) ? old : [...old, song]
+        old.some((s) => s.videoId === song.videoId) ? old : [optimistic, ...old]
       );
 
       return { previous };
+    },
+    onSuccess: (res) => {
+      const saved = res.data.song;
+      queryClient.setQueryData<ISong[]>([GET_LIKED_SONGS], (old = []) =>
+        old.map((s) =>
+          s.videoId === saved.videoId ? { ...s, _id: saved._id } : s
+        )
+      );
     },
     onError: (_err, _song, context) => {
       if (context?.previous)

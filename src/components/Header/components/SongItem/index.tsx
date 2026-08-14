@@ -14,14 +14,14 @@ const SongItem = ({
   song: ISong;
   handleSelect: (value: string) => void;
 }) => {
-  const { setCurrentTrack } = usePlayer();
+  const { playQueue } = usePlayer();
 
   return (
     <CommandItem
       key={song.videoId}
       value={song.videoId}
       onSelect={() => {
-        setCurrentTrack(song);
+        playQueue([song], 0);
         handleSelect(song.title);
       }}
       className="flex cursor-pointer items-center gap-3"

@@ -12,12 +12,12 @@ const useSearchSongs = (query: string) =>
   useQuery({
     queryKey: [SEARCH_SONGS, query],
     queryFn: async ({ signal }) => {
-      const response = await axiosClient.get<ISong[]>(SEARCH_SONGS, {
+      const { data } = await axiosClient.get<{ songs: ISong[] }>(SEARCH_SONGS, {
         params: { q: query },
         signal
       });
 
-      return response.data;
+      return data;
     },
     enabled: query.trim().length > 0
   });

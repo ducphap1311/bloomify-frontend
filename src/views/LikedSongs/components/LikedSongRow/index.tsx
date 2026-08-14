@@ -23,8 +23,10 @@ const LikedSongRow = ({
   index: number;
   songs: ISong[];
 }) => {
-  const { togglePlay, currentTrack, isPlaying, playQueue } = usePlayer();
-  const isActive = currentTrack?._id === song._id;
+  const { togglePlay, currentTrack, isPlaying, playQueue, currentQueueId } =
+    usePlayer();
+  const isActive =
+    currentTrack?._id === song._id && currentQueueId === LIKED_QUEUE_ID;
   const isCurrentlyPlaying = isActive && isPlaying;
 
   const handleRowClick = () => {

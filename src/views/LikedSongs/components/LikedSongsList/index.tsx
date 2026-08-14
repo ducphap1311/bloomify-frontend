@@ -38,7 +38,7 @@ const LikedSongsList = () => {
     <div className="mt-2 flex flex-col">
       {visibleSongs.map((song, index) => (
         <LikedSongRow
-          key={song._id}
+          key={song.videoId}
           {...{ song, index, songs: visibleSongs }}
         />
       ))}

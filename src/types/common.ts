@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction } from "react";
 export type SetState<T> = Dispatch<SetStateAction<T>>;
 
 export interface ISong {
-  _id: string;
+  _id: string | null;
   videoId: string;
   title: string;
   author: string;
@@ -12,4 +12,5 @@ export interface ISong {
   duration: string;
   isLiked?: boolean;
   createdAt?: string;
+  likedAt?: string;
 }

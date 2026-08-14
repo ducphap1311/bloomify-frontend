@@ -16,6 +16,7 @@ const useLikedSongs = () => {
       const { data } = await axiosClient.get<{ songs: ISong[] }>(
         GET_LIKED_SONGS,
         {
+          params: { limit: 100 },
           signal
         }
       );

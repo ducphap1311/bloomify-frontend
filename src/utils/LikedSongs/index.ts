@@ -15,7 +15,7 @@ export const filterSongs = (songs: ISong[], query: string) => {
   );
 };
 
-export const sortSongs = (songs: ISong[], key: SortKey, dir: SortDir) => {
+export const sortSongs = (songs: ISong[] = [], key: SortKey, dir: SortDir) => {
   const factor = dir === "asc" ? 1 : -1;
 
   return [...songs].sort((a, b) => {
@@ -32,8 +32,8 @@ export const sortSongs = (songs: ISong[], key: SortKey, dir: SortDir) => {
       case "dateAdded":
       default:
         return (
-          (new Date(a.createdAt ?? 0).getTime() -
-            new Date(b.createdAt ?? 0).getTime()) *
+          (new Date(a.likedAt ?? 0).getTime() -
+            new Date(b.likedAt ?? 0).getTime()) *
           factor
         );
     }

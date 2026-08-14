@@ -18,8 +18,10 @@ const SongIndex = ({
   index: number;
   songs: ISong[];
 }) => {
-  const { currentTrack, isPlaying, togglePlay, playQueue } = usePlayer();
-  const isActive = currentTrack?._id === song._id;
+  const { currentTrack, isPlaying, togglePlay, playQueue, currentQueueId } =
+    usePlayer();
+  const isActive =
+    currentTrack?._id === song._id && currentQueueId === LIKED_QUEUE_ID;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
