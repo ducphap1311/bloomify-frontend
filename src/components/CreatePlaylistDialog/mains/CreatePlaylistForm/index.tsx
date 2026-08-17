@@ -1,20 +1,37 @@
 "use client";
 // libs
-import { useState } from "react";
+import { SubmitEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 // components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DialogClose } from "@/components/ui/dialog";
+// hooks
+import { useCreatePlaylist } from "@/hooks";
+// others
+import CONSTANTS from "@/constants";
+
+const { ROUTES } = CONSTANTS;
 
 const CreatePlaylistForm = ({ onClose }: { onClose: () => void }) => {
   const [name, setName] = useState("");
+  const router = useRouter();
+  const { mutate, isPending } = useCreatePlaylist();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim()) return;
 
-    setName("");
-    onClose();
+    mutate(
+      { name: name.trim() },
+      {
+        onSuccess: () => {
+          setName("");
+          onClose();
+          router.push(ROUTES.LIBRARY);
+        }
+      }
+    );
   };
 
   return (
@@ -47,8 +64,9 @@ const CreatePlaylistForm = ({ onClose }: { onClose: () => void }) => {
         </DialogClose>
         <Button
           type="submit"
-          disabled={!name.trim()}
-          className="bg-blue-600 text-white hover:bg-blue-600/90"
+          loading={isPending}
+          disabled={!name.trim() || isPending}
+          className="cursor-pointer bg-blue-600 text-white hover:bg-blue-600/90"
         >
           Create
         </Button>

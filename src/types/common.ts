@@ -14,3 +14,12 @@ export interface ISong {
   createdAt?: string;
   likedAt?: string;
 }
+
+export interface IPlaylist {
+  _id: string;
+  name: string;
+  description?: string;
+  ownerId: string;
+  createdAt: string;
+  updatedAt: string;
+}

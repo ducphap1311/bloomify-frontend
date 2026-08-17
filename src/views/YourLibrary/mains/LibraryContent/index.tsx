@@ -1,0 +1,64 @@
+"use client";
+// libs
+import { useState } from "react";
+// dataSources
+import { LIBRARY_GRADIENTS } from "@/dataSources/YourLibrary";
+// components
+import {
+  ILibraryItem,
+  TLibrarySortKey,
+  TLibraryTab
+} from "@/types/YourLibrary";
+import LibraryTabs from "../../components/LibraryTabs";
+import LibrarySort from "../../components/LibrarySort";
+import LibraryGrid from "../../components/LibraryGrid";
+// hooks
+import { useLikedSongs, usePlaylists } from "@/hooks";
+
+const LibraryContent = () => {
+  const [tab, setTab] = useState<TLibraryTab>("all");
+  const [sort, setSort] = useState<TLibrarySortKey>("recent");
+  const { data: likedSongs = [] } = useLikedSongs();
+  const { data: playlists = [], isLoading } = usePlaylists();
+
+  const likedItem: ILibraryItem = {
+    id: "liked",
+    title: "Liked Songs",
+    subtitle: `${likedSongs.length} songs · Liked`,
+    href: "/liked-songs",
+    gradient: "from-violet-500 to-purple-600",
+    kind: "liked"
+  };
+
+  const playlistItems: ILibraryItem[] = playlists.map((p, i) => ({
+    id: p._id,
+    title: p.name,
+    subtitle: "Playlist",
+    gradient: LIBRARY_GRADIENTS[i % LIBRARY_GRADIENTS.length],
+    kind: "playlist"
+  }));
+
+  const sortedPlaylists =
+    sort === "name"
+      ? [...playlistItems].sort((a, b) => a.title.localeCompare(b.title))
+      : playlistItems;
+
+  const items =
+    tab === "liked"
+      ? [likedItem]
+      : tab === "playlists"
+        ? sortedPlaylists
+        : [likedItem, ...sortedPlaylists];
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <LibraryTabs tab={tab} setTab={setTab} />
+        <LibrarySort sort={sort} setSort={setSort} />
+      </div>
+      <LibraryGrid items={items} isLoading={isLoading} />
+    </div>
+  );
+};
+
+export default LibraryContent;

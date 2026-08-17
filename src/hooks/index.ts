@@ -7,6 +7,8 @@ import useSearchSongs from "./useSearchSongs";
 import useSignIn from "./useSignIn";
 import useSignUp from "./useSignUp";
 import useSignOut from "./useSignOut";
+import useCreatePlaylist from "./useCreatePlaylist";
+import usePlaylists from "./usePlaylists";
 
 export {
   useAddLikedSongs,
@@ -17,5 +19,7 @@ export {
   useSearchSongs,
   useSignIn,
   useSignUp,
-  useSignOut
+  useSignOut,
+  useCreatePlaylist,
+  usePlaylists
 };
