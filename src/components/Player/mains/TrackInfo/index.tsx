@@ -1,9 +1,10 @@
 "use client";
-import { usePlayer } from "@/contexts/PlayerProvider";
 // components
 import FavoriteHeart from "../../components/FavoriteHeart";
 import TrackDetails from "../../components/TrackDetails";
 import AddToPlaylistMenu from "@/components/AddToPlaylistMenu";
+// hooks
+import { usePlayer } from "@/contexts/PlayerProvider";
 
 const TrackInfo = () => {
   const { currentTrack } = usePlayer();

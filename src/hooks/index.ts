@@ -9,6 +9,9 @@ import useSignUp from "./useSignUp";
 import useSignOut from "./useSignOut";
 import useCreatePlaylist from "./useCreatePlaylist";
 import usePlaylists from "./usePlaylists";
+import usePlaylist from "./usePlaylist";
+import useAddSongToPlaylist from "./useAddSongToPlaylist";
+import useRemoveSongFromPlaylist from "./useRemoveSongFromPlaylist";
 
 export {
   useAddLikedSongs,
@@ -21,5 +24,8 @@ export {
   useSignUp,
   useSignOut,
   useCreatePlaylist,
-  usePlaylists
+  usePlaylists,
+  usePlaylist,
+  useAddSongToPlaylist,
+  useRemoveSongFromPlaylist
 };

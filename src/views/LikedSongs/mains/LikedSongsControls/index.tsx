@@ -4,7 +4,7 @@ import LikedSongsFilter from "../../components/LikedSongsFilter";
 
 const LikedSongsControls = () => {
   return (
-    <div className="flex items-center justify-between px-8 py-4">
+    <div className="flex items-center justify-between px-8 pt-1 pb-4">
       <LikedSongsActions />
       <LikedSongsFilter />
     </div>
