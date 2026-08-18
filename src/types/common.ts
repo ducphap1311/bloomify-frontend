@@ -22,4 +22,17 @@ export interface IPlaylist {
   ownerId: string;
   createdAt: string;
   updatedAt: string;
+  songCount: number;
+}
+
+export interface IPlaylistSong extends ISong {
+  position: number;
+}
+
+export interface IPlaylistDetails {
+  _id: string;
+  name: string;
+  description?: string;
+  songCount: number;
+  songs: IPlaylistSong[];
 }
