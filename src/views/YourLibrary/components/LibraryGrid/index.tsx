@@ -2,6 +2,7 @@
 import type { ILibraryItem } from "@/types/YourLibrary";
 // components
 import LibraryCard from "../LibraryCard";
+import LibraryGridSkeleton from "../LibraryGridSkeleton";
 
 const LibraryGrid = ({
   items,
@@ -10,17 +11,7 @@ const LibraryGrid = ({
   items: ILibraryItem[];
   isLoading: boolean;
 }) => {
-  if (isLoading)
-    return (
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-5">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div
-            key={i}
-            className="bg-muted aspect-square animate-pulse rounded-xl"
-          />
-        ))}
-      </div>
-    );
+  if (isLoading) return <LibraryGridSkeleton />;
 
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-5">

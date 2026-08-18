@@ -1,14 +1,15 @@
 "use client";
 // libs
 import { useState } from "react";
-// dataSources
-import { LIBRARY_GRADIENTS } from "@/dataSources/YourLibrary";
-// components
-import {
+// types
+import type {
   ILibraryItem,
   TLibrarySortKey,
   TLibraryTab
 } from "@/types/YourLibrary";
+// dataSources
+import { LIBRARY_GRADIENTS } from "@/dataSources/YourLibrary";
+// components
 import LibraryTabs from "../../components/LibraryTabs";
 import LibrarySort from "../../components/LibrarySort";
 import LibraryGrid from "../../components/LibraryGrid";
@@ -33,9 +34,10 @@ const LibraryContent = () => {
   const playlistItems: ILibraryItem[] = playlists.map((p, i) => ({
     id: p._id,
     title: p.name,
-    subtitle: "Playlist",
+    subtitle: `${p.songCount} songs · Playlist`,
     gradient: LIBRARY_GRADIENTS[i % LIBRARY_GRADIENTS.length],
-    kind: "playlist"
+    kind: "playlist",
+    href: `/playlists/${p._id}`
   }));
 
   const sortedPlaylists =

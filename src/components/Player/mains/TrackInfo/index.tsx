@@ -3,6 +3,7 @@ import { usePlayer } from "@/contexts/PlayerProvider";
 // components
 import FavoriteHeart from "../../components/FavoriteHeart";
 import TrackDetails from "../../components/TrackDetails";
+import AddToPlaylistMenu from "@/components/AddToPlaylistMenu";
 
 const TrackInfo = () => {
   const { currentTrack } = usePlayer();
@@ -11,6 +12,7 @@ const TrackInfo = () => {
     <div className="flex items-center gap-3">
       <TrackDetails />
       <FavoriteHeart key={currentTrack?.videoId} />
+      <AddToPlaylistMenu song={currentTrack} />
     </div>
   );
 };

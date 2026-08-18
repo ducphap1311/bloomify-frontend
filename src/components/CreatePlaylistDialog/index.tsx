@@ -11,11 +11,22 @@ import {
 } from "@/components/ui/dialog";
 import CreatePlaylistForm from "./mains/CreatePlaylistForm";
 
-const CreatePlaylistDialog = ({ children }: { children: React.ReactNode }) => {
-  const [open, setOpen] = useState<boolean>(false);
+const CreatePlaylistDialog = ({
+  children,
+  open,
+  onOpenChange
+}: {
+  children?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) => {
+  const [internalOpen, setInternalOpen] = useState<boolean>(false);
+  const isControlled = open !== undefined;
+  const actualOpen = isControlled ? open : internalOpen;
+  const setOpen = isControlled ? onOpenChange! : setInternalOpen;
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={actualOpen} onOpenChange={setOpen}>
       {children}
       <DialogContent className="gap-5 p-6 sm:max-w-md">
         <DialogHeader className="gap-1.5">
