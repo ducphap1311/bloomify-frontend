@@ -21,6 +21,7 @@ const ShuffleQueueButton = ({
 
   const handleShuffle = () => {
     if (!songs.length) return;
+
     if (currentQueueId === queueId) toggleShuffle();
     else startShuffled(songs, queueId);
   };
