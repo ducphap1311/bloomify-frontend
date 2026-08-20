@@ -18,10 +18,11 @@ const EmailField = () => {
       <Input
         id="email"
         type="email"
-        placeholder="Enter your email"
+        placeholder="you@example.com"
         aria-invalid={!!errors.email}
-        className="placeholder:text-muted-foreground/60 focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register("email")}
+        autoComplete="email"
       />
       <FieldError errors={[errors.email]} />
     </Field>

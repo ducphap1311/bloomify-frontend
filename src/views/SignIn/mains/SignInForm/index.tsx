@@ -46,10 +46,10 @@ const SignInForm = () => {
     <FormProvider {...methods}>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-card space-y-2 rounded-2xl border p-8 shadow-sm"
+        className="bg-card space-y-5 rounded-2xl border p-8 shadow-sm"
       >
         <SignInTitles />
-        <FieldGroup>
+        <FieldGroup className="gap-3">
           <EmailField />
           <PasswordField />
           <SignInButton />

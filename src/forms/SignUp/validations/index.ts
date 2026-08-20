@@ -11,7 +11,12 @@ const PASSWORD_REGEX =
 export const signUpSchema = z
   .object({
     [USERNAME]: z.string().min(3, "User name must be at least 3 characters"),
-    [EMAIL]: z.email("Email is invalid"),
+    [EMAIL]: z.email({
+      error: (issue) =>
+        issue.input === ""
+          ? "Email is required"
+          : "Please enter a valid email address"
+    }),
     [PASSWORD]: z
       .string()
       .nonempty("Password is required")

@@ -49,7 +49,7 @@ const SignUpForm = () => {
         className="bg-card space-y-5 rounded-2xl border p-8 shadow-sm"
       >
         <SignUpTitles />
-        <FieldGroup>
+        <FieldGroup className="gap-2">
           <UserNameField />
           <EmailField />
           <PasswordField />

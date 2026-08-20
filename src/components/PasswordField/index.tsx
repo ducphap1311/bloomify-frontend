@@ -21,10 +21,10 @@ const PasswordField = () => {
       <FieldLabel htmlFor="password">Password</FieldLabel>
       <PasswordInput
         id="password"
-        placeholder="Enter your password"
         aria-invalid={!!errors.password}
-        className="placeholder:text-muted-foreground/60 focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register(PASSWORD)}
+        placeholder="••••••••"
       />
       <FieldError errors={[errors.password]} />
     </Field>

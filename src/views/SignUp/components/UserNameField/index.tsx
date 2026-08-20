@@ -21,10 +21,10 @@ const UserNameField = () => {
       <FieldLabel htmlFor="username">Username</FieldLabel>
       <Input
         id="username"
-        placeholder="Enter your username"
         aria-invalid={!!errors.username}
+        className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register(USERNAME)}
-        className="placeholder:text-muted-foreground/60 focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
+        placeholder="la la land"
       />
       <FieldError errors={[errors.username]} />
     </Field>
