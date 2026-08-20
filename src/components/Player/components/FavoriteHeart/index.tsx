@@ -2,8 +2,12 @@
 // libs
 import { Heart } from "lucide-react";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
-import { useAddLikedSongs, useDeleteLikedSong, useLikedSongs } from "@/hooks";
+import {
+  useAddLikedSongs,
+  useDeleteLikedSong,
+  useLikedSongs,
+  usePlayer
+} from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 

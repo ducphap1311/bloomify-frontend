@@ -2,7 +2,7 @@
 // types
 import type { ISong } from "@/types/common";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 // components
 import SongIndex from "../SongIndex";
 import SongInfo from "../SongInfo";

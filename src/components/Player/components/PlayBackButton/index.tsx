@@ -2,7 +2,7 @@
 // libs
 import { Pause, Play } from "lucide-react";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const PlayBackButton = () => {
   const { isPlaying, togglePlay } = usePlayer();

@@ -2,7 +2,7 @@
 // libs
 import { Repeat } from "lucide-react";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 

@@ -4,7 +4,7 @@ import Image from "next/image";
 // components
 import NowPlayingBars from "@/components/NowPlayingBars";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 

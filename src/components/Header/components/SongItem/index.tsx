@@ -5,7 +5,7 @@ import type { ISong } from "@/types/common";
 // components
 import { CommandItem } from "@/components/ui/command";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const SongItem = ({
   song,

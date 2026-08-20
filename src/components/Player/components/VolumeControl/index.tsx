@@ -5,7 +5,7 @@ import { useRef } from "react";
 // components
 import { Slider } from "@/components/ui/slider";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const VolumeControl = () => {
   const { volume, changeVolume } = usePlayer();

@@ -2,7 +2,7 @@
 // libs
 import { Slider } from "@/components/ui/slider";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const formatTime = (seconds: number) => {
   const h = Math.floor(seconds / 3600);

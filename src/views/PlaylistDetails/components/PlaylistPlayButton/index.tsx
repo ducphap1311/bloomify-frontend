@@ -3,7 +3,7 @@ import { Pause, Play } from "lucide-react";
 // types
 import type { IPlaylistDetails } from "@/types/common";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const PlaylistPlayButton = ({ playlist }: { playlist: IPlaylistDetails }) => {
   const { playQueue, togglePlay, isPlaying, currentQueueId } = usePlayer();

@@ -2,7 +2,7 @@
 // libs
 import { SkipForward } from "lucide-react";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const SkipForwardButton = () => {
   const { playNext, currentSongIndex, queue } = usePlayer();

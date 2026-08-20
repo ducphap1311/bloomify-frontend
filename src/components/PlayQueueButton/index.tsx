@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 // types
 import type { ISong } from "@/types/common";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const PlayQueueButton = ({
   songs,

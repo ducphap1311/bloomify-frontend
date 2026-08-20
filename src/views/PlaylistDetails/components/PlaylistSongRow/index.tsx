@@ -6,7 +6,7 @@ import PlaylistSongIndex from "../PlaylistSongIndex";
 import RemoveSongButton from "../RemoveSongButton";
 import SongInfo from "@/views/LikedSongs/components/SongInfo";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
 

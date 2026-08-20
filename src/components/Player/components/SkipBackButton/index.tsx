@@ -2,7 +2,7 @@
 // libs
 import { SkipBack } from "lucide-react";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const SkipBackButton = () => {
   const { playPrevious, seek, currentTime, currentSongIndex } = usePlayer();

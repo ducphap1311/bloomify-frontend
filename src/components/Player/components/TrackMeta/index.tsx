@@ -1,6 +1,6 @@
 "use client";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const TrackMeta = () => {
   const { currentTrack } = usePlayer();

@@ -4,7 +4,7 @@ import FavoriteHeart from "../../components/FavoriteHeart";
 import TrackDetails from "../../components/TrackDetails";
 import AddToPlaylistMenu from "@/components/AddToPlaylistMenu";
 // hooks
-import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayer } from "@/hooks";
 
 const TrackInfo = () => {
   const { currentTrack } = usePlayer();
