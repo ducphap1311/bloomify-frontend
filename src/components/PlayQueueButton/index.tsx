@@ -26,7 +26,7 @@ const PlayQueueButton = ({
     <button
       onClick={handleClick}
       disabled={!songs.length}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-linear-to-br from-blue-500 to-violet-600 text-white transition hover:scale-105 active:scale-95 disabled:opacity-50"
+      className="bg-brand-gradient flex size-11 cursor-pointer items-center justify-center rounded-full text-white transition hover:scale-105 active:scale-95 disabled:opacity-50"
     >
       {showPause ? (
         <Pause className="size-6 fill-current" />

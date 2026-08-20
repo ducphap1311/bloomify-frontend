@@ -22,7 +22,6 @@ const EmailField = () => {
         aria-invalid={!!errors.email}
         className="focus-visible:border-input h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register("email")}
-        autoComplete="email"
       />
       <FieldError errors={[errors.email]} />
     </Field>

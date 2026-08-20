@@ -19,7 +19,7 @@ const LibraryTabs = ({
           className={cn(
             "cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition",
             tab === t.key
-              ? "bg-blue-600 text-white"
+              ? "bg-brand-gradient text-white"
               : "text-muted-foreground hover:bg-muted"
           )}
           key={t.key}

@@ -5,7 +5,7 @@ import { createContext, useContext, useMemo, useState } from "react";
 import type { ISong } from "@/types/common";
 import type { SortDir, SortKey } from "@/types/LikedSongs";
 // hooks
-import { useLikedSongs, useDebounce } from "@/hooks";
+import { useLikedSongs } from "@/hooks";
 // others
 import { filterSongs, sortSongs } from "@/utils/LikedSongs";
 
@@ -36,11 +36,10 @@ export const LikedSongsFilterProvider = ({
   const [query, setQuery] = useState<string>("");
   const [sortKey, setSortKey] = useState<SortKey>("dateAdded");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
-  const debouncedQuery = useDebounce(query);
 
   const visibleSongs = useMemo(
-    () => sortSongs(filterSongs(songs, debouncedQuery), sortKey, sortDir),
-    [songs, debouncedQuery, sortKey, sortDir]
+    () => sortSongs(filterSongs(songs, query), sortKey, sortDir),
+    [songs, query, sortKey, sortDir]
   );
 
   return (

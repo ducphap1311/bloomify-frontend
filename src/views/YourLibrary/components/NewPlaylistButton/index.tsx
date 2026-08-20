@@ -7,7 +7,7 @@ import CreatePlaylistDialog from "@/components/CreatePlaylistDialog";
 const NewPlaylistButton = () => {
   return (
     <CreatePlaylistDialog>
-      <DialogTrigger className="flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-600/90">
+      <DialogTrigger className="bg-brand-gradient flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium text-white transition hover:brightness-110 active:scale-95">
         <Plus className="size-4" />
         New playlist
       </DialogTrigger>

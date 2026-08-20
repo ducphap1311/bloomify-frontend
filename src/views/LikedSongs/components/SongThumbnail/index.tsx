@@ -23,7 +23,7 @@ const SongThumbnail = ({
           className="size-10 shrink-0 rounded object-cover"
         />
       ) : (
-        <div className="size-10 shrink-0 rounded bg-linear-to-br from-blue-500 to-violet-600" />
+        <div className="bg-brand-gradient size-10 shrink-0 rounded" />
       )}
       {isPlaying && (
         <div className="absolute inset-0 flex items-center justify-center rounded bg-black/50">
