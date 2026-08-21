@@ -1,7 +1,14 @@
 // libs
-import axios from "axios";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 // others
-import { getAccessToken } from "./auth";
+import {
+  getAccessToken,
+  notifyUnauthorized,
+  refreshAccessToken,
+  removeAccessToken
+} from "./auth";
+
+type RetriableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
 const axiosClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -23,4 +30,29 @@ axiosClient.interceptors.request.use((config) => {
   return config;
 });
 
+axiosClient.interceptors.response.use(
+  (response) => response,
+  async (error: AxiosError) => {
+    const original = error.config as RetriableConfig | undefined;
+    const isAuthEndpoint = original?.url?.includes("/auth/");
+
+    if (
+      error.response?.status === 401 &&
+      original &&
+      !original._retry &&
+      !isAuthEndpoint
+    ) {
+      original._retry = true;
+
+      try {
+        const token = await refreshAccessToken();
+        original.headers.Authorization = `Bearer ${token}`;
+        return axiosClient(original);
+      } catch {
+        removeAccessToken();
+        notifyUnauthorized();
+      }
+    }
+  }
+);
 export default axiosClient;

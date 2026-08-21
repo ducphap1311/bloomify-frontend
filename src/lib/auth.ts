@@ -12,6 +12,19 @@ const MIN_DELAY_MS = 5 * 1000;
 let accessToken: string | null = null;
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let refreshPromise: Promise<string> | null = null;
+let onUnauthorized: (() => void) | null = null;
+let notified = false;
+
+export const registerUnauthorizedHandler = (handler: () => void) => {
+  onUnauthorized = handler;
+};
+
+export const notifyUnauthorized = () => {
+  if (notified) return;
+
+  notified = true;
+  onUnauthorized?.();
+};
 
 export const refreshAccessToken = async () => {
   refreshPromise ??= refreshClient
@@ -66,8 +79,10 @@ export const getAccessToken = () => accessToken;
 export const setAccessToken = (token: string | null) => {
   accessToken = token;
 
-  if (token) scheduleProactiveRefresh(token);
-  else clearRefreshTimer();
+  if (token) {
+    notified = false;
+    scheduleProactiveRefresh(token);
+  } else clearRefreshTimer();
 };
 
 export const removeAccessToken = () => {
