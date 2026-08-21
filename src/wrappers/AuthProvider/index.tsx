@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 // others
-import { refreshAccessToken } from "@/lib/axios";
-import { removeAccessToken } from "@/lib/auth";
+import { refreshAccessToken, removeAccessToken } from "@/lib/auth";
 import CONSTANTS from "@/constants";
 
 const { SIGN_IN } = CONSTANTS.ROUTES;
