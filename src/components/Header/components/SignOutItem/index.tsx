@@ -8,7 +8,7 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 // hooks
 import { useSignOut } from "@/hooks";
 // others
-import { removeAccessToken } from "@/lib/auth";
+import { broadcastSignOut, removeAccessToken } from "@/lib/auth";
 import CONSTANTS from "@/constants";
 
 const { ROUTES } = CONSTANTS;
@@ -23,6 +23,7 @@ const SignOutItem = () => {
       onSettled: () => {
         removeAccessToken();
         queryClient.clear();
+        broadcastSignOut();
         router.replace(ROUTES.SIGN_IN);
       }
     });

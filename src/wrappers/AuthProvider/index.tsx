@@ -6,20 +6,33 @@ import { useRouter } from "next/navigation";
 import {
   refreshAccessToken,
   registerUnauthorizedHandler,
-  removeAccessToken
+  removeAccessToken,
+  subscribeAuthChannel
 } from "@/lib/auth";
 import CONSTANTS from "@/constants";
+import { useQueryClient } from "@tanstack/react-query";
 
 const { ROUTES } = CONSTANTS;
 
 const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
-    registerUnauthorizedHandler(() => router.push(ROUTES.SIGN_UP));
+    registerUnauthorizedHandler(() => router.push(ROUTES.SIGN_IN));
+
+    const unsubscribe = subscribeAuthChannel((message) => {
+      if (message.type === "SIGN_OUT") {
+        removeAccessToken();
+        queryClient.clear();
+        router.replace(ROUTES.SIGN_IN);
+      }
+    });
 
     refreshAccessToken().catch(() => removeAccessToken());
-  }, [router]);
+
+    return unsubscribe;
+  }, [router, queryClient]);
 
   return <>{children}</>;
 };

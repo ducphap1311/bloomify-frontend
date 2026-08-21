@@ -6,14 +6,42 @@ import { refreshClient } from "./axios";
 
 const { ENDPOINTS } = CONSTANTS;
 
+type TAuthMessage = { type: "SIGN_OUT" };
+
 const REFRESH_BEFORE_MS = 60 * 1000;
 const MIN_DELAY_MS = 5 * 1000;
+const AUTH_CHANNEL_NAME = "bloomify-auth";
 
 let accessToken: string | null = null;
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let refreshPromise: Promise<string> | null = null;
 let onUnauthorized: (() => void) | null = null;
 let notified = false;
+let authChannel: BroadcastChannel | null = null;
+
+const getAuthChannel = () => {
+  if (typeof window === "undefined") return null;
+
+  authChannel ??= new BroadcastChannel(AUTH_CHANNEL_NAME);
+  return authChannel;
+};
+
+export const broadcastSignOut = () => {
+  getAuthChannel()?.postMessage({ type: "SIGN_OUT" } satisfies TAuthMessage);
+};
+
+export const subscribeAuthChannel = (
+  handler: (message: TAuthMessage) => void
+) => {
+  const channel = getAuthChannel();
+
+  if (!channel) return () => {};
+
+  const listener = (event: MessageEvent<TAuthMessage>) => handler(event.data);
+  channel.addEventListener("message", listener);
+
+  return () => channel.removeEventListener("message", listener);
+};
 
 export const registerUnauthorizedHandler = (handler: () => void) => {
   onUnauthorized = handler;
