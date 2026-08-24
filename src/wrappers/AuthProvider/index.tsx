@@ -1,6 +1,7 @@
 "use client";
 // libs
 import { useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 // others
 import {
@@ -10,7 +11,6 @@ import {
   subscribeAuthChannel
 } from "@/lib/auth";
 import CONSTANTS from "@/constants";
-import { useQueryClient } from "@tanstack/react-query";
 
 const { ROUTES } = CONSTANTS;
 

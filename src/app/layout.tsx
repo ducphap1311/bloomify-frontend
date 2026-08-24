@@ -19,7 +19,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Bloomify",
-  description: "Bloomify player"
+  description:
+    "Stream millions of songs, build playlists, and keep every track you love in one place with Bloomify."
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {

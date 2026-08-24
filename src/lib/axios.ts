@@ -53,6 +53,9 @@ axiosClient.interceptors.response.use(
         notifyUnauthorized();
       }
     }
+
+    return Promise.reject(error);
   }
 );
+
 export default axiosClient;

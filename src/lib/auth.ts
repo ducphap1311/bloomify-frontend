@@ -110,7 +110,9 @@ export const setAccessToken = (token: string | null) => {
   if (token) {
     notified = false;
     scheduleProactiveRefresh(token);
-  } else clearRefreshTimer();
+  } else {
+    clearRefreshTimer();
+  }
 };
 
 export const removeAccessToken = () => {
