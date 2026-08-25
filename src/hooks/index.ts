@@ -12,6 +12,11 @@ import usePlaylist from "./usePlaylist";
 import useAddSongToPlaylist from "./useAddSongToPlaylist";
 import useRemoveSongFromPlaylist from "./useRemoveSongFromPlaylist";
 import { usePlayer } from "@/contexts/PlayerProvider";
+import useQueue from "./useQueue";
+import useRepeat from "./useRepeat";
+import useVolume from "./useVolume";
+import useYouTubePlayer from "./useYoutubePlayer";
+import useTrackProgress from "./useTrackProgress";
 
 export {
   useAddLikedSongs,
@@ -27,5 +32,10 @@ export {
   usePlaylists,
   usePlaylist,
   useAddSongToPlaylist,
-  useRemoveSongFromPlaylist
+  useRemoveSongFromPlaylist,
+  useQueue,
+  useRepeat,
+  useTrackProgress,
+  useVolume,
+  useYouTubePlayer
 };

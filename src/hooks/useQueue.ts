@@ -1,0 +1,104 @@
+// libs
+import { useEffect, useRef, useState } from "react";
+// types
+import type { ISong } from "@/types/common";
+// others
+import { shuffle } from "@/utils";
+
+const useQueue = () => {
+  const [currentTrack, setCurrentTrack] = useState<ISong | null>(null);
+  const [queue, setQueue] = useState<ISong[]>([]);
+  const [originalQueue, setOriginalQueue] = useState<ISong[]>([]);
+  const [currentSongIndex, setCurrentSongIndex] = useState<number>(-1);
+  const [currentQueueId, setCurrentQueueId] = useState<string | null>(null);
+  const [isShuffle, setIsShuffle] = useState<boolean>(false);
+  const queueRef = useRef(queue);
+  const songIndexRef = useRef(currentSongIndex);
+
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
+
+  useEffect(() => {
+    songIndexRef.current = currentSongIndex;
+  }, [currentSongIndex]);
+
+  const playQueue = (
+    songs: ISong[],
+    startIndex = 0,
+    queueId: string | null = null
+  ) => {
+    if (!songs.length) return;
+
+    setQueue(songs);
+    setCurrentSongIndex(startIndex);
+    setCurrentTrack(songs[startIndex]);
+    setCurrentQueueId(queueId);
+    setOriginalQueue(songs);
+    setIsShuffle(false);
+  };
+
+  const playNext = () => {
+    const next = songIndexRef.current + 1;
+    if (next < queueRef.current.length) {
+      setCurrentSongIndex(next);
+      setCurrentTrack(queueRef.current[next]);
+    }
+  };
+
+  const playPrevious = () => {
+    const prev = songIndexRef.current - 1;
+    if (prev >= 0) {
+      setCurrentSongIndex(prev);
+      setCurrentTrack(queueRef.current[prev]);
+    }
+  };
+
+  const toggleShuffle = () => {
+    const next = !isShuffle;
+    setIsShuffle(next);
+
+    if (!currentTrack) return;
+
+    if (next) {
+      const rest = originalQueue.filter((s) => s._id !== currentTrack._id);
+      setQueue([currentTrack, ...shuffle(rest)]);
+      setCurrentSongIndex(0);
+    } else {
+      const idx = originalQueue.findIndex((s) => s._id === currentTrack._id);
+      setQueue(originalQueue);
+      setCurrentSongIndex(idx >= 0 ? idx : 0);
+    }
+  };
+
+  const startShuffled = (songs: ISong[], queueId: string | null = null) => {
+    if (!songs.length) return;
+
+    const start = Math.floor(Math.random() * songs.length);
+    const first = songs[start];
+    const rest = songs.filter((_, i) => i !== start);
+
+    setOriginalQueue(songs);
+    setQueue([first, ...shuffle(rest)]);
+    setCurrentSongIndex(0);
+    setCurrentTrack(first);
+    setCurrentQueueId(queueId);
+    setIsShuffle(true);
+  };
+
+  return {
+    currentTrack,
+    setCurrentTrack,
+    queue,
+    currentSongIndex,
+    currentQueueId,
+    isShuffle,
+    playQueue,
+    playNext,
+    playPrevious,
+    toggleShuffle,
+    startShuffled
+  };
+};
+
+export default useQueue;
