@@ -11,7 +11,6 @@ import { FieldGroup } from "@/components/ui/field";
 import UserNameField from "../../components/UserNameField";
 import ConfirmPasswordField from "../../components/ConfirmPasswordField";
 import SignUpButton from "../../components/SignUpButton";
-import SignInLink from "../../components/SignInLink";
 import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
 // hooks
@@ -56,7 +55,6 @@ const SignUpForm = () => {
           <ConfirmPasswordField />
           <SignUpButton />
         </FieldGroup>
-        <SignInLink />
       </form>
     </FormProvider>
   );

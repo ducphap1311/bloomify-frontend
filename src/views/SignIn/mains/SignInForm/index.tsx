@@ -10,7 +10,6 @@ import type { TSignInValues } from "@/types/SignIn";
 import SignInButton from "../../components/SignInButton";
 import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
-import SignUpLink from "../../components/SignUpLink";
 import SignInTitles from "../../components/SignInTitles";
 // hooks
 import { useSignIn } from "@/hooks";
@@ -52,7 +51,6 @@ const SignInForm = () => {
           <PasswordField />
           <SignInButton />
         </FieldGroup>
-        <SignUpLink />
       </form>
     </FormProvider>
   );
