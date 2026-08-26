@@ -1,23 +1,31 @@
 "use client";
 // libs
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { ISignInResponse, TSignInValues } from "@/types/SignIn";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
+import { setAccessToken } from "@/lib/auth";
 
 const { SIGN_IN } = CONSTANTS.ENDPOINTS;
 
-const useSignIn = () =>
-  useMutation({
+const useSignIn = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
     mutationFn: async (payload: TSignInValues) => {
       const { data } = await axiosClient.post<ISignInResponse>(
         SIGN_IN,
         payload
       );
       return data;
+    },
+    onSuccess: (data) => {
+      setAccessToken(data.accessToken);
+      queryClient.invalidateQueries();
     }
   });
+};
 
 export default useSignIn;

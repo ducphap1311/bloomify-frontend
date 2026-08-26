@@ -1,0 +1,28 @@
+"use client";
+// libs
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+// components
+import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
+// others
+import { resetUnauthorizedGuard } from "@/lib/auth";
+
+const AuthModal = ({ children }: { children: React.ReactNode }) => {
+  const router = useRouter();
+
+  useEffect(() => resetUnauthorizedGuard, []);
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && router.back()}>
+      <DialogContent
+        showCloseButton={false}
+        className="w-full border-none bg-transparent p-0 shadow-none ring-0 sm:max-w-md"
+      >
+        <DialogTitle className="sr-only">Authentication</DialogTitle>
+        {children}
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default AuthModal;

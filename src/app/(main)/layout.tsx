@@ -10,9 +10,11 @@ import AuthProvider from "@/wrappers/AuthProvider";
 import "../globals.css";
 
 export default function RootLayout({
-  children
+  children,
+  authModal
 }: Readonly<{
   children: React.ReactNode;
+  authModal: React.ReactNode;
 }>) {
   return (
     <AuthProvider>
@@ -25,6 +27,7 @@ export default function RootLayout({
           </div>
           <Player />
         </div>
+        {authModal}
         <Script
           src="https://www.youtube.com/iframe_api"
           strategy="afterInteractive"

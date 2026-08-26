@@ -19,8 +19,9 @@ import { useLikedSongs, usePlaylists } from "@/hooks";
 const LibraryContent = () => {
   const [tab, setTab] = useState<TLibraryTab>("all");
   const [sort, setSort] = useState<TLibrarySortKey>("recent");
+
   const { data: likedSongs = [] } = useLikedSongs();
-  const { data: playlists = [], isLoading } = usePlaylists();
+  const { data: playlists = [], isLoading, isError, refetch } = usePlaylists();
 
   const likedItem: ILibraryItem = {
     id: "liked",
@@ -58,7 +59,12 @@ const LibraryContent = () => {
         <LibraryTabs tab={tab} setTab={setTab} />
         <LibrarySort sort={sort} setSort={setSort} />
       </div>
-      <LibraryGrid items={items} isLoading={isLoading} />
+      <LibraryGrid
+        items={items}
+        isLoading={isLoading}
+        isError={isError}
+        onRetry={() => refetch()}
+      />
     </div>
   );
 };
