@@ -19,6 +19,16 @@ let accessToken: string | null = null;
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let refreshPromise: Promise<string> | null = null;
 
+type TTokenListener = () => void;
+const listeners = new Set<TTokenListener>();
+
+export const subscribeToken = (listener: TTokenListener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+const notifyListeners = () => listeners.forEach((listener) => listener());
+
 const getTokenExpiry = (token: string): number | null => {
   try {
     const { exp } = jwtDecode(token);
@@ -71,6 +81,7 @@ export const getAccessToken = () => accessToken;
 
 export const setAccessToken = (token: string | null) => {
   accessToken = token;
+  notifyListeners();
 
   if (token) {
     resetUnauthorizedGuard();

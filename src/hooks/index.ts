@@ -17,6 +17,7 @@ import useRepeat from "./useRepeat";
 import useVolume from "./useVolume";
 import useYouTubePlayer from "./useYoutubePlayer";
 import useTrackProgress from "./useTrackProgress";
+import useCurrentUser from "./useCurrentUser";
 
 export {
   useAddLikedSongs,
@@ -37,5 +38,6 @@ export {
   useRepeat,
   useTrackProgress,
   useVolume,
-  useYouTubePlayer
+  useYouTubePlayer,
+  useCurrentUser
 };

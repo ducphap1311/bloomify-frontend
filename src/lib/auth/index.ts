@@ -2,7 +2,8 @@ export {
   getAccessToken,
   setAccessToken,
   removeAccessToken,
-  refreshAccessToken
+  refreshAccessToken,
+  subscribeToken
 } from "./tokenManager";
 
 export {
@@ -16,3 +17,5 @@ export {
   subscribeAuthChannel,
   type TAuthMessage
 } from "./authChannel";
+
+export { getCurrentUser, type ICurrentUser } from "./currentUser";
