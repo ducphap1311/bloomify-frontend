@@ -24,8 +24,9 @@ const EmailStep = ({ onSent }: { onSent: (email: string) => void }) => {
   const onSubmit = async (values: TForgotEmailValues) => {
     try {
       await sendOtp(values);
-    } finally {
       onSent(values.email);
+    } catch (error) {
+      console.log(error);
     }
   };
 

@@ -8,7 +8,7 @@ const ENDPOINTS = {
   SIGN_OUT: "/auth/sign-out",
   PLAYLISTS: "/playlists",
   FORGOT_PASSWORD: "/auth/forgot-password",
-  VERIFY_OTP: "/auth/verify-otp",
+  VERIFY_OTP: "/auth/verify-reset-otp",
   RESET_PASSWORD: "/auth/reset-password"
 };
 

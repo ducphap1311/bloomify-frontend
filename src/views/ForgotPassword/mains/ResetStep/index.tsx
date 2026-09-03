@@ -36,7 +36,6 @@ const ResetStep = ({
       await resetPassword({ resetToken, password });
       onDone();
     } catch {
-      onDone();
       methods.setError("root", {
         message: "This reset session has expired. Please start over."
       });

@@ -33,6 +33,8 @@ const reducer = (
       };
     case "PASSWORD_RESET":
       return { ...state, step: EForgotPasswordStep.DONE, resetToken: "" };
+    case "RESTART":
+      return { ...initialState, email: state.email };
     default:
       return state;
   }

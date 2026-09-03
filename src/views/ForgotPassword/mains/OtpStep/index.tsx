@@ -39,7 +39,6 @@ const OtpStep = ({
       const { resetToken } = await verifyOtp({ email, otp });
       onVerified(resetToken);
     } catch {
-      onVerified("abc");
       setError("otp", {
         message: "Invalid or expired code. Please try again."
       });
