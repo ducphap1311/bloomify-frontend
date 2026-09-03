@@ -24,7 +24,7 @@ const SignOutItem = () => {
         removeAccessToken();
         queryClient.clear();
         broadcastSignOut();
-        router.replace(ROUTES.SIGN_IN);
+        router.replace(ROUTES.AUTH_SIGN_IN);
       }
     });
   };

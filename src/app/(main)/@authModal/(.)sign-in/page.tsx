@@ -5,7 +5,7 @@ import SignIn from "@/views/SignIn";
 const InterceptedSignInPage = () => {
   return (
     <AuthModal>
-      <SignIn hideLogo />
+      <SignIn inModal />
     </AuthModal>
   );
 };

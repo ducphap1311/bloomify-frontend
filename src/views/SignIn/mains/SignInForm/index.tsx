@@ -11,6 +11,7 @@ import SignInButton from "../../components/SignInButton";
 import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
 import SignInTitles from "../../components/SignInTitles";
+import SignUpLink from "../../components/SignUpLink";
 // hooks
 import { useSignIn } from "@/hooks";
 // forms
@@ -20,7 +21,7 @@ import CONSTANTS from "@/constants";
 
 const { HOME } = CONSTANTS.ROUTES;
 
-const SignInForm = () => {
+const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
   const methods = useForm<TSignInValues>({
     mode: "onTouched",
     resolver: zodResolver(signInFormProps.loginSchema),
@@ -51,6 +52,7 @@ const SignInForm = () => {
           <PasswordField />
           <SignInButton />
         </FieldGroup>
+        <SignUpLink inModal={inModal} />
       </form>
     </FormProvider>
   );

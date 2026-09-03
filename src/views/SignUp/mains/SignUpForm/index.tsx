@@ -13,6 +13,7 @@ import ConfirmPasswordField from "../../components/ConfirmPasswordField";
 import SignUpButton from "../../components/SignUpButton";
 import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
+import SignInLink from "../../components/SignInLink";
 // hooks
 import { useSignUp } from "@/hooks";
 // forms
@@ -20,9 +21,9 @@ import { signUpProps } from "@/forms/SignUp/props";
 // others
 import CONSTANTS from "@/constants";
 
-const { SIGN_IN } = CONSTANTS.ROUTES;
+const { SIGN_IN, AUTH_SIGN_IN } = CONSTANTS.ROUTES;
 
-const SignUpForm = () => {
+const SignUpForm = ({ inModal = false }: { inModal?: boolean }) => {
   const methods = useForm<TSignUpValues>({
     mode: "onTouched",
     resolver: zodResolver(signUpProps.signUpSchema),
@@ -35,7 +36,7 @@ const SignUpForm = () => {
   const onSubmit = async (values: TSignUpValues) => {
     try {
       await signUp(values);
-      router.replace(SIGN_IN);
+      router.replace(inModal ? SIGN_IN : AUTH_SIGN_IN);
     } catch (error) {
       console.log(error);
     }
@@ -55,6 +56,7 @@ const SignUpForm = () => {
           <ConfirmPasswordField />
           <SignUpButton />
         </FieldGroup>
+        <SignInLink inModal={inModal} />
       </form>
     </FormProvider>
   );

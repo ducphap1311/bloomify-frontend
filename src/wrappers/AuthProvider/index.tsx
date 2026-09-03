@@ -25,7 +25,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (message.type === "SIGN_OUT") {
         removeAccessToken();
         queryClient.clear();
-        router.replace(ROUTES.SIGN_IN);
+        router.replace(ROUTES.AUTH_SIGN_IN);
       }
     });
 

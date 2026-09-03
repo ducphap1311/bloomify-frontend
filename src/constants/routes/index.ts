@@ -2,5 +2,7 @@ export const ROUTES = {
   HOME: "/",
   SIGN_IN: "/sign-in",
   SIGN_UP: "/sign-up",
+  AUTH_SIGN_IN: "/auth/sign-in",
+  AUTH_SIGN_UP: "/auth/sign-up",
   LIBRARY: "/your-library"
 };
