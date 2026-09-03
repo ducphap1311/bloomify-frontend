@@ -1,6 +1,6 @@
 "use client";
 // dataSources
-import { MAIN_NAV } from "@/dataSources/sidebarTitles";
+import { MAIN_NAV } from "@/dataSources/Sidebar";
 // components
 import SidebarItem from "../../components/SidebarItem";
 

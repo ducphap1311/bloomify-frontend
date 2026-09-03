@@ -18,6 +18,10 @@ import useVolume from "./useVolume";
 import useYouTubePlayer from "./useYoutubePlayer";
 import useTrackProgress from "./useTrackProgress";
 import useCurrentUser from "./useCurrentUser";
+import useForgotPassword from "./useForgotPassword";
+import useResetPassword from "./useResetPassword";
+import useVerifyOtp from "./useVerifyOtp";
+import useCountdown from "./useCountdown";
 
 export {
   useAddLikedSongs,
@@ -39,5 +43,9 @@ export {
   useTrackProgress,
   useVolume,
   useYouTubePlayer,
-  useCurrentUser
+  useCurrentUser,
+  useForgotPassword,
+  useResetPassword,
+  useVerifyOtp,
+  useCountdown
 };

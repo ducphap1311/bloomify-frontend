@@ -6,7 +6,10 @@ const ENDPOINTS = {
   SIGN_IN: "/auth/sign-in",
   REFRESH: "/auth/refresh",
   SIGN_OUT: "/auth/sign-out",
-  PLAYLISTS: "/playlists"
+  PLAYLISTS: "/playlists",
+  FORGOT_PASSWORD: "/auth/forgot-password",
+  VERIFY_OTP: "/auth/verify-otp",
+  RESET_PASSWORD: "/auth/reset-password"
 };
 
 export default ENDPOINTS;

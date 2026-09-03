@@ -1,6 +1,6 @@
 "use client";
 // dataSources
-import { ACTIONS } from "@/dataSources/sidebarTitles";
+import { ACTIONS } from "@/dataSources/Sidebar";
 // components
 import SidebarItem from "../../components/SidebarItem";
 import CreatePlaylistButton from "../../components/CreatePlaylistButton";
