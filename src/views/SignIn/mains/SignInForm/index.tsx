@@ -12,6 +12,7 @@ import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
 import SignInTitles from "../../components/SignInTitles";
 import SignUpLink from "../../components/SignUpLink";
+import ForgotPasswordLink from "../../components/ForgotPasswordLink";
 // hooks
 import { useSignIn } from "@/hooks";
 // forms
@@ -49,7 +50,7 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
         <SignInTitles />
         <FieldGroup className="gap-3">
           <EmailField />
-          <PasswordField />
+          <PasswordField labelAction={<ForgotPasswordLink />} />
           <SignInButton />
         </FieldGroup>
         <SignUpLink inModal={inModal} />

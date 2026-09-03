@@ -10,7 +10,7 @@ import CONSTANTS from "@/constants";
 
 const { PASSWORD } = CONSTANTS.FIELD_NAMES.SIGN_IN;
 
-const PasswordField = () => {
+const PasswordField = ({ labelAction }: { labelAction?: React.ReactNode }) => {
   const {
     register,
     formState: { errors }
@@ -18,7 +18,10 @@ const PasswordField = () => {
 
   return (
     <Field data-invalid={errors.password ? true : undefined}>
-      <FieldLabel htmlFor="password">Password</FieldLabel>
+      <div className="flex items-center justify-between">
+        <FieldLabel htmlFor="password">Password</FieldLabel>
+        {labelAction}
+      </div>
       <PasswordInput
         id="password"
         aria-invalid={!!errors.password}
