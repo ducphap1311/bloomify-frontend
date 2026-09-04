@@ -5,6 +5,7 @@ import PlayQueueButton from "@/components/PlayQueueButton";
 import ShuffleQueueButton from "@/components/ShuffleQueueButton";
 import PlaylistHero from "../../components/PlaylistHero";
 import SongSearchFilterInput from "@/components/SongSearchFilterInput";
+import DeletePlaylistButton from "../../components/DeletePlaylistButton";
 
 const PlaylistBanner = ({
   playlist,
@@ -20,7 +21,10 @@ const PlaylistBanner = ({
     <div className="flex items-center gap-4">
       <PlayQueueButton songs={playlist.songs} queueId={playlist._id} />
       <ShuffleQueueButton songs={playlist.songs} queueId={playlist._id} />
-      {/* <AddSongDialog playlistId={playlist._id} /> */}
+      <DeletePlaylistButton
+        playlistId={playlist._id}
+        playlistName={playlist.name}
+      />
       <div className="ml-auto">
         <SongSearchFilterInput
           value={query}
