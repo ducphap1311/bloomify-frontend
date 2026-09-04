@@ -23,6 +23,7 @@ import useResetPassword from "./useResetPassword";
 import useVerifyOtp from "./useVerifyOtp";
 import useCountdown from "./useCountdown";
 import useDeletePlaylist from "./useDeletePlaylist";
+import useReorderPlaylistSongs from "./useReorderPlaylistSongs";
 
 export {
   useAddLikedSongs,
@@ -49,5 +50,6 @@ export {
   useResetPassword,
   useVerifyOtp,
   useCountdown,
-  useDeletePlaylist
+  useDeletePlaylist,
+  useReorderPlaylistSongs
 };
