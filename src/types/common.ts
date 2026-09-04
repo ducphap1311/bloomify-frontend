@@ -13,6 +13,7 @@ export interface ISong {
   isLiked?: boolean;
   createdAt?: string;
   likedAt?: string;
+  position?: number;
 }
 
 export interface IPlaylist {

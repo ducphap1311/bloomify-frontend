@@ -5,12 +5,23 @@ import SongRowSkeleton from "../SongRowSkeleton";
 import LikedSongsError from "../LikedSongsError";
 import LikedSongEmpty from "../LikedSongEmpty";
 import LikedSongNoResults from "../LikedSongNoResults";
+import SortableSongList from "@/components/SortableSongList";
+import SortableSongRow from "@/components/SortableSongRow";
 // hooks
 import { useLikedSongsFilter } from "@/contexts/LikedSongFilterProvider";
 
 const LikedSongsList = () => {
-  const { visibleSongs, songs, isLoading, isError, refetch, query } =
-    useLikedSongsFilter();
+  const {
+    visibleSongs,
+    songs,
+    isLoading,
+    isError,
+    refetch,
+    query,
+    isSearching,
+    canReorder,
+    reorderSongs
+  } = useLikedSongsFilter();
 
   if (isLoading) {
     return (
@@ -26,23 +37,32 @@ const LikedSongsList = () => {
     return <LikedSongsError onRetry={() => refetch()} />;
   }
 
-  if (!songs?.length) {
+  if (!songs?.length && !isSearching) {
     return <LikedSongEmpty />;
   }
 
-  if (!visibleSongs.length) {
+  if (!visibleSongs.length && isSearching) {
     return <LikedSongNoResults query={query} />;
   }
 
   return (
-    <div className="mt-2 flex flex-col">
-      {visibleSongs.map((song, index) => (
-        <LikedSongRow
-          key={song.videoId}
-          {...{ song, index, songs: visibleSongs }}
-        />
-      ))}
-    </div>
+    <SortableSongList
+      ids={visibleSongs.map((s) => s.videoId)}
+      onReorder={reorderSongs}
+      disabled={!canReorder}
+    >
+      <div className="mt-2 flex flex-col">
+        {visibleSongs.map((song, index) => (
+          <SortableSongRow
+            key={song.videoId}
+            id={song.videoId}
+            disabled={!canReorder}
+          >
+            <LikedSongRow {...{ song, index, songs: visibleSongs }} />
+          </SortableSongRow>
+        ))}
+      </div>
+    </SortableSongList>
   );
 };
 

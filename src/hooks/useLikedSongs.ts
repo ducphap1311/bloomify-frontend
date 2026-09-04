@@ -1,6 +1,6 @@
 "use client";
 // libs
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 // types
 import type { ISong } from "@/types/common";
 // others
@@ -9,20 +9,23 @@ import CONSTANTS from "@/constants";
 
 const { GET_LIKED_SONGS } = CONSTANTS.ENDPOINTS;
 
-const useLikedSongs = () => {
+const useLikedSongs = (search: string = "") => {
+  const trimmed = search.trim();
+
   return useQuery({
-    queryKey: [GET_LIKED_SONGS],
+    queryKey: trimmed ? [GET_LIKED_SONGS, trimmed] : [GET_LIKED_SONGS],
     queryFn: async ({ signal }) => {
       const { data } = await axiosClient.get<{ songs: ISong[] }>(
         GET_LIKED_SONGS,
         {
-          params: { limit: 100 },
+          params: { limit: 100, ...(trimmed && { q: trimmed }) },
           signal
         }
       );
 
-      return data.songs;
-    }
+      return (data.songs ?? []).map((song) => ({ ...song, isLiked: true }));
+    },
+    placeholderData: keepPreviousData
   });
 };
 

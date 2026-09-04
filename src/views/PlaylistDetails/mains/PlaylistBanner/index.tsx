@@ -30,6 +30,7 @@ const PlaylistBanner = ({
           value={query}
           onChange={setQuery}
           placeholder="Search in playlist"
+          className="w-72"
         />
       </div>
     </div>

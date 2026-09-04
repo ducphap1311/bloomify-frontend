@@ -1,13 +1,10 @@
 "use client";
 // libs
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useState } from "react";
 // types
 import type { ISong } from "@/types/common";
-import type { SortDir, SortKey } from "@/types/LikedSongs";
 // hooks
-import { useLikedSongs } from "@/hooks";
-// others
-import { filterSongs, sortSongs } from "@/utils/LikedSongs";
+import { useDebounce, useLikedSongs, useReorderLikedSongs } from "@/hooks";
 
 interface ILikedSongsFilterValue {
   songs: ISong[];
@@ -17,10 +14,9 @@ interface ILikedSongsFilterValue {
   refetch: () => void;
   query: string;
   setQuery: (v: string) => void;
-  sortKey: SortKey;
-  setSortKey: (k: SortKey) => void;
-  sortDir: SortDir;
-  setSortDir: (d: SortDir) => void;
+  isSearching: boolean;
+  canReorder: boolean;
+  reorderSongs: (activeId: string, overId: string) => void;
 }
 
 const LikedSongsFilterContext = createContext<ILikedSongsFilterValue | null>(
@@ -32,15 +28,19 @@ export const LikedSongsFilterProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { data: songs = [], isLoading, isError, refetch } = useLikedSongs();
   const [query, setQuery] = useState<string>("");
-  const [sortKey, setSortKey] = useState<SortKey>("dateAdded");
-  const [sortDir, setSortDir] = useState<SortDir>("desc");
+  const debouncedQuery = useDebounce(query, 400);
+  const isSearching = !!debouncedQuery.trim();
+  const {
+    data: songs = [],
+    isLoading,
+    isError,
+    refetch
+  } = useLikedSongs(debouncedQuery);
+  const reorderSongs = useReorderLikedSongs();
 
-  const visibleSongs = useMemo(
-    () => sortSongs(filterSongs(songs, query), sortKey, sortDir),
-    [songs, query, sortKey, sortDir]
-  );
+  const visibleSongs = songs;
+  const canReorder = !query.trim();
 
   return (
     <LikedSongsFilterContext.Provider
@@ -52,10 +52,9 @@ export const LikedSongsFilterProvider = ({
         refetch: () => refetch(),
         query,
         setQuery,
-        sortKey,
-        setSortKey,
-        sortDir,
-        setSortDir
+        isSearching,
+        canReorder,
+        reorderSongs
       }}
     >
       {children}

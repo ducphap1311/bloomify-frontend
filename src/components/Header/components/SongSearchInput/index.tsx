@@ -1,8 +1,11 @@
+"use client";
 // libs
 import { Search } from "lucide-react";
 import { Command as CommandPrimitive } from "cmdk";
 // types
 import type { SetState } from "@/types/common";
+// hooks
+import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 
 const SongSearchInput = ({
   setIsResultDropdownOpen,
@@ -13,10 +16,13 @@ const SongSearchInput = ({
   songSearchInput: string;
   setSongSearchInput: SetState<string>;
 }) => {
+  const { searchInputRef } = useSearchFocus();
+
   return (
     <div className="relative">
       <Search className="text-muted-foreground absolute top-1/2 left-4 size-5 -translate-y-1/2" />
       <CommandPrimitive.Input
+        ref={searchInputRef}
         placeholder="Search for songs, artists, or albums"
         onFocus={() => setIsResultDropdownOpen(true)}
         onValueChange={(value) => setSongSearchInput(value)}

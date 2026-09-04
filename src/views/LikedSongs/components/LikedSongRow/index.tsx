@@ -39,17 +39,17 @@ const LikedSongRow = ({
     <div
       onClick={handleRowClick}
       className={cn(
-        "group hover:bg-muted grid cursor-pointer grid-cols-[2rem_minmax(0,2fr)_minmax(0,1fr)_5rem_2.5rem] items-center gap-4 rounded-md px-4 py-2 transition",
+        "group hover:bg-muted grid cursor-pointer grid-cols-[2rem_minmax(0,2fr)_minmax(0,1fr)_2.5rem_5rem] items-center gap-4 rounded-md px-4 py-2 transition",
         isActive ? "bg-muted" : "hover:bg-muted"
       )}
     >
       <SongIndex {...{ index, song, songs }} />
       <SongInfo {...{ song, isActive, isPlaying: isCurrentlyPlaying }} />
       <SongDateAdded song={song} />
-      <SongDuration song={song} />
       <span className="flex justify-center opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
         <AddToPlaylistMenu song={song} />
       </span>
+      <SongDuration song={song} />
     </div>
   );
 };
