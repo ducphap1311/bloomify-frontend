@@ -35,7 +35,8 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
   const onSubmit = async (values: TSignInValues) => {
     try {
       await signIn(values);
-      router.replace(HOME);
+      if (inModal) router.back();
+      else router.replace(HOME);
     } catch (error) {
       console.log(error);
     }
