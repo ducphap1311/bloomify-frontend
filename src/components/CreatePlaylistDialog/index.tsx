@@ -1,6 +1,8 @@
 "use client";
 // libs
 import { useState } from "react";
+// types
+import type { IPlaylist } from "@/types/common";
 // components
 import {
   Dialog,
@@ -14,11 +16,13 @@ import CreatePlaylistForm from "./mains/CreatePlaylistForm";
 const CreatePlaylistDialog = ({
   children,
   open,
-  onOpenChange
+  onOpenChange,
+  onCreated
 }: {
   children?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onCreated?: (playlist: IPlaylist) => void;
 }) => {
   const [internalOpen, setInternalOpen] = useState<boolean>(false);
   const isControlled = open !== undefined;
@@ -35,7 +39,10 @@ const CreatePlaylistDialog = ({
           </DialogTitle>
           <DialogDescription>Start with an empty collection.</DialogDescription>
         </DialogHeader>
-        <CreatePlaylistForm onClose={() => setOpen(false)} />
+        <CreatePlaylistForm
+          onClose={() => setOpen(false)}
+          onCreated={onCreated}
+        />
       </DialogContent>
     </Dialog>
   );

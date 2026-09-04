@@ -2,18 +2,22 @@
 // libs
 import { SubmitEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+// types
+import type { IPlaylist } from "@/types/common";
 // components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DialogClose } from "@/components/ui/dialog";
 // hooks
 import { useCreatePlaylist } from "@/hooks";
-// others
-import CONSTANTS from "@/constants";
 
-const { ROUTES } = CONSTANTS;
-
-const CreatePlaylistForm = ({ onClose }: { onClose: () => void }) => {
+const CreatePlaylistForm = ({
+  onClose,
+  onCreated
+}: {
+  onClose: () => void;
+  onCreated?: (playlist: IPlaylist) => void;
+}) => {
   const [name, setName] = useState("");
   const router = useRouter();
   const { mutate, isPending } = useCreatePlaylist();
@@ -25,10 +29,12 @@ const CreatePlaylistForm = ({ onClose }: { onClose: () => void }) => {
     mutate(
       { name: name.trim() },
       {
-        onSuccess: () => {
+        onSuccess: ({ data }) => {
           setName("");
           onClose();
-          router.push(ROUTES.LIBRARY);
+
+          onCreated?.(data.playlist);
+          router.push(`/playlists/${data.playlist._id}`);
         }
       }
     );
