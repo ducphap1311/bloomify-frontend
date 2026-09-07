@@ -27,6 +27,7 @@ import useReorderPlaylistSongs from "./useReorderPlaylistSongs";
 import useReorderLikedSongs from "./useReorderLikedSongs";
 import useHistory from "./useHistory";
 import useAddHistory from "./useAddHistory";
+import useClearHistory from "./useClearHistory";
 
 export {
   useAddLikedSongs,
@@ -57,5 +58,6 @@ export {
   useReorderPlaylistSongs,
   useReorderLikedSongs,
   useHistory,
-  useAddHistory
+  useAddHistory,
+  useClearHistory
 };

@@ -11,6 +11,7 @@ const MainNavigation = () => {
       <SidebarItem {...MAIN_NAV[0]} />
       <SearchButton />
       <SidebarItem {...MAIN_NAV[1]} />
+      <SidebarItem {...MAIN_NAV[2]} />
     </nav>
   );
 };

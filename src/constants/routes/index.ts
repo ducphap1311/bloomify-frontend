@@ -5,5 +5,6 @@ export const ROUTES = {
   AUTH_SIGN_IN: "/auth/sign-in",
   AUTH_SIGN_UP: "/auth/sign-up",
   LIBRARY: "/your-library",
-  FORGOT_PASSWORD: "/auth/forgot-password"
+  FORGOT_PASSWORD: "/auth/forgot-password",
+  RECENTLY_PLAYED: "/recently-played"
 };

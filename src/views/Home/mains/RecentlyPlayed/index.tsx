@@ -5,6 +5,10 @@ import Link from "next/link";
 import RecentRow from "../../components/RecentRow";
 // hooks
 import { useHistory, usePlayer } from "@/hooks";
+// others
+import CONSTANTS from "@/constants";
+
+const { RECENTLY_PLAYED } = CONSTANTS.ROUTES;
 
 const MAX_ROWS = 4;
 
@@ -24,7 +28,7 @@ const RecentlyPlayed = () => {
           </p>
         </div>
         <Link
-          href="/liked-songs"
+          href={RECENTLY_PLAYED}
           className="text-sm font-medium text-blue-600 hover:text-blue-600/80"
         >
           View history
@@ -37,7 +41,7 @@ const RecentlyPlayed = () => {
             key={song.videoId}
             song={song}
             index={index}
-            onPlay={() => playQueue(recentSongs, index)}
+            onPlay={() => playQueue([song], 0)}
           />
         ))}
       </div>
