@@ -28,6 +28,8 @@ import useReorderLikedSongs from "./useReorderLikedSongs";
 import useHistory from "./useHistory";
 import useAddHistory from "./useAddHistory";
 import useClearHistory from "./useClearHistory";
+import useInfiniteHistory from "./useInfiniteHistory";
+import useInfiniteScroll from "./useInfiniteScroll";
 
 export {
   useAddLikedSongs,
@@ -59,5 +61,7 @@ export {
   useReorderLikedSongs,
   useHistory,
   useAddHistory,
-  useClearHistory
+  useClearHistory,
+  useInfiniteHistory,
+  useInfiniteScroll
 };

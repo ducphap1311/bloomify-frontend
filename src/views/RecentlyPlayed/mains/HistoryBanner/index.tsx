@@ -2,8 +2,6 @@
 import { Clock } from "lucide-react";
 // components
 import ClearHistoryButton from "../../components/ClearHistoryButton";
-// dataSources
-import { HISTORY_PAGE_LIMIT } from "@/dataSources/RecentlyPlayed";
 
 const HistoryBanner = () => {
   return (
@@ -18,8 +16,7 @@ const HistoryBanner = () => {
         <div className="space-y-1">
           <h1 className="text-3xl font-bold">Recently played</h1>
           <p className="text-muted-foreground text-sm">
-            Pick up where you left off — only your last {HISTORY_PAGE_LIMIT}{" "}
-            plays are kept.
+            Pick up where you left off.
           </p>
         </div>
       </div>

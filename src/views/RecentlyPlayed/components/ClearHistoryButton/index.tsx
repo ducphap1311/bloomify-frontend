@@ -13,14 +13,13 @@ import {
   DialogTrigger
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-// dataSources
-import { HISTORY_PAGE_LIMIT } from "@/dataSources/RecentlyPlayed";
 // hooks
-import { useClearHistory, useHistory } from "@/hooks";
+import { useClearHistory, useInfiniteHistory } from "@/hooks";
 
 const ClearHistoryButton = () => {
   const [open, setOpen] = useState<boolean>(false);
-  const { data: songs = [] } = useHistory(HISTORY_PAGE_LIMIT);
+  const { data } = useInfiniteHistory();
+  const total = data?.pages[data.pages.length - 1]?.total ?? 0;
   const { mutate: clearHistory, isPending } = useClearHistory();
 
   const handleClear = () => {
@@ -29,7 +28,7 @@ const ClearHistoryButton = () => {
     });
   };
 
-  if (!songs.length) return null;
+  if (!total) return null;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

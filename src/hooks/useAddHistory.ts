@@ -3,6 +3,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { ISong } from "@/types/common";
+// hooks
+import { HISTORY_INFINITE_KEY } from "./useInfiniteHistory";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
@@ -22,7 +24,10 @@ const useAddHistory = () => {
         duration: song.duration
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [HISTORY] });
+      queryClient.invalidateQueries({
+        queryKey: [HISTORY],
+        predicate: (query) => !query.queryKey.includes(HISTORY_INFINITE_KEY)
+      });
     }
   });
 };

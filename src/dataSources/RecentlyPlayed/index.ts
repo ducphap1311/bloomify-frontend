@@ -1,1 +1,1 @@
-export const HISTORY_PAGE_LIMIT = 50;
+export const HISTORY_PAGE_SIZE = 25;

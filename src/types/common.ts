@@ -21,6 +21,14 @@ export interface IHistorySong extends ISong {
   playCount: number;
 }
 
+export interface IHistoryPage {
+  total: number;
+  page: number;
+  limit: number;
+  hasMore: boolean;
+  songs: IHistorySong[];
+}
+
 export interface IPlaylist {
   _id: string;
   name: string;

@@ -8,16 +8,26 @@ import HistoryRow from "../../components/HistoryRow";
 import HistoryEmpty from "../../components/HistoryEmpty";
 import SongRowSkeleton from "@/views/LikedSongs/components/SongRowSkeleton";
 import LikedSongNoResults from "@/views/LikedSongs/components/LikedSongNoResults";
-// dataSources
-import { HISTORY_PAGE_LIMIT } from "@/dataSources/RecentlyPlayed";
 // hooks
-import { useHistory } from "@/hooks";
+import { useInfiniteHistory, useInfiniteScroll } from "@/hooks";
 
 const SKELETON_ROWS = 4;
+const NEXT_PAGE_SKELETON_ROWS = 3;
 
 const HistoryTable = () => {
   const [query, setQuery] = useState<string>("");
-  const { data: songs = [], isLoading } = useHistory(HISTORY_PAGE_LIMIT);
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useInfiniteHistory();
+  const sentinelRef = useInfiniteScroll(
+    fetchNextPage,
+    hasNextPage && !isFetchingNextPage
+  );
+
+  const allSongs = data?.pages.flatMap((page) => page.songs) ?? [];
+  const songs = Array.from(
+    new Map(allSongs.map((song) => [song.videoId, song])).values()
+  );
+  const total = data?.pages[data.pages.length - 1]?.total ?? 0;
 
   const trimmedQuery = query.trim().toLowerCase();
   const visibleSongs = trimmedQuery
@@ -52,13 +62,20 @@ const HistoryTable = () => {
           className="w-72"
         />
         <span className="text-muted-foreground text-sm">
-          {visibleSongs.length} {visibleSongs.length === 1 ? "song" : "songs"}
+          {trimmedQuery
+            ? `${visibleSongs.length} of ${total} songs`
+            : `${total} ${total === 1 ? "song" : "songs"}`}
         </span>
       </div>
 
       <div className="flex flex-col">
         <HistoryTableHeader />
         {renderRows()}
+        {isFetchingNextPage &&
+          Array.from({ length: NEXT_PAGE_SKELETON_ROWS }, (_, index) => (
+            <SongRowSkeleton key={index} />
+          ))}
+        <div ref={sentinelRef} className="h-px" />
       </div>
     </div>
   );
