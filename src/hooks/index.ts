@@ -33,6 +33,7 @@ import useInfiniteScroll from "./useInfiniteScroll";
 import useProfile from "./useProfile";
 import useUpdateProfile from "./useUpdateProfile";
 import useUploadAvatar from "./useUploadAvatar";
+import useChangePassword from "./useChangePassword";
 
 export {
   useAddLikedSongs,
@@ -69,5 +70,6 @@ export {
   useInfiniteScroll,
   useProfile,
   useUpdateProfile,
-  useUploadAvatar
+  useUploadAvatar,
+  useChangePassword
 };

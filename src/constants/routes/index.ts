@@ -7,5 +7,6 @@ export const ROUTES = {
   LIBRARY: "/your-library",
   FORGOT_PASSWORD: "/auth/forgot-password",
   RECENTLY_PLAYED: "/recently-played",
-  PROFILE: "/profile"
+  PROFILE: "/profile",
+  SETTINGS: "/settings"
 };
