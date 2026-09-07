@@ -10,7 +10,7 @@ const { CHANGE_PASSWORD } = CONSTANTS.ENDPOINTS;
 const useChangePassword = () => {
   return useMutation({
     mutationFn: (payload: { currentPassword: string; newPassword: string }) =>
-      axiosClient.post(CHANGE_PASSWORD, payload)
+      axiosClient.patch(CHANGE_PASSWORD, payload)
   });
 };
 
