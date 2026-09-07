@@ -13,8 +13,10 @@ const { RECENTLY_PLAYED } = CONSTANTS.ROUTES;
 const MAX_ROWS = 4;
 
 const RecentlyPlayed = () => {
-  const { data: recentSongs = [] } = useHistory(MAX_ROWS);
+  const { data } = useHistory(MAX_ROWS);
   const { playQueue } = usePlayer();
+
+  const recentSongs = data?.songs ?? [];
 
   if (!recentSongs.length) return null;
 

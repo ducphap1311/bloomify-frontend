@@ -30,6 +30,9 @@ import useAddHistory from "./useAddHistory";
 import useClearHistory from "./useClearHistory";
 import useInfiniteHistory from "./useInfiniteHistory";
 import useInfiniteScroll from "./useInfiniteScroll";
+import useProfile from "./useProfile";
+import useUpdateProfile from "./useUpdateProfile";
+import useUploadAvatar from "./useUploadAvatar";
 
 export {
   useAddLikedSongs,
@@ -63,5 +66,8 @@ export {
   useAddHistory,
   useClearHistory,
   useInfiniteHistory,
-  useInfiniteScroll
+  useInfiniteScroll,
+  useProfile,
+  useUpdateProfile,
+  useUploadAvatar
 };

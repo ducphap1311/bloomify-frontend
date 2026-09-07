@@ -1,12 +1,20 @@
 // libs
+import Link from "next/link";
 import { User } from "lucide-react";
 // components
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+// others
+import CONSTANTS from "@/constants";
 
-const ProfileOption = () => (
-  <DropdownMenuItem className="cursor-pointer gap-2.5 px-2.5 py-2">
+const { PROFILE } = CONSTANTS.ROUTES;
+
+const ProfileItem = () => (
+  <DropdownMenuItem
+    render={<Link href={PROFILE} />}
+    className="cursor-pointer gap-2.5 px-2.5 py-2"
+  >
     <User /> Profile
   </DropdownMenuItem>
 );
 
-export default ProfileOption;
+export default ProfileItem;

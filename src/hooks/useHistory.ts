@@ -18,7 +18,7 @@ const useHistory = (limit: number = 4) => {
         signal
       });
 
-      return data.songs ?? [];
+      return data;
     }
   });
 };

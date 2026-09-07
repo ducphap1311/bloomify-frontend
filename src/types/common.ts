@@ -21,6 +21,13 @@ export interface IHistorySong extends ISong {
   playCount: number;
 }
 
+export interface IUserProfile {
+  email: string;
+  username: string;
+  avatarUrl?: string | null;
+  createdAt?: string;
+}
+
 export interface IHistoryPage {
   total: number;
   page: number;
