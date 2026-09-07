@@ -9,7 +9,8 @@ const ENDPOINTS = {
   PLAYLISTS: "/playlists",
   FORGOT_PASSWORD: "/auth/forgot-password",
   VERIFY_OTP: "/auth/verify-reset-otp",
-  RESET_PASSWORD: "/auth/reset-password"
+  RESET_PASSWORD: "/auth/reset-password",
+  HISTORY: "/history"
 };
 
 export default ENDPOINTS;

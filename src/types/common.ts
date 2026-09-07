@@ -16,6 +16,11 @@ export interface ISong {
   position?: number;
 }
 
+export interface IHistorySong extends ISong {
+  playedAt: string;
+  playCount: number;
+}
+
 export interface IPlaylist {
   _id: string;
   name: string;

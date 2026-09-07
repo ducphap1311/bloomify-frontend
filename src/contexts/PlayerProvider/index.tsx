@@ -1,10 +1,11 @@
 "use client";
 // libs
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 // types
 import type { ISong, SetState } from "@/types/common";
 // hooks
 import {
+  useAddHistory,
   useQueue,
   useRepeat,
   useTrackProgress,
@@ -57,6 +58,18 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
   });
   const progress = useTrackProgress(playerRef, isPlaying);
   const { volume, changeVolume } = useVolume(playerRef, isPlayerReady);
+
+  const { mutate: addHistory } = useAddHistory();
+  const lastRecordedVideoIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const track = queueControls.currentTrack;
+    if (!isPlaying || !track) return;
+    if (lastRecordedVideoIdRef.current === track.videoId) return;
+
+    lastRecordedVideoIdRef.current = track.videoId;
+    addHistory(track);
+  }, [isPlaying, queueControls.currentTrack, addHistory]);
 
   return (
     <PlayerContext.Provider

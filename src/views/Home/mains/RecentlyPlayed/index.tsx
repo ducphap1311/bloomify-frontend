@@ -4,15 +4,13 @@ import Link from "next/link";
 // components
 import RecentRow from "../../components/RecentRow";
 // hooks
-import { useLikedSongs, usePlayer } from "@/hooks";
+import { useHistory, usePlayer } from "@/hooks";
 
 const MAX_ROWS = 4;
 
 const RecentlyPlayed = () => {
-  const { data: likedSongs = [] } = useLikedSongs();
+  const { data: recentSongs = [] } = useHistory(MAX_ROWS);
   const { playQueue } = usePlayer();
-
-  const recentSongs = likedSongs.slice(0, MAX_ROWS);
 
   if (!recentSongs.length) return null;
 
