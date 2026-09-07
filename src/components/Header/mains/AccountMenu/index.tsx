@@ -20,9 +20,9 @@ const AccountMenu = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="hover:bg-muted flex cursor-pointer items-center gap-2 rounded-full p-1">
+      <DropdownMenuTrigger className="bg-muted hover:bg-muted-foreground/15 flex cursor-pointer items-center gap-2 rounded-full py-1 pr-3 pl-1 transition">
         <AccountAvatar name={user.displayName} size="sm" />
-        <span className="pr-1 text-base font-medium text-gray-800">
+        <span className="text-foreground text-sm font-medium">
           {user.displayName}
         </span>
       </DropdownMenuTrigger>

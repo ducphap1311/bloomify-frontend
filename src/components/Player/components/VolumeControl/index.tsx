@@ -1,15 +1,41 @@
 "use client";
 // libs
 import { Volume2, VolumeX } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 // components
 import { Slider } from "@/components/ui/slider";
 // hooks
 import { usePlayer } from "@/hooks";
+// others
+import { cn } from "@/lib/utils";
+
+const VALUE_VISIBLE_MS = 1000;
 
 const VolumeControl = () => {
   const { volume, changeVolume } = usePlayer();
   const prevVolumeRef = useRef<number>(volume);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isAdjusting, setIsAdjusting] = useState<boolean>(false);
+
+  useEffect(() => {
+    return () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, []);
+
+  const flashValue = () => {
+    setIsAdjusting(true);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = setTimeout(
+      () => setIsAdjusting(false),
+      VALUE_VISIBLE_MS
+    );
+  };
+
+  const handleVolumeChange = (value: number) => {
+    changeVolume(value);
+    flashValue();
+  };
 
   const toggleMute = () => {
     if (volume > 0) {
@@ -18,6 +44,7 @@ const VolumeControl = () => {
     } else {
       changeVolume(prevVolumeRef.current || 75);
     }
+    flashValue();
   };
 
   return (
@@ -35,11 +62,20 @@ const VolumeControl = () => {
       <div className="w-24">
         <Slider
           value={volume}
-          onValueChange={(value) => changeVolume(value as number)}
+          onValueChange={(value) => handleVolumeChange(value as number)}
           min={0}
           max={100}
         />
       </div>
+      {/* chiếm chỗ sẵn để không xô layout khi hiện/ẩn */}
+      <span
+        className={cn(
+          "text-muted-foreground w-7 text-right text-xs tabular-nums transition-opacity",
+          isAdjusting ? "opacity-100" : "opacity-0"
+        )}
+      >
+        {volume}
+      </span>
     </div>
   );
 };
