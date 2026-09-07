@@ -71,7 +71,13 @@ const AddToPlaylistMenu = ({
         </DropdownMenuContent>
       </DropdownMenu>
       <span onClick={(e) => e.stopPropagation()}>
-        <CreatePlaylistDialog open={createOpen} onOpenChange={setCreateOpen} />
+        <CreatePlaylistDialog
+          open={createOpen}
+          onOpenChange={setCreateOpen}
+          onCreated={(playlist) =>
+            song && addSong({ playlistId: playlist._id, song })
+          }
+        />
       </span>
     </>
   );

@@ -10,6 +10,7 @@ interface ILikedSongsFilterValue {
   songs: ISong[];
   visibleSongs: ISong[];
   isLoading: boolean;
+  isSearchPending: boolean;
   isError: boolean;
   refetch: () => void;
   query: string;
@@ -34,6 +35,7 @@ export const LikedSongsFilterProvider = ({
   const {
     data: songs = [],
     isLoading,
+    isFetching,
     isError,
     refetch
   } = useLikedSongs(debouncedQuery);
@@ -41,6 +43,8 @@ export const LikedSongsFilterProvider = ({
 
   const visibleSongs = songs;
   const canReorder = !query.trim();
+  // pending = đang fetch HOẶC đang gõ chờ debounce (data hiện tại là của từ khoá cũ)
+  const isSearchPending = isFetching || query.trim() !== debouncedQuery.trim();
 
   return (
     <LikedSongsFilterContext.Provider
@@ -48,6 +52,7 @@ export const LikedSongsFilterProvider = ({
         songs,
         visibleSongs,
         isLoading,
+        isSearchPending,
         isError,
         refetch: () => refetch(),
         query,

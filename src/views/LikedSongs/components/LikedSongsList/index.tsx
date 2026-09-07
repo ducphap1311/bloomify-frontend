@@ -15,6 +15,7 @@ const LikedSongsList = () => {
     visibleSongs,
     songs,
     isLoading,
+    isSearchPending,
     isError,
     refetch,
     query,
@@ -23,7 +24,8 @@ const LikedSongsList = () => {
     reorderSongs
   } = useLikedSongsFilter();
 
-  if (isLoading) {
+  // load lần đầu, hoặc đang chờ (debounce/fetch) mà không có gì để hiện
+  if (isLoading || (isSearchPending && !visibleSongs.length)) {
     return (
       <div className="mt-2 flex flex-col">
         {Array.from({ length: 3 }).map((_, i) => (
@@ -41,6 +43,7 @@ const LikedSongsList = () => {
     return <LikedSongEmpty />;
   }
 
+  // chỉ được kết luận "không có kết quả" khi fetch ĐÃ xong
   if (!visibleSongs.length && isSearching) {
     return <LikedSongNoResults query={query} />;
   }

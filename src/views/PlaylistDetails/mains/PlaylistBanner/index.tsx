@@ -6,6 +6,8 @@ import ShuffleQueueButton from "@/components/ShuffleQueueButton";
 import PlaylistHero from "../../components/PlaylistHero";
 import SongSearchFilterInput from "@/components/SongSearchFilterInput";
 import DeletePlaylistButton from "../../components/DeletePlaylistButton";
+import AddSongDialog from "../../components/AddSongDialog";
+import BackToLibrary from "@/views/YourLibrary/components/BackToLibrary";
 
 const PlaylistBanner = ({
   playlist,
@@ -16,8 +18,12 @@ const PlaylistBanner = ({
   query: string;
   setQuery: (v: string) => void;
 }) => (
-  <div className="flex flex-col gap-6 px-8 pt-3 pb-6">
-    <PlaylistHero playlist={playlist} />
+  <div className="to-background flex flex-col gap-6 bg-linear-to-b from-violet-500/10 px-8 pt-3 pb-6">
+    <BackToLibrary />
+    <div className="flex items-end justify-between gap-4">
+      <PlaylistHero playlist={playlist} />
+      <AddSongDialog playlistId={playlist._id} />
+    </div>
     <div className="flex items-center gap-4">
       <PlayQueueButton songs={playlist.songs} queueId={playlist._id} />
       <ShuffleQueueButton songs={playlist.songs} queueId={playlist._id} />

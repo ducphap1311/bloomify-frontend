@@ -9,12 +9,14 @@ const SongSearchFilterInput = ({
   value,
   onChange,
   placeholder,
-  className
+  className,
+  autoFocus = false
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
+  autoFocus?: boolean;
 }) => {
   return (
     <div className={cn("relative w-56", className)}>
@@ -23,6 +25,7 @@ const SongSearchFilterInput = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        autoFocus={autoFocus}
         className="h-9 w-full pl-9"
       />
     </div>

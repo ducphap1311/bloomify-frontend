@@ -8,11 +8,13 @@ import type { ISong } from "@/types/common";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import SongSearchFilterInput from "@/components/SongSearchFilterInput";
+import BrandLogo from "@/components/BrandLogo";
 import AddSongResults from "../AddSongResults";
 // hooks
 import { useAddSongToPlaylist, useDebounce, useSearchSongs } from "@/hooks";
@@ -32,24 +34,28 @@ const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
 
   return (
     <Dialog>
-      <DialogTrigger className="hover:bg-muted flex w-fit cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition">
+      <DialogTrigger className="bg-brand-gradient flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium text-white transition hover:brightness-110 active:scale-95">
         <Plus className="size-4" />
         Add songs
       </DialogTrigger>
       <DialogContent className="gap-4 p-6 sm:max-w-lg">
-        <DialogHeader>
+        <BrandLogo />
+        <DialogHeader className="items-center gap-1.5 text-center">
           <DialogTitle className="text-xl font-medium">Add songs</DialogTitle>
+          <DialogDescription>
+            Search the catalog and add tracks to this playlist.
+          </DialogDescription>
         </DialogHeader>
-        <Input
+        <SongSearchFilterInput
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for songs"
+          onChange={setQuery}
+          placeholder="Search for songs or artists"
           autoFocus
-          className="h-10"
+          className="w-full"
         />
         <AddSongResults
           results={results}
-          isFetching={isFetching}
+          isFetching={isFetching || query.trim() !== debounced.trim()}
           query={debounced.trim()}
           added={added}
           onAdd={handleAddSong}
