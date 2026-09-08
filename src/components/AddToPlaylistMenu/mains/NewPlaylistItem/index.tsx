@@ -8,7 +8,7 @@ const NewPlaylistItem = ({ onSelect }: { onSelect: () => void }) => (
     onClick={onSelect}
     className="cursor-pointer gap-2 py-2 font-medium text-blue-600 focus:text-blue-600"
   >
-    <Plus className="size-4" />
+    <Plus className="size-4 stroke-blue-600" />
     New playlist
   </DropdownMenuItem>
 );
