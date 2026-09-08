@@ -5,7 +5,7 @@ import { Command as CommandPrimitive } from "cmdk";
 // types
 import type { SetState } from "@/types/common";
 // hooks
-import { useSearchFocus } from "@/contexts/SearchFocusProvider";
+import { useSearchFocus } from "@/hooks";
 
 const SongSearchInput = ({
   setIsResultDropdownOpen,

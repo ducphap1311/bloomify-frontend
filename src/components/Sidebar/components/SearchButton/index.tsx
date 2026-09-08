@@ -2,7 +2,7 @@
 // libs
 import { Search } from "lucide-react";
 // hooks
-import { useSearchFocus } from "@/contexts/SearchFocusProvider";
+import { useSearchFocus } from "@/hooks";
 
 const SearchButton = () => {
   const { focusSearch } = useSearchFocus();

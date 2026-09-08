@@ -5,17 +5,19 @@ import Link from "next/link";
 import { LIBRARY_GRADIENTS } from "@/dataSources/YourLibrary";
 // components
 import ContinueCard from "../../components/ContinueCard";
+import ContinueCardSkeleton from "../../components/ContinueCardSkeleton";
 // hooks
 import { useLikedSongs, usePlaylists } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
 
-const { LIBRARY } = CONSTANTS.ROUTES;
+const { ROUTES } = CONSTANTS;
 const MAX_PLAYLISTS = 2;
 
 const ContinueListening = () => {
   const { data: likedSongs = [] } = useLikedSongs();
-  const { data: playlists = [] } = usePlaylists();
+  const { data: playlists = [], isLoading: isPlaylistsLoading } =
+    usePlaylists();
 
   const topPlaylists = playlists.slice(0, MAX_PLAYLISTS);
 
@@ -24,7 +26,7 @@ const ContinueListening = () => {
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold">Continue listening</h2>
         <Link
-          href={LIBRARY}
+          href={ROUTES.LIBRARY}
           className="text-sm font-medium text-blue-600 hover:text-blue-600/80"
         >
           See all
@@ -43,18 +45,22 @@ const ContinueListening = () => {
           gradient="from-violet-500 to-purple-600"
           isLiked
         />
-        {topPlaylists.map((playlist, index) => (
-          <ContinueCard
-            key={playlist._id}
-            href={`/playlists/${playlist._id}`}
-            title={playlist.name}
-            subtitle={
-              playlist.description ||
-              `${playlist.songCount} ${playlist.songCount === 1 ? "song" : "songs"}`
-            }
-            gradient={LIBRARY_GRADIENTS[index % LIBRARY_GRADIENTS.length]}
-          />
-        ))}
+        {isPlaylistsLoading
+          ? Array.from({ length: MAX_PLAYLISTS }, (_, index) => (
+              <ContinueCardSkeleton key={index} />
+            ))
+          : topPlaylists.map((playlist, index) => (
+              <ContinueCard
+                key={playlist._id}
+                href={`/playlists/${playlist._id}`}
+                title={playlist.name}
+                subtitle={
+                  playlist.description ||
+                  `${playlist.songCount} ${playlist.songCount === 1 ? "song" : "songs"}`
+                }
+                gradient={LIBRARY_GRADIENTS[index % LIBRARY_GRADIENTS.length]}
+              />
+            ))}
       </div>
     </section>
   );

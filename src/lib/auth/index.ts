@@ -3,7 +3,9 @@ export {
   setAccessToken,
   removeAccessToken,
   refreshAccessToken,
-  subscribeToken
+  subscribeToken,
+  getAuthStatus,
+  type TAuthStatus
 } from "./tokenManager";
 
 export {

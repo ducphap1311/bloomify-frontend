@@ -8,7 +8,6 @@ const Home = () => {
     <div className="flex flex-col gap-10 p-8">
       <HomeGreeting />
       <ContinueListening />
-      {/* QuickPicks: chờ backend /recommendations rồi bật lại */}
       <RecentlyPlayed />
     </div>
   );

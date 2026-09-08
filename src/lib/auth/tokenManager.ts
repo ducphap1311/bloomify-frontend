@@ -15,7 +15,11 @@ const refreshClient = axios.create({
   withCredentials: true
 });
 
+export type TAuthStatus = "pending" | "authenticated" | "anonymous";
+
 let accessToken: string | null = null;
+// "pending" cho tới khi refresh đầu tiên xong -> phân biệt "chưa biết" với "chưa đăng nhập"
+let authStatus: TAuthStatus = "pending";
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let refreshPromise: Promise<string> | null = null;
 
@@ -79,8 +83,11 @@ export const refreshAccessToken = () => {
 
 export const getAccessToken = () => accessToken;
 
+export const getAuthStatus = () => authStatus;
+
 export const setAccessToken = (token: string | null) => {
   accessToken = token;
+  authStatus = token ? "authenticated" : "anonymous";
   notifyListeners();
 
   if (token) {

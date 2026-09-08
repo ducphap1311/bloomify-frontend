@@ -18,6 +18,7 @@ import useVolume from "./useVolume";
 import useYouTubePlayer from "./useYoutubePlayer";
 import useTrackProgress from "./useTrackProgress";
 import useCurrentUser from "./useCurrentUser";
+import useAuthStatus from "./useAuthStatus";
 import useForgotPassword from "./useForgotPassword";
 import useResetPassword from "./useResetPassword";
 import useVerifyOtp from "./useVerifyOtp";
@@ -34,6 +35,7 @@ import useProfile from "./useProfile";
 import useUpdateProfile from "./useUpdateProfile";
 import useUploadAvatar from "./useUploadAvatar";
 import useChangePassword from "./useChangePassword";
+import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 
 export {
   useAddLikedSongs,
@@ -56,6 +58,7 @@ export {
   useVolume,
   useYouTubePlayer,
   useCurrentUser,
+  useAuthStatus,
   useForgotPassword,
   useResetPassword,
   useVerifyOtp,
@@ -71,5 +74,6 @@ export {
   useProfile,
   useUpdateProfile,
   useUploadAvatar,
-  useChangePassword
+  useChangePassword,
+  useSearchFocus
 };
