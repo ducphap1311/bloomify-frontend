@@ -1,6 +1,6 @@
 "use client";
 // libs
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 // types
 import type { IHistoryPage } from "@/types/common";
 // dataSources
@@ -13,12 +13,20 @@ const { HISTORY } = CONSTANTS.ENDPOINTS;
 
 export const HISTORY_INFINITE_KEY = "infinite";
 
-const useInfiniteHistory = () => {
+const useInfiniteHistory = (search: string = "") => {
+  const trimmed = search.trim();
+
   return useInfiniteQuery({
-    queryKey: [HISTORY, HISTORY_INFINITE_KEY],
+    queryKey: trimmed
+      ? [HISTORY, HISTORY_INFINITE_KEY, trimmed]
+      : [HISTORY, HISTORY_INFINITE_KEY],
     queryFn: async ({ pageParam, signal }) => {
       const { data } = await axiosClient.get<IHistoryPage>(HISTORY, {
-        params: { page: pageParam, limit: HISTORY_PAGE_SIZE },
+        params: {
+          page: pageParam,
+          limit: HISTORY_PAGE_SIZE,
+          ...(trimmed && { q: trimmed })
+        },
         signal
       });
 
@@ -27,6 +35,7 @@ const useInfiniteHistory = () => {
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>
       lastPage.hasMore ? lastPage.page + 1 : undefined,
+    placeholderData: keepPreviousData,
     refetchOnMount: "always"
   });
 };

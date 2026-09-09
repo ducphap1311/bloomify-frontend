@@ -20,7 +20,6 @@ const PlaylistDetails = ({ id }: { id: string }) => {
     isError
   } = usePlaylist(id, debouncedQuery);
 
-  // pending = đang fetch HOẶC đang gõ chờ debounce (data hiện tại là của từ khoá cũ)
   const isSearchPending = isFetching || query.trim() !== debouncedQuery.trim();
 
   if (isLoading) return <PlaylistDetailsSkeleton />;

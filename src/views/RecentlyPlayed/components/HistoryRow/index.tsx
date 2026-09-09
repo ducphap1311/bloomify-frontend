@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
 const HistoryRow = ({ song, index }: { song: IHistorySong; index: number }) => {
   const { togglePlay, currentTrack, isPlaying, playQueue, currentQueueId } =
     usePlayer();
-  // history là log, không phải playback context → phát bài đơn (queue 1 bài, không queueId)
   const isActive = currentTrack?.videoId === song.videoId && !currentQueueId;
   const isCurrentlyPlaying = isActive && isPlaying;
 
