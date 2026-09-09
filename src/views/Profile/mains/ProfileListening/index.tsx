@@ -8,7 +8,7 @@ import { useHistory, useLikedSongs } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
 
-const { RECENTLY_PLAYED } = CONSTANTS.ROUTES;
+const { RECENTLY_PLAYED, LIKED_SONGS } = CONSTANTS.ROUTES;
 
 const ProfileListening = () => {
   const { data: historyPage } = useHistory(1);
@@ -36,7 +36,7 @@ const ProfileListening = () => {
           iconClass="bg-blue-500/10 text-blue-600"
         />
         <ListeningCard
-          href="/liked-songs"
+          href={LIKED_SONGS}
           eyebrow="Favorite collection"
           title="Liked Songs"
           subtitle={`${likedCount} ${likedCount === 1 ? "song" : "songs"} ready to play`}

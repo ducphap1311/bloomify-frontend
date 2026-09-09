@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: process.env.NEXT_PUBLIC_SONG_IMAGE_HOSTNAME || ""
+      },
+      {
+        protocol: "https",
+        hostname: process.env.NEXT_PUBLIC_AVATAR_IMAGE_HOSTNAME || "",
+        pathname: process.env.NEXT_PUBLIC_AVATAR_IMAGE_PATHNAME || "/**",
+        search: ""
       }
     ]
   }

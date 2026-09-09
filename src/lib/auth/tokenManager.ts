@@ -18,7 +18,6 @@ const refreshClient = axios.create({
 export type TAuthStatus = "pending" | "authenticated" | "anonymous";
 
 let accessToken: string | null = null;
-// "pending" cho tới khi refresh đầu tiên xong -> phân biệt "chưa biết" với "chưa đăng nhập"
 let authStatus: TAuthStatus = "pending";
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let refreshPromise: Promise<string> | null = null;

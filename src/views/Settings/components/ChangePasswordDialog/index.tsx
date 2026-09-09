@@ -8,16 +8,10 @@ import { FormProvider, useForm } from "react-hook-form";
 // types
 import type { TChangePasswordValues } from "@/types/Settings";
 // components
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger
-} from "@/components/ui/dialog";
+import { DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import BaseDialog from "@/components/BaseDialog";
+import DialogCancelButton from "@/components/DialogCancelButton";
 import { FieldGroup } from "@/components/ui/field";
 import SettingsPasswordField from "../SettingsPasswordField";
 import FormRootError from "@/views/ForgotPassword/components/FormRootError";
@@ -62,64 +56,50 @@ const ChangePasswordDialog = () => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger className="flex cursor-pointer items-center gap-0.5 text-sm font-medium text-blue-600 hover:text-blue-600/80">
-        Change <ChevronRight className="size-4" />
-      </DialogTrigger>
-      <DialogContent className="gap-4 p-6 sm:max-w-md">
-        <DialogHeader className="gap-1.5">
-          <DialogTitle className="text-xl font-medium">
-            Change password
-          </DialogTitle>
-          <DialogDescription>
-            Enter your current password, then pick a new one.
-          </DialogDescription>
-        </DialogHeader>
-
-        <FormProvider {...methods}>
-          <form onSubmit={methods.handleSubmit(onSubmit)}>
-            <FieldGroup className="gap-3">
-              <SettingsPasswordField
-                name="currentPassword"
-                label="Current password"
-                autoComplete="current-password"
-              />
-              <SettingsPasswordField
-                name="password"
-                label="New password"
-                autoComplete="new-password"
-              />
-              <SettingsPasswordField
-                name="confirmPassword"
-                label="Confirm new password"
-                autoComplete="new-password"
-              />
-              <FormRootError />
-              <div className="flex justify-end gap-2 pt-1">
-                <DialogClose
-                  render={
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="cursor-pointer"
-                    />
-                  }
-                >
-                  Cancel
-                </DialogClose>
-                <Button
-                  type="submit"
-                  loading={methods.formState.isSubmitting}
-                  className="cursor-pointer bg-blue-600 text-white hover:bg-blue-600/90"
-                >
-                  Save password
-                </Button>
-              </div>
-            </FieldGroup>
-          </form>
-        </FormProvider>
-      </DialogContent>
-    </Dialog>
+    <BaseDialog
+      open={open}
+      onOpenChange={handleOpenChange}
+      trigger={
+        <DialogTrigger className="flex cursor-pointer items-center gap-0.5 text-sm font-medium text-blue-600 hover:text-blue-600/80">
+          Change <ChevronRight className="size-4" />
+        </DialogTrigger>
+      }
+      title="Change password"
+      description="Enter your current password, then pick a new one."
+    >
+      <FormProvider {...methods}>
+        <form onSubmit={methods.handleSubmit(onSubmit)}>
+          <FieldGroup className="gap-3">
+            <SettingsPasswordField
+              name="currentPassword"
+              label="Current password"
+              autoComplete="current-password"
+            />
+            <SettingsPasswordField
+              name="password"
+              label="New password"
+              autoComplete="new-password"
+            />
+            <SettingsPasswordField
+              name="confirmPassword"
+              label="Confirm new password"
+              autoComplete="new-password"
+            />
+            <FormRootError />
+            <div className="flex justify-end gap-2 pt-1">
+              <DialogCancelButton />
+              <Button
+                type="submit"
+                loading={methods.formState.isSubmitting}
+                className="cursor-pointer bg-blue-600 text-white hover:bg-blue-600/90"
+              >
+                Save password
+              </Button>
+            </div>
+          </FieldGroup>
+        </form>
+      </FormProvider>
+    </BaseDialog>
   );
 };
 

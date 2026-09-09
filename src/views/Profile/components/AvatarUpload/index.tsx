@@ -7,7 +7,7 @@ import AccountAvatar from "@/components/Header/components/AccountAvatar";
 // hooks
 import { useCurrentUser, useProfile, useUploadAvatar } from "@/hooks";
 
-const MAX_SIZE_MB = 2;
+const MAX_SIZE_MB = 5;
 const INPUT_ID = "avatar-upload";
 
 const AvatarUpload = () => {

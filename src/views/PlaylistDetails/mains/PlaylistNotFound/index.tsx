@@ -3,6 +3,10 @@ import Link from "next/link";
 import { ListMusic } from "lucide-react";
 // components
 import { Button } from "@/components/ui/button";
+// others
+import CONSTANTS from "@/constants";
+
+const { LIBRARY } = CONSTANTS.ROUTES;
 
 const PlaylistNotFound = () => (
   <div className="flex flex-col items-center gap-4 px-4 py-24 text-center">
@@ -15,7 +19,7 @@ const PlaylistNotFound = () => (
         It may have been deleted, or the link is broken.
       </p>
     </div>
-    <Button variant="outline" render={<Link href="/your-library" />}>
+    <Button variant="outline" render={<Link href={LIBRARY} />}>
       Back to Library
     </Button>
   </div>

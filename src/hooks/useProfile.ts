@@ -9,17 +9,20 @@ import useCurrentUser from "./useCurrentUser";
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
 
-const { USERS_ME } = CONSTANTS.ENDPOINTS;
+const { MY_PROFILE } = CONSTANTS.ENDPOINTS;
 
 const useProfile = () => {
   const user = useCurrentUser();
 
   return useQuery({
-    queryKey: [USERS_ME],
+    queryKey: [MY_PROFILE],
     queryFn: async ({ signal }) => {
-      const { data } = await axiosClient.get<{ user: IUserProfile }>(USERS_ME, {
-        signal
-      });
+      const { data } = await axiosClient.get<{ user: IUserProfile }>(
+        MY_PROFILE,
+        {
+          signal
+        }
+      );
 
       return data.user;
     },

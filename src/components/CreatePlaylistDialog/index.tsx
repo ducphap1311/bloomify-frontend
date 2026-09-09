@@ -4,13 +4,7 @@ import { useState } from "react";
 // types
 import type { IPlaylist } from "@/types/common";
 // components
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle
-} from "@/components/ui/dialog";
+import BaseDialog from "@/components/BaseDialog";
 import CreatePlaylistForm from "./mains/CreatePlaylistForm";
 
 const CreatePlaylistDialog = ({
@@ -30,21 +24,19 @@ const CreatePlaylistDialog = ({
   const setOpen = isControlled ? onOpenChange! : setInternalOpen;
 
   return (
-    <Dialog open={actualOpen} onOpenChange={setOpen}>
-      {children}
-      <DialogContent className="gap-5 p-6 sm:max-w-md">
-        <DialogHeader className="gap-1.5">
-          <DialogTitle className="text-xl font-medium">
-            Create playlist
-          </DialogTitle>
-          <DialogDescription>Start with an empty collection.</DialogDescription>
-        </DialogHeader>
-        <CreatePlaylistForm
-          onClose={() => setOpen(false)}
-          onCreated={onCreated}
-        />
-      </DialogContent>
-    </Dialog>
+    <BaseDialog
+      open={actualOpen}
+      onOpenChange={setOpen}
+      trigger={children}
+      title="Create playlist"
+      description="Start with an empty collection."
+      className="gap-5"
+    >
+      <CreatePlaylistForm
+        onClose={() => setOpen(false)}
+        onCreated={onCreated}
+      />
+    </BaseDialog>
   );
 };
 

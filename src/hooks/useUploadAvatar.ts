@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
 
-const { USERS_ME, USERS_ME_AVATAR } = CONSTANTS.ENDPOINTS;
+const { MY_PROFILE, MY_PROFILE_AVATAR } = CONSTANTS.ENDPOINTS;
 
 const useUploadAvatar = () => {
   const queryClient = useQueryClient();
@@ -15,12 +15,12 @@ const useUploadAvatar = () => {
       const formData = new FormData();
       formData.append("avatar", file);
 
-      return axiosClient.post(USERS_ME_AVATAR, formData, {
+      return axiosClient.post(MY_PROFILE_AVATAR, formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [USERS_ME] });
+      queryClient.invalidateQueries({ queryKey: [MY_PROFILE] });
     }
   });
 };

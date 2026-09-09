@@ -1,13 +1,7 @@
 // libs
-import { Heart, ListMusic, Music2 } from "lucide-react";
+import { Heart, ListMusic } from "lucide-react";
 
 export const PROFILE_STATS = [
-  {
-    key: "songsPlayed",
-    label: "Songs played",
-    icon: Music2,
-    iconClass: "bg-blue-500/10 text-blue-600"
-  },
   {
     key: "likedSongs",
     label: "Liked songs",

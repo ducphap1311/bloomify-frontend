@@ -8,7 +8,7 @@ import { setAccessToken } from "@/lib/auth";
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
 
-const { USERS_ME } = CONSTANTS.ENDPOINTS;
+const { MY_PROFILE } = CONSTANTS.ENDPOINTS;
 
 const useUpdateProfile = () => {
   const queryClient = useQueryClient();
@@ -16,12 +16,12 @@ const useUpdateProfile = () => {
   return useMutation({
     mutationFn: (payload: { username: string }) =>
       axiosClient.patch<{ user: IUserProfile; accessToken?: string }>(
-        USERS_ME,
+        MY_PROFILE,
         payload
       ),
     onSuccess: ({ data }) => {
       if (data.accessToken) setAccessToken(data.accessToken);
-      queryClient.invalidateQueries({ queryKey: [USERS_ME] });
+      queryClient.invalidateQueries({ queryKey: [MY_PROFILE] });
     }
   });
 };

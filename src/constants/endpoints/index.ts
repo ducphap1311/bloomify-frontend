@@ -12,8 +12,8 @@ const ENDPOINTS = {
   RESET_PASSWORD: "/auth/reset-password",
   CHANGE_PASSWORD: "/users/me/password",
   HISTORY: "/history",
-  USERS_ME: "/users/me",
-  USERS_ME_AVATAR: "/users/me/avatar"
+  MY_PROFILE: "/users/me",
+  MY_PROFILE_AVATAR: "/users/me/avatar"
 };
 
 export default ENDPOINTS;

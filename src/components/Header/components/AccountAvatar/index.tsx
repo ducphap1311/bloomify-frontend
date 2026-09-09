@@ -9,6 +9,15 @@ const SIZE_CLASSES = {
   xl: "size-24 text-4xl"
 } as const;
 
+const SIZE_PX = {
+  sm: 32,
+  lg: 40,
+  xl: 96
+} as const;
+
+const isLocalPreview = (src: string) =>
+  src.startsWith("blob:") || src.startsWith("data:");
+
 const AccountAvatar = ({
   name,
   size = "sm",
@@ -25,13 +34,12 @@ const AccountAvatar = ({
     )}
   >
     {src ? (
-      // unoptimized: avatar từ backend/blob preview, domain không cố định
       <Image
         src={src}
         alt={name}
-        width={96}
-        height={96}
-        unoptimized
+        width={SIZE_PX[size]}
+        height={SIZE_PX[size]}
+        unoptimized={isLocalPreview(src)}
         className="size-full object-cover"
       />
     ) : (

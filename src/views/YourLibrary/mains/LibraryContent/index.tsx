@@ -15,6 +15,10 @@ import LibrarySort from "../../components/LibrarySort";
 import LibraryGrid from "../../components/LibraryGrid";
 // hooks
 import { useLikedSongs, usePlaylists } from "@/hooks";
+// others
+import CONSTANTS from "@/constants";
+
+const { LIKED_SONGS } = CONSTANTS.ROUTES;
 
 const LibraryContent = () => {
   const [tab, setTab] = useState<TLibraryTab>("all");
@@ -27,7 +31,7 @@ const LibraryContent = () => {
     id: "liked",
     title: "Liked Songs",
     subtitle: `${likedSongs.length} songs · Liked`,
-    href: "/liked-songs",
+    href: LIKED_SONGS,
     gradient: "from-violet-500 to-purple-600",
     kind: "liked"
   };
