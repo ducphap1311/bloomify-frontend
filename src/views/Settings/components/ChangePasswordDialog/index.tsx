@@ -19,6 +19,11 @@ import FormRootError from "@/views/ForgotPassword/components/FormRootError";
 import { useChangePassword } from "@/hooks";
 // forms
 import { settingsProps } from "@/forms/Settings/props";
+// others
+import CONSTANTS from "@/constants";
+
+const { CURRENT_PASSWORD, PASSWORD, CONFIRM_PASSWORD } =
+  CONSTANTS.FIELD_NAMES.SETTINGS;
 
 const FALLBACK_MESSAGE = "Couldn't change your password. Please try again.";
 
@@ -71,17 +76,17 @@ const ChangePasswordDialog = () => {
         <form onSubmit={methods.handleSubmit(onSubmit)}>
           <FieldGroup className="gap-3">
             <SettingsPasswordField
-              name="currentPassword"
+              name={CURRENT_PASSWORD}
               label="Current password"
               autoComplete="current-password"
             />
             <SettingsPasswordField
-              name="password"
+              name={PASSWORD}
               label="New password"
               autoComplete="new-password"
             />
             <SettingsPasswordField
-              name="confirmPassword"
+              name={CONFIRM_PASSWORD}
               label="Confirm new password"
               autoComplete="new-password"
             />

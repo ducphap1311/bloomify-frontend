@@ -28,7 +28,7 @@ const SettingsPasswordField = ({
         id={name}
         autoComplete={autoComplete}
         aria-invalid={!!error}
-        className="h-10"
+        className="h-10 focus-visible:ring-0 aria-invalid:ring-0"
         {...register(name)}
         placeholder="••••••••"
       />
