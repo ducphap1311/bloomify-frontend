@@ -12,14 +12,14 @@ const TrackThumbnail = () => {
   const { currentTrack, isPlaying } = usePlayer();
 
   return currentTrack?.thumbnail ? (
-    <div className="relative size-12 shrink-0">
+    <div className="relative size-10 shrink-0 md:size-12">
       <Image
         src={currentTrack.thumbnail}
         alt={currentTrack.title}
         width={96}
         height={96}
         className={cn(
-          "size-12 shrink-0 animate-[spin-disc_8s_linear_infinite] rounded-full object-cover",
+          "size-10 shrink-0 animate-[spin-disc_8s_linear_infinite] rounded-full object-cover md:size-12",
           !isPlaying && "paused"
         )}
       />
@@ -30,7 +30,7 @@ const TrackThumbnail = () => {
       )}
     </div>
   ) : (
-    <div className="bg-muted size-12 shrink-0 rounded-md" />
+    <div className="bg-muted size-10 shrink-0 rounded-md md:size-12" />
   );
 };
 

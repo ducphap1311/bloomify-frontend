@@ -21,21 +21,21 @@ const GreetingMessage = () => {
   const isReady = authStatus !== "pending";
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <span className="flex items-center gap-1.5 text-sm font-medium">
-        <Sparkles className="size-4 text-blue-600" />
+        <Sparkles className="size-4 shrink-0 text-blue-600" />
         <span className="bg-brand-gradient bg-clip-text text-transparent">
           Made for you
         </span>
       </span>
-      <h1 className="min-h-10 text-4xl font-bold tracking-tight">
+      <h1 className="min-h-8 text-2xl font-bold tracking-tight sm:min-h-9 sm:text-3xl lg:min-h-10 lg:text-4xl">
         {isReady && (
           <BubbleText
             text={`${getGreeting()}, ${user?.displayName ?? "there"}`}
           />
         )}
       </h1>
-      <p className="text-muted-foreground">
+      <p className="text-muted-foreground text-sm sm:text-base">
         Pick up where you left off or discover something new.
       </p>
     </div>

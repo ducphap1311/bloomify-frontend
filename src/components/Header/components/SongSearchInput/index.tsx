@@ -20,14 +20,14 @@ const SongSearchInput = ({
 
   return (
     <div className="relative">
-      <Search className="text-muted-foreground absolute top-1/2 left-4 size-5 -translate-y-1/2" />
+      <Search className="text-muted-foreground absolute top-1/2 left-3 size-5 -translate-y-1/2 sm:left-4" />
       <CommandPrimitive.Input
         ref={searchInputRef}
         placeholder="Search for songs, artists, or albums"
         onFocus={() => setIsResultDropdownOpen(true)}
         onValueChange={(value) => setSongSearchInput(value)}
         value={songSearchInput}
-        className="placeholder:text-muted-foreground bg-muted-foreground/5 h-11 w-full rounded-full border border-gray-300 pr-4 pl-12 text-sm outline-none focus:bg-white"
+        className="placeholder:text-muted-foreground bg-muted-foreground/5 h-11 w-full rounded-full border border-gray-300 pr-4 pl-10 text-sm outline-none focus:bg-white sm:pl-12"
       />
     </div>
   );

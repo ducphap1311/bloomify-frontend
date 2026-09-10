@@ -19,7 +19,7 @@ const ProgressBar = () => {
   const { currentTime, duration, seek } = usePlayer();
 
   return (
-    <div className="flex w-full items-center gap-2">
+    <div className="flex w-full min-w-0 items-center gap-2">
       <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">
         {formatTime(currentTime)}
       </span>

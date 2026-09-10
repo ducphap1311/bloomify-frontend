@@ -36,7 +36,7 @@ const FavoriteHeart = () => {
       onClick={toggleFavorite}
       disabled={!currentTrack || isAdding || isDeleting}
       className={cn(
-        "ml-2 shrink-0 cursor-pointer transition hover:scale-110 active:scale-90",
+        "ml-1 shrink-0 cursor-pointer p-1.5 transition hover:scale-110 active:scale-90 md:ml-2 md:p-0",
         isLiked ? "text-red-500/80" : "text-muted-foreground hover:text-red-500"
       )}
     >

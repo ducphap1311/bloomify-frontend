@@ -10,7 +10,7 @@ const PlayBackButton = () => {
   return (
     <button
       onClick={togglePlay}
-      className="bg-primary text-primary-foreground hover:bg-primary/90 flex size-9 cursor-pointer items-center justify-center rounded-full transition hover:scale-105 active:scale-95"
+      className="bg-primary text-primary-foreground hover:bg-primary/90 flex size-10 cursor-pointer items-center justify-center rounded-full transition hover:scale-105 active:scale-95 md:size-9"
     >
       {isPlaying ? (
         <Pause className="size-4 fill-current" />

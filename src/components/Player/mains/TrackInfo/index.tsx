@@ -10,7 +10,7 @@ const TrackInfo = () => {
   const { currentTrack } = usePlayer();
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2 md:gap-3">
       <TrackDetails />
       <FavoriteHeart key={currentTrack?.videoId} />
       <AddToPlaylistMenu song={currentTrack} />

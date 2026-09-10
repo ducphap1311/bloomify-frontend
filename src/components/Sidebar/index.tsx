@@ -1,13 +1,10 @@
 // components
-import MainNavigation from "./mains/MainNavigation";
-import NavigationActions from "./mains/NavigationActions";
+import SidebarNav from "./mains/SidebarNav";
 
 const Sidebar = () => {
   return (
-    <aside className="bg-background flex w-64 shrink-0 flex-col gap-4 border-r p-4">
-      <MainNavigation />
-      <div className="border-t" />
-      <NavigationActions />
+    <aside className="bg-background hidden w-64 shrink-0 flex-col border-r p-4 lg:flex">
+      <SidebarNav />
     </aside>
   );
 };

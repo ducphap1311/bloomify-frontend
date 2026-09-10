@@ -11,7 +11,9 @@ const HeaderLogo = () => {
       <div className="bg-brand-gradient flex size-9 items-center justify-center rounded-lg text-lg font-bold text-white">
         B
       </div>
-      <span className="text-[18px] font-bold text-gray-900">Bloomify</span>
+      <span className="hidden text-[18px] font-bold text-gray-900 sm:inline">
+        Bloomify
+      </span>
     </Link>
   );
 };

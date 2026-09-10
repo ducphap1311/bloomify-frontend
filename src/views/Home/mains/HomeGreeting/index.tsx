@@ -4,7 +4,7 @@ import ExploreMusicButton from "../../components/ExploreMusicButton";
 
 const HomeGreeting = () => {
   return (
-    <div className="flex items-end justify-between gap-4">
+    <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
       <GreetingMessage />
       <ExploreMusicButton />
     </div>
