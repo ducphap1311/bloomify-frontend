@@ -3,6 +3,7 @@ import useDebounce from "./useDebounce";
 import useDeleteLikedSong from "./useDeleteLikedSong";
 import useLikedSongs from "./useLikedSongs";
 import useSearchSongs from "./useSearchSongs";
+import useSearchPlaylistSongs from "./useSearchPlaylistSongs";
 import useSignIn from "./useSignIn";
 import useSignUp from "./useSignUp";
 import useSignOut from "./useSignOut";
@@ -44,6 +45,7 @@ export {
   useLikedSongs,
   usePlayer,
   useSearchSongs,
+  useSearchPlaylistSongs,
   useSignIn,
   useSignUp,
   useSignOut,

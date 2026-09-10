@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 const AddSongResultItem = ({
   song,
   isAdded,
+  isPending,
   onAdd
 }: {
   song: ISong;
   isAdded: boolean;
+  isPending: boolean;
   onAdd: () => void;
 }) => (
   <div className="hover:bg-muted flex items-center gap-3 rounded-md p-2">
@@ -32,11 +34,12 @@ const AddSongResultItem = ({
     <Button
       size="sm"
       variant={isAdded ? "outline" : "default"}
+      loading={isPending}
       disabled={isAdded}
       onClick={onAdd}
-      className="ml-auto"
+      className="ml-auto w-14 cursor-pointer"
     >
-      {isAdded ? <Check className="size-4" /> : "Add"}
+      {isPending ? null : isAdded ? <Check className="size-4" /> : "Add"}
     </Button>
   </div>
 );

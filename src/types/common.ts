@@ -16,6 +16,14 @@ export interface ISong {
   position?: number;
 }
 
+export interface IPlaylistSearchSong extends ISong {
+  isInPlaylist: boolean;
+}
+
+export interface IAddSongResult extends ISong {
+  isInPlaylist?: boolean;
+}
+
 export interface IHistorySong extends ISong {
   playedAt: string;
   playCount: number;

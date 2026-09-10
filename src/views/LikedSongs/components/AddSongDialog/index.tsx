@@ -8,7 +8,6 @@ import type { ISong } from "@/types/common";
 import { DialogTrigger } from "@/components/ui/dialog";
 import BaseDialog from "@/components/BaseDialog";
 import SongSearchFilterInput from "@/components/SongSearchFilterInput";
-import BrandLogo from "@/components/BrandLogo";
 import AddSongResults from "@/views/PlaylistDetails/components/AddSongResults";
 // hooks
 import { useAddLikedSongs, useDebounce, useSearchSongs } from "@/hooks";
@@ -16,16 +15,22 @@ import { useAddLikedSongs, useDebounce, useSearchSongs } from "@/hooks";
 const AddSongDialog = () => {
   const [query, setQuery] = useState("");
   const [added, setAdded] = useState<string[]>([]);
+  const [pending, setPending] = useState<string[]>([]);
   const debounced = useDebounce(query, 400);
   const { data: results = [], isFetching } = useSearchSongs(debounced.trim());
   const { mutate: addLikedSong } = useAddLikedSongs();
 
   const visibleResults = results.filter((song) => !song.isLiked);
 
-  const handleAdd = (song: ISong) =>
+  const handleAdd = (song: ISong) => {
+    setPending((prev) => [...prev, song.videoId]);
+
     addLikedSong(song, {
-      onSuccess: () => setAdded((prev) => [...prev, song.videoId])
+      onSuccess: () => setAdded((prev) => [...prev, song.videoId]),
+      onSettled: () =>
+        setPending((prev) => prev.filter((id) => id !== song.videoId))
     });
+  };
 
   return (
     <BaseDialog
@@ -37,7 +42,6 @@ const AddSongDialog = () => {
           Add songs
         </DialogTrigger>
       }
-      beforeHeader={<BrandLogo />}
       title="Add to Liked Songs"
       description="Search the catalog and save tracks you love."
     >
@@ -53,6 +57,7 @@ const AddSongDialog = () => {
         isFetching={isFetching || query.trim() !== debounced.trim()}
         query={debounced.trim()}
         added={added}
+        pending={pending}
         onAdd={handleAdd}
       />
     </BaseDialog>

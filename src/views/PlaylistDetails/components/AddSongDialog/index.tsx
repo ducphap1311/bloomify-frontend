@@ -8,23 +8,37 @@ import type { ISong } from "@/types/common";
 import { DialogTrigger } from "@/components/ui/dialog";
 import BaseDialog from "@/components/BaseDialog";
 import SongSearchFilterInput from "@/components/SongSearchFilterInput";
-import BrandLogo from "@/components/BrandLogo";
 import AddSongResults from "../AddSongResults";
 // hooks
-import { useAddSongToPlaylist, useDebounce, useSearchSongs } from "@/hooks";
+import {
+  useAddSongToPlaylist,
+  useDebounce,
+  useSearchPlaylistSongs
+} from "@/hooks";
 
 const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
   const [query, setQuery] = useState("");
   const [added, setAdded] = useState<string[]>([]);
+  const [pending, setPending] = useState<string[]>([]);
   const debounced = useDebounce(query, 400);
-  const { data: results = [], isFetching } = useSearchSongs(debounced.trim());
+  const { data: results = [], isFetching } = useSearchPlaylistSongs(
+    playlistId,
+    debounced
+  );
   const { mutate: addSong } = useAddSongToPlaylist();
 
-  const handleAddSong = (song: ISong) =>
+  const handleAddSong = (song: ISong) => {
+    setPending((prev) => [...prev, song.videoId]);
+
     addSong(
       { playlistId, song },
-      { onSuccess: () => setAdded((prev) => [...prev, song.videoId]) }
+      {
+        onSuccess: () => setAdded((prev) => [...prev, song.videoId]),
+        onSettled: () =>
+          setPending((prev) => prev.filter((id) => id !== song.videoId))
+      }
     );
+  };
 
   return (
     <BaseDialog
@@ -36,7 +50,6 @@ const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
           Add songs
         </DialogTrigger>
       }
-      beforeHeader={<BrandLogo />}
       title="Add songs"
       description="Search the catalog and add tracks to this playlist."
     >
@@ -52,6 +65,7 @@ const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
         isFetching={isFetching || query.trim() !== debounced.trim()}
         query={debounced.trim()}
         added={added}
+        pending={pending}
         onAdd={handleAddSong}
       />
     </BaseDialog>

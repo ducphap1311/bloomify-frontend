@@ -19,7 +19,6 @@ const BaseDialog = ({
   open,
   onOpenChange,
   trigger,
-  beforeHeader,
   icon,
   title,
   description,
@@ -31,7 +30,6 @@ const BaseDialog = ({
   open?: boolean;
   onOpenChange?: React.ComponentProps<typeof Dialog>["onOpenChange"];
   trigger?: React.ReactNode;
-  beforeHeader?: React.ReactNode;
   icon?: React.ReactNode;
   title: React.ReactNode;
   description: React.ReactNode;
@@ -53,7 +51,6 @@ const BaseDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger}
       <DialogContent className={cn("gap-4 p-6", SIZES[size], className)}>
-        {beforeHeader}
         {icon ? (
           <div className="flex items-start gap-3">
             {icon}

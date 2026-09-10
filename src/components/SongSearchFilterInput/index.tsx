@@ -26,7 +26,7 @@ const SongSearchFilterInput = ({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoFocus={autoFocus}
-        className="h-9 w-full pl-9"
+        className="h-9 w-full pl-9 focus-visible:ring-0"
       />
     </div>
   );

@@ -1,0 +1,30 @@
+"use client";
+// libs
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+// types
+import type { IPlaylistSearchSong } from "@/types/common";
+// others
+import axiosClient from "@/lib/axios";
+import CONSTANTS from "@/constants";
+
+const { PLAYLISTS } = CONSTANTS.ENDPOINTS;
+
+const useSearchPlaylistSongs = (playlistId: string, query: string) => {
+  const trimmed = query.trim();
+
+  return useQuery({
+    queryKey: [PLAYLISTS, playlistId, "songs-search", trimmed],
+    queryFn: async ({ signal }) => {
+      const { data } = await axiosClient.get<IPlaylistSearchSong[]>(
+        `${PLAYLISTS}/${playlistId}/songs/search`,
+        { params: { q: trimmed }, signal }
+      );
+
+      return data;
+    },
+    enabled: !!playlistId && trimmed.length > 0,
+    placeholderData: keepPreviousData
+  });
+};
+
+export default useSearchPlaylistSongs;

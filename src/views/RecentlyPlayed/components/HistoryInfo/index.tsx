@@ -1,12 +1,6 @@
-// libs
-import { Clock } from "lucide-react";
-
 const HistoryInfo = () => {
   return (
     <div className="flex flex-col gap-2">
-      <div className="bg-brand-gradient flex size-12 items-center justify-center rounded-xl">
-        <Clock className="size-6 text-white" />
-      </div>
       <span className="text-sm font-medium text-blue-600">
         Your listening activity
       </span>
