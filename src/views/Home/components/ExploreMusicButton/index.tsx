@@ -14,7 +14,7 @@ const ExploreMusicButton = () => {
       variant="outline"
       size="lg"
       onClick={focusSearch}
-      className="cursor-pointer px-4"
+      className="cursor-pointer self-end px-4"
     >
       <TrendingUp className="size-4" />
       Explore new music

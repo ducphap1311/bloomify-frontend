@@ -59,7 +59,7 @@ const LibraryContent = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <LibraryTabs tab={tab} setTab={setTab} />
         <LibrarySort sort={sort} setSort={setSort} />
       </div>

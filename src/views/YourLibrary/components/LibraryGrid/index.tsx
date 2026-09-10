@@ -16,14 +16,15 @@ const LibraryGrid = ({
   isError: boolean;
   onRetry: () => void;
 }) => {
-  if (isLoading) return <LibraryGridSkeleton />;
   if (isError) return <LibraryError onRetry={onRetry} />;
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-5">
-      {items.map((item) => (
-        <LibraryCard key={item.id} item={item} />
-      ))}
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:gap-5">
+      {isLoading ? (
+        <LibraryGridSkeleton />
+      ) : (
+        items.map((item) => <LibraryCard key={item.id} item={item} />)
+      )}
     </div>
   );
 };

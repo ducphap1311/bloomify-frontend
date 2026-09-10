@@ -26,7 +26,9 @@ const PlaylistSongList = ({
   const reorderSongs = useReorderPlaylistSongs(playlist._id);
 
   if (isSearchPending && !songs.length) {
-    return <SongRowSkeletonList className="mt-2 flex flex-col px-8" />;
+    return (
+      <SongRowSkeletonList className="mt-2 flex flex-col px-4 md:px-6 lg:px-8" />
+    );
   }
 
   if (!songs.length && !isSearching) return <PlaylistEmpty />;
@@ -39,7 +41,7 @@ const PlaylistSongList = ({
       onReorder={reorderSongs}
       disabled={!canReorder}
     >
-      <div className="mt-2 flex flex-col px-8">
+      <div className="mt-2 flex flex-col px-4 md:px-6 lg:px-8">
         {songs.map((song, index) => (
           <SortableSongRow
             key={song.videoId}
