@@ -3,29 +3,35 @@ import { Heart } from "lucide-react";
 // types
 import type { ISong } from "@/types/common";
 // components
-import {
-  DropdownMenuItem,
-  DropdownMenuSeparator
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 // hooks
 import { useAddLikedSongs } from "@/hooks";
+// others
+import { cn } from "@/lib/utils";
 
 const SaveToLikedItem = ({ song }: { song: ISong | null }) => {
   const { mutate: addLikedSong } = useAddLikedSongs();
 
-  if (!song || song.isLiked) return null;
+  if (!song) return null;
+
+  const isLiked = !!song.isLiked;
 
   return (
-    <>
-      <DropdownMenuItem
-        onClick={() => addLikedSong(song)}
-        className="cursor-pointer gap-2 px-2 py-2 font-medium"
-      >
-        <Heart className="size-4 fill-none stroke-red-500 group-focus/dropdown-menu-item:fill-red-500/80" />
-        Save to Liked Songs
-      </DropdownMenuItem>
-      <DropdownMenuSeparator />
-    </>
+    <DropdownMenuItem
+      onClick={() => addLikedSong(song)}
+      disabled={isLiked}
+      className="cursor-pointer gap-2 px-2 py-2 font-medium"
+    >
+      <Heart
+        className={cn(
+          "size-4 stroke-red-500",
+          isLiked
+            ? "fill-red-500/80"
+            : "fill-none group-focus/dropdown-menu-item:fill-red-500/80"
+        )}
+      />
+      {isLiked ? "Saved to Liked Songs" : "Save to Liked Songs"}
+    </DropdownMenuItem>
   );
 };
 
