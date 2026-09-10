@@ -13,8 +13,8 @@ const ProfileBanner = () => {
   if (!user) return null;
 
   return (
-    <div className="flex items-center justify-between gap-6 rounded-xl border bg-linear-to-r from-blue-500/15 via-violet-500/10 to-transparent p-6">
-      <div className="flex min-w-0 items-center gap-6">
+    <div className="flex flex-col items-start gap-4 rounded-xl border bg-linear-to-r from-blue-500/15 via-violet-500/10 to-transparent p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:p-6">
+      <div className="flex min-w-0 items-center gap-4 sm:gap-6">
         <AvatarUpload />
         <ProfileIdentity
           username={profile?.username ?? user.displayName}

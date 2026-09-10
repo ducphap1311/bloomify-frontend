@@ -32,7 +32,7 @@ const SongIndex = ({
   return (
     <button
       onClick={handleClick}
-      className="text-muted-foreground flex size-4 cursor-pointer items-center justify-center text-sm"
+      className="text-muted-foreground hidden size-4 cursor-pointer items-center justify-center text-sm md:flex"
     >
       {isActive ? (
         isPlaying ? (

@@ -14,7 +14,7 @@ const SettingsSectionHeader = ({
   description: string;
   iconClass?: string;
 }) => (
-  <div className="flex items-center gap-4 border-b p-5">
+  <div className="flex items-center gap-3 border-b p-4 md:gap-4 md:p-5">
     <span
       className={cn(
         "flex size-10 shrink-0 items-center justify-center rounded-full",

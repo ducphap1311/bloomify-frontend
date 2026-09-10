@@ -12,7 +12,7 @@ const SearchInput = () => {
       value={query}
       onChange={setQuery}
       placeholder="Search in liked songs"
-      className="w-72"
+      className="w-full sm:w-72"
     />
   );
 };

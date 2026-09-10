@@ -15,7 +15,7 @@ const StatCard = ({
   iconClass: string;
 }) => {
   return (
-    <div className="bg-card flex items-center gap-4 rounded-xl border p-5">
+    <div className="bg-card flex items-center gap-3 rounded-xl border p-4 md:gap-4 md:p-5">
       <div
         className={cn(
           "flex size-11 shrink-0 items-center justify-center rounded-lg",

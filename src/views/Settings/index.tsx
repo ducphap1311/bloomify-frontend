@@ -4,7 +4,7 @@ import AccountSection from "./mains/AccountSection";
 
 const Settings = () => {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-8">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 md:p-6 lg:p-8">
       <SettingsHeader />
       <AccountSection />
     </div>

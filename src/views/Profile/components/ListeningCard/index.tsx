@@ -22,7 +22,7 @@ const ListeningCard = ({
   return (
     <Link
       href={href}
-      className="bg-card hover:bg-muted/50 flex flex-col gap-3 rounded-xl border p-6 transition"
+      className="bg-card hover:bg-muted/50 flex flex-col gap-3 rounded-xl border p-4 transition md:p-6"
     >
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold">{eyebrow}</span>

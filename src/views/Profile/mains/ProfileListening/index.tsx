@@ -26,7 +26,7 @@ const ProfileListening = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         <ListeningCard
           href={RECENTLY_PLAYED}
           eyebrow="Listening activity"
