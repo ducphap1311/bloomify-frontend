@@ -35,7 +35,7 @@ const SongSearchDropdown = ({
     isResultDropdownOpen &&
     isSearching && (
       <CommandList
-        className="bg-popover absolute top-full z-50 mt-2 max-h-80 w-full rounded-xl border shadow-lg"
+        className="bg-popover fixed inset-x-2 top-[72px] z-50 mt-2 max-h-80 rounded-xl border shadow-lg md:absolute md:inset-x-auto md:top-full md:w-full"
         onMouseDown={(e) => e.preventDefault()}
       >
         {isFetching ? (

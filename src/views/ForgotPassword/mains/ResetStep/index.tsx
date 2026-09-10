@@ -46,7 +46,7 @@ const ResetStep = ({
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(onSubmit)}
-        className="bg-card space-y-5 rounded-2xl border p-8 shadow-sm"
+        className="bg-card space-y-5 rounded-2xl border p-6 shadow-sm sm:p-8"
       >
         <StepHeader step={EForgotPasswordStep.RESET} />
 

@@ -34,7 +34,7 @@ const EmailStep = ({ onSent }: { onSent: (email: string) => void }) => {
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(onSubmit)}
-        className="bg-card space-y-5 rounded-2xl border p-8 shadow-sm"
+        className="bg-card space-y-5 rounded-2xl border p-6 shadow-sm sm:p-8"
       >
         <div className="space-y-1 text-center">
           <h1 className="text-2xl font-bold">Forgot password</h1>

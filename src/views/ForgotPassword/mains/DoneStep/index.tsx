@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import CONSTANTS from "@/constants";
 
 const DoneStep = () => (
-  <div className="bg-card flex flex-col items-center gap-4 rounded-2xl border p-8 text-center shadow-sm">
+  <div className="bg-card flex flex-col items-center gap-4 rounded-2xl border p-6 text-center shadow-sm sm:p-8">
     <CircleCheck className="size-12 text-green-500" />
     <div className="space-y-1">
       <h1 className="text-2xl font-bold">Password updated</h1>

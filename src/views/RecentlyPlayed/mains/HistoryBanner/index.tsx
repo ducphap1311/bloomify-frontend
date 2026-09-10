@@ -4,7 +4,7 @@ import ClearHistoryButton from "../../components/ClearHistoryButton";
 
 const HistoryBanner = () => {
   return (
-    <div className="to-background flex items-end justify-between gap-6 border-b px-8 pt-8 pb-6">
+    <div className="to-background flex flex-col items-start gap-4 border-b px-4 pt-6 pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 md:px-6 md:pt-8 md:pb-6 lg:px-8">
       <HistoryInfo />
       <ClearHistoryButton />
     </div>

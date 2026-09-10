@@ -46,7 +46,7 @@ const SignUpForm = ({ inModal = false }: { inModal?: boolean }) => {
     <FormProvider {...methods}>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-card space-y-5 rounded-2xl border p-8 shadow-sm"
+        className="bg-card space-y-5 rounded-2xl border p-6 shadow-sm sm:p-8"
       >
         <SignUpTitles />
         <FieldGroup className="gap-2">

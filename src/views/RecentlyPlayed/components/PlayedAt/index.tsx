@@ -32,7 +32,7 @@ const formatPlayedAt = (playedAt: string) => {
 
 const PlayedAt = ({ song }: { song: IHistorySong }) => {
   return (
-    <span className="text-muted-foreground truncate text-sm">
+    <span className="text-muted-foreground truncate text-xs md:text-sm">
       {formatPlayedAt(song.playedAt)}
     </span>
   );
