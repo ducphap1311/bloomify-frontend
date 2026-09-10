@@ -2,7 +2,7 @@
 // libs
 import { Sparkles } from "lucide-react";
 // components
-import { Skeleton } from "@/components/ui/skeleton";
+import BubbleText from "../BubbleText";
 // hooks
 import { useAuthStatus, useCurrentUser } from "@/hooks";
 
@@ -18,6 +18,8 @@ const GreetingMessage = () => {
   const user = useCurrentUser();
   const authStatus = useAuthStatus();
 
+  const isReady = authStatus !== "pending";
+
   return (
     <div className="flex flex-col gap-1.5">
       <span className="flex items-center gap-1.5 text-sm font-medium">
@@ -26,13 +28,11 @@ const GreetingMessage = () => {
           Made for you
         </span>
       </span>
-      <h1 className="text-4xl font-bold tracking-tight">
-        <span suppressHydrationWarning>{getGreeting()}</span>
-        {", "}
-        {authStatus === "pending" ? (
-          <Skeleton className="inline-block h-8 w-44 align-middle" />
-        ) : (
-          (user?.displayName ?? "there")
+      <h1 className="min-h-10 text-4xl font-bold tracking-tight">
+        {isReady && (
+          <BubbleText
+            text={`${getGreeting()}, ${user?.displayName ?? "there"}`}
+          />
         )}
       </h1>
       <p className="text-muted-foreground">

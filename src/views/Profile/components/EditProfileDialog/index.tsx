@@ -1,11 +1,12 @@
 "use client";
 // libs
 import { SubmitEvent, useState } from "react";
-import { SquarePen } from "lucide-react";
+import { SquarePen, UserPen } from "lucide-react";
 // components
 import { DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import BaseDialog from "@/components/BaseDialog";
+import DialogIconBadge from "@/components/DialogIconBadge";
 import EditProfileForm from "../EditProfileForm";
 // hooks
 import { useCurrentUser, useProfile, useUpdateProfile } from "@/hooks";
@@ -50,6 +51,12 @@ const EditProfileDialog = () => {
           <SquarePen className="size-4" />
           Edit profile
         </DialogTrigger>
+      }
+      icon={
+        <DialogIconBadge
+          icon={UserPen}
+          className="bg-blue-500/10 text-blue-600"
+        />
       }
       title="Edit profile"
       description="This name shows up across Bloomify."

@@ -1,1 +1,1 @@
-export const HISTORY_PAGE_SIZE = 25;
+export const HISTORY_PAGE_SIZE = 15;

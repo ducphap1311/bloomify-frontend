@@ -15,7 +15,7 @@ const SignOutItem = () => {
       variant="destructive"
       onClick={() => signOut()}
     >
-      <LogOut />
+      <LogOut className="size-4" />
       Sign out
     </DropdownMenuItem>
   );

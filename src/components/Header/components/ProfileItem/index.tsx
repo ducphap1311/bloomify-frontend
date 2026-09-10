@@ -13,7 +13,8 @@ const ProfileItem = () => (
     render={<Link href={PROFILE} />}
     className="cursor-pointer gap-2.5 px-2.5 py-2"
   >
-    <User /> Profile
+    <User className="text-muted-foreground size-4" />
+    Profile
   </DropdownMenuItem>
 );
 

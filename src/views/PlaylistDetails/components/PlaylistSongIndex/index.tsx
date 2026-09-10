@@ -10,7 +10,7 @@ const PlaylistSongIndex = ({
   isActive: boolean;
   isPlaying: boolean;
 }) => (
-  <button className="text-muted-foreground flex size-4 items-center justify-center text-sm">
+  <button className="text-muted-foreground flex size-4 cursor-pointer items-center justify-center text-sm">
     {isActive ? (
       isPlaying ? (
         <Pause className="size-4 fill-current" />

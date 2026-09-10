@@ -13,7 +13,8 @@ const SettingsItem = () => (
     render={<Link href={SETTINGS} />}
     className="cursor-pointer gap-2.5 px-2.5 py-2"
   >
-    <Settings /> Settings
+    <Settings className="text-muted-foreground size-4" />
+    Settings
   </DropdownMenuItem>
 );
 

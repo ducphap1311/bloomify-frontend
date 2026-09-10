@@ -8,6 +8,7 @@ import type { ISong } from "@/types/common";
 import { DialogTrigger } from "@/components/ui/dialog";
 import BaseDialog from "@/components/BaseDialog";
 import SongSearchFilterInput from "@/components/SongSearchFilterInput";
+import BrandLogo from "@/components/BrandLogo";
 import AddSongResults from "@/views/PlaylistDetails/components/AddSongResults";
 // hooks
 import { useAddLikedSongs, useDebounce, useSearchSongs } from "@/hooks";
@@ -36,6 +37,7 @@ const AddSongDialog = () => {
           Add songs
         </DialogTrigger>
       }
+      beforeHeader={<BrandLogo />}
       title="Add to Liked Songs"
       description="Search the catalog and save tracks you love."
     >

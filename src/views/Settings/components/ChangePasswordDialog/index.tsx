@@ -2,7 +2,7 @@
 // libs
 import { useState } from "react";
 import axios from "axios";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ShieldCheck } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 // types
@@ -11,6 +11,7 @@ import type { TChangePasswordValues } from "@/types/Settings";
 import { DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import BaseDialog from "@/components/BaseDialog";
+import DialogIconBadge from "@/components/DialogIconBadge";
 import DialogCancelButton from "@/components/DialogCancelButton";
 import { FieldGroup } from "@/components/ui/field";
 import SettingsPasswordField from "../SettingsPasswordField";
@@ -68,6 +69,12 @@ const ChangePasswordDialog = () => {
         <DialogTrigger className="flex cursor-pointer items-center gap-0.5 text-sm font-medium text-blue-600 hover:text-blue-600/80">
           Change <ChevronRight className="size-4" />
         </DialogTrigger>
+      }
+      icon={
+        <DialogIconBadge
+          icon={ShieldCheck}
+          className="bg-blue-500/10 text-blue-600"
+        />
       }
       title="Change password"
       description="Enter your current password, then pick a new one."

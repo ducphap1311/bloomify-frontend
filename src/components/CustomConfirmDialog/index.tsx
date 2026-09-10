@@ -2,6 +2,9 @@
 // components
 import BaseDialog from "@/components/BaseDialog";
 import CustomConfirmDialogFooter from "./components/CustomConfirmDialogFooter";
+import CustomConfirmDialogIcon, {
+  type TConfirmTone
+} from "./components/CustomConfirmDialogIcon";
 
 const CustomConfirmDialog = ({
   open,
@@ -12,6 +15,7 @@ const CustomConfirmDialog = ({
   confirmLabel,
   cancelLabel,
   confirmVariant,
+  tone = "danger",
   isPending,
   disabled,
   onConfirm,
@@ -27,13 +31,17 @@ const CustomConfirmDialog = ({
   confirmVariant?: React.ComponentProps<
     typeof CustomConfirmDialogFooter
   >["confirmVariant"];
+  tone?: TConfirmTone;
   isPending?: boolean;
   disabled?: boolean;
   onConfirm: () => void;
   children?: React.ReactNode;
 }) => {
   return (
-    <BaseDialog {...{ open, onOpenChange, trigger, title, description }}>
+    <BaseDialog
+      {...{ open, onOpenChange, trigger, title, description }}
+      icon={<CustomConfirmDialogIcon tone={tone} />}
+    >
       {children}
       <CustomConfirmDialogFooter
         {...{

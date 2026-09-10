@@ -4,7 +4,7 @@ import type { IPlaylistDetails } from "@/types/common";
 import PlaylistSongRow from "../../components/PlaylistSongRow";
 import PlaylistEmpty from "../../components/PlaylistEmpty";
 import PlaylistNoResults from "../../components/PlaylistNoResults";
-import SongRowSkeleton from "@/views/LikedSongs/components/SongRowSkeleton";
+import SongRowSkeletonList from "@/components/SongRowSkeletonList";
 import SortableSongList from "@/components/SortableSongList";
 import SortableSongRow from "@/components/SortableSongRow";
 // hooks
@@ -21,24 +21,16 @@ const PlaylistSongList = ({
   isSearching: boolean;
   isSearchPending: boolean;
 }) => {
-  const songs = playlist.songs; // server đã lọc theo q khi search
+  const songs = playlist.songs;
   const canReorder = !isSearching && !isSearchPending;
   const reorderSongs = useReorderPlaylistSongs(playlist._id);
 
-  // đang chờ (debounce/fetch) mà không có gì để hiện → skeleton, đừng phán vội
   if (isSearchPending && !songs.length) {
-    return (
-      <div className="mt-2 flex flex-col px-8">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <SongRowSkeleton key={i} />
-        ))}
-      </div>
-    );
+    return <SongRowSkeletonList className="mt-2 flex flex-col px-8" />;
   }
 
   if (!songs.length && !isSearching) return <PlaylistEmpty />;
 
-  // chỉ kết luận "không có kết quả" khi fetch đã xong
   if (!songs.length && isSearching) return <PlaylistNoResults query={query} />;
 
   return (
