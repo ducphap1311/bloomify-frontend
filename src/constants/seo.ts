@@ -1,0 +1,15 @@
+export const SITE_NAME = "Bloomify";
+
+export const SITE_TAGLINE = "Your music, all in one place";
+
+export const SITE_DESCRIPTION =
+  "Stream millions of songs, build playlists, and keep every track you love in one place with Bloomify.";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const OG_BASE = {
+  type: "website",
+  siteName: SITE_NAME,
+  locale: "en_US"
+} as const;

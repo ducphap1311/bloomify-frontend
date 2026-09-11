@@ -1,10 +1,16 @@
 // libs
 import { Geist, Geist_Mono } from "next/font/google";
 // types
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 // components
 import Providers from "./providers";
 // others
+import {
+  OG_BASE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL
+} from "@/constants/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,9 +24,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bloomify",
-  description:
-    "Stream millions of songs, build playlists, and keep every track you love in one place with Bloomify."
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    ...OG_BASE,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: "/"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION
+  }
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" }
+  ]
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
