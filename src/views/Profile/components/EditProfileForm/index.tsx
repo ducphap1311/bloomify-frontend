@@ -35,13 +35,11 @@ const EditProfileForm = ({
         value={email}
         disabled
       />
-
       {hasError && (
         <p className="text-destructive text-sm">
           Couldn&apos;t save your profile. Please try again.
         </p>
       )}
-
       <EditProfileFooter
         isPending={isPending}
         disabled={!username.trim() || isPending}

@@ -9,12 +9,14 @@ const SongSearchFilterInput = ({
   value,
   onChange,
   placeholder,
+  ariaLabel,
   className,
   autoFocus = false
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  ariaLabel?: string;
   className?: string;
   autoFocus?: boolean;
 }) => {
@@ -25,6 +27,7 @@ const SongSearchFilterInput = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        aria-label={ariaLabel ?? placeholder}
         autoFocus={autoFocus}
         className="h-9 w-full pl-9 focus-visible:ring-0"
       />

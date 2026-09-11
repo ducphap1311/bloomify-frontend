@@ -55,6 +55,7 @@ function Button({
     <ButtonPrimitive
       data-slot="button"
       disabled={loading || disabled}
+      aria-busy={loading || undefined}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     >

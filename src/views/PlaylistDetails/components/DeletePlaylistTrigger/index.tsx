@@ -5,7 +5,7 @@ import { DialogTrigger } from "@/components/ui/dialog";
 
 const DeletePlaylistTrigger = () => (
   <DialogTrigger
-    title="Delete playlist"
+    aria-label="Delete playlist"
     className="text-muted-foreground cursor-pointer transition hover:text-red-500"
   >
     <Trash2 className="size-5" />

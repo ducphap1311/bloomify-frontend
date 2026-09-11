@@ -1,6 +1,8 @@
 "use client";
 // libs
 import { Repeat } from "lucide-react";
+// components
+import PlayerControlButton from "../PlayerControlButton";
 // hooks
 import { usePlayer } from "@/hooks";
 // others
@@ -10,17 +12,19 @@ const RepeatButton = () => {
   const { isPlayerRepeat, toggleRepeat } = usePlayer();
 
   return (
-    <button
+    <PlayerControlButton
+      label={isPlayerRepeat ? "Disable repeat" : "Enable repeat"}
+      pressed={isPlayerRepeat}
       onClick={toggleRepeat}
       className={cn(
-        "cursor-pointer p-2 transition hover:scale-110 active:scale-95 md:p-0",
+        "p-2 transition hover:scale-110 active:scale-95 md:p-0",
         isPlayerRepeat
           ? "text-green-500"
           : "text-muted-foreground hover:text-foreground"
       )}
     >
       <Repeat className="size-4" />
-    </button>
+    </PlayerControlButton>
   );
 };
 

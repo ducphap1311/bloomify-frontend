@@ -31,7 +31,7 @@ const ShuffleQueueButton = ({
       onClick={handleShuffle}
       disabled={!songs.length}
       aria-pressed={isActive}
-      title={isActive ? "Disable shuffle" : "Enable shuffle"}
+      aria-label={isActive ? "Disable shuffle" : "Enable shuffle"}
       className={cn(
         "relative cursor-pointer transition disabled:opacity-50",
         isActive

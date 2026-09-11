@@ -2,6 +2,8 @@
 // libs
 import { Maximize2, Minimize2 } from "lucide-react";
 import { useEffect, useState } from "react";
+// components
+import PlayerControlButton from "../PlayerControlButton";
 
 const ScreenSizeButton = () => {
   const [isFullScreen, setIsFullScreen] = useState<boolean>(false);
@@ -19,16 +21,18 @@ const ScreenSizeButton = () => {
   };
 
   return (
-    <button
+    <PlayerControlButton
+      label={isFullScreen ? "Exit full screen" : "Full screen"}
+      pressed={isFullScreen}
       onClick={toggleFullScreen}
-      className="text-muted-foreground hover:text-foreground cursor-pointer transition hover:scale-110 active:scale-95"
+      className="text-muted-foreground hover:text-foreground transition hover:scale-110 active:scale-95"
     >
       {isFullScreen ? (
         <Minimize2 className="size-5" />
       ) : (
         <Maximize2 className="size-5" />
       )}
-    </button>
+    </PlayerControlButton>
   );
 };
 

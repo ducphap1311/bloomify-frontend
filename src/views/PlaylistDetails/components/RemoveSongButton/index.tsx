@@ -20,8 +20,9 @@ const RemoveSongButton = ({
 
   return (
     <button
+      type="button"
       onClick={handleRemove}
-      title="Remove from playlist"
+      aria-label="Remove from playlist"
       className="text-muted-foreground flex cursor-pointer justify-center p-1.5 opacity-100 transition hover:text-red-500 focus-visible:opacity-100 md:p-0 md:opacity-0 md:group-hover:opacity-100"
     >
       <Trash2 className="size-4" />

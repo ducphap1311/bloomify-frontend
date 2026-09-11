@@ -46,6 +46,7 @@ const PlaylistSongRow = ({
         index={index}
         isActive={isActive}
         isPlaying={isPlaying}
+        title={song.title}
       />
       <SongInfo
         song={song}

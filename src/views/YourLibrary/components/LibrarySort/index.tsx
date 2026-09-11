@@ -26,7 +26,10 @@ const LibrarySort = ({
     <div className="flex items-center gap-2">
       <ListFilter className="text-muted-foreground size-4" />
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+        <DropdownMenuTrigger
+          aria-label={`Sort by ${current}`}
+          className="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
+        >
           {current}
           <ChevronDown className="size-4" />
         </DropdownMenuTrigger>

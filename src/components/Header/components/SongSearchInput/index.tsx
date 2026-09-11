@@ -24,6 +24,7 @@ const SongSearchInput = ({
       <CommandPrimitive.Input
         ref={searchInputRef}
         placeholder="Search for songs, artists, or albums"
+        aria-label="Search songs"
         onFocus={() => setIsResultDropdownOpen(true)}
         onValueChange={(value) => setSongSearchInput(value)}
         value={songSearchInput}

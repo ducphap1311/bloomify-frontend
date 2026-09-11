@@ -19,6 +19,7 @@ const PlaylistPlayButton = ({ playlist }: { playlist: IPlaylistDetails }) => {
     <button
       onClick={handleClick}
       disabled={!playlist.songs.length}
+      aria-label={showPause ? "Pause" : "Play"}
       className="bg-brand-gradient flex size-14 cursor-pointer items-center justify-center rounded-full text-white transition hover:scale-105 active:scale-95 disabled:opacity-50"
     >
       {showPause ? (

@@ -18,6 +18,7 @@ const LikeButton = ({ song }: { song: ISong }) => {
   return (
     <button
       onClick={handleUnlike}
+      aria-label="Remove from Liked Songs"
       className="cursor-pointer p-1.5 text-red-500/80 transition hover:text-red-500 md:p-0"
     >
       <Heart className="size-4 fill-current" />

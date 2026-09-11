@@ -31,7 +31,11 @@ const SongIndex = ({
 
   return (
     <button
+      type="button"
       onClick={handleClick}
+      aria-label={
+        isActive ? (isPlaying ? "Pause" : "Play") : `Play ${song.title}`
+      }
       className="text-muted-foreground hidden size-4 cursor-pointer items-center justify-center text-sm md:flex"
     >
       {isActive ? (

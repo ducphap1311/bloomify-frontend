@@ -64,10 +64,10 @@ const AvatarUpload = () => {
         )}
         <label
           htmlFor={INPUT_ID}
-          title="Change avatar"
           className="bg-background hover:bg-muted absolute right-0 bottom-0 flex size-8 cursor-pointer items-center justify-center rounded-full border shadow-sm transition"
         >
           <Camera className="size-4" />
+          <span className="sr-only">Change avatar</span>
         </label>
         <input
           id={INPUT_ID}

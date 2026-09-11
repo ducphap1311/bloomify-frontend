@@ -4,13 +4,19 @@ import { Pause, Play } from "lucide-react";
 const PlaylistSongIndex = ({
   index,
   isActive,
-  isPlaying
+  isPlaying,
+  title
 }: {
   index: number;
   isActive: boolean;
   isPlaying: boolean;
+  title: string;
 }) => (
-  <button className="text-muted-foreground hidden size-4 cursor-pointer items-center justify-center text-sm md:flex">
+  <button
+    type="button"
+    aria-label={isActive ? (isPlaying ? "Pause" : "Play") : `Play ${title}`}
+    className="text-muted-foreground hidden size-4 cursor-pointer items-center justify-center text-sm md:flex"
+  >
     {isActive ? (
       isPlaying ? (
         <Pause className="size-4 fill-current" />

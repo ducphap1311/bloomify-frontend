@@ -26,7 +26,10 @@ const AccountMenu = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="hover:bg-muted aria-expanded:bg-muted flex cursor-pointer items-center gap-2 rounded-full p-1 transition sm:py-1 sm:pr-3 sm:pl-1">
+      <DropdownMenuTrigger
+        aria-label={`Account menu, ${displayName}`}
+        className="hover:bg-muted aria-expanded:bg-muted flex cursor-pointer items-center gap-2 rounded-full p-1 transition sm:py-1 sm:pr-3 sm:pl-1"
+      >
         <AccountAvatar name={displayName} src={avatarUrl} size="sm" />
         <span className="text-foreground hidden text-sm font-medium sm:inline">
           {displayName}

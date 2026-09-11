@@ -1,6 +1,8 @@
 "use client";
 // libs
 import { SkipBack } from "lucide-react";
+// components
+import PlayerControlButton from "../PlayerControlButton";
 // hooks
 import { usePlayer } from "@/hooks";
 
@@ -14,13 +16,14 @@ const SkipBackButton = () => {
   };
 
   return (
-    <button
+    <PlayerControlButton
+      label={disabled ? "Nothing playing" : "Previous"}
       onClick={handlePrev}
       disabled={disabled}
-      className="text-muted-foreground hover:text-foreground cursor-pointer p-2 disabled:cursor-not-allowed disabled:opacity-40 md:p-0"
+      className="text-muted-foreground hover:text-foreground p-2 md:p-0"
     >
       <SkipBack className="size-5" />
-    </button>
+    </PlayerControlButton>
   );
 };
 
