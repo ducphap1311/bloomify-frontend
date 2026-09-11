@@ -27,7 +27,7 @@ const SongSearchInput = ({
         onFocus={() => setIsResultDropdownOpen(true)}
         onValueChange={(value) => setSongSearchInput(value)}
         value={songSearchInput}
-        className="placeholder:text-muted-foreground bg-muted-foreground/5 h-11 w-full rounded-full border border-gray-300 pr-4 pl-10 text-sm outline-none focus:bg-white sm:pl-12"
+        className="placeholder:text-muted-foreground bg-muted-foreground/5 border-input focus:bg-background h-11 w-full rounded-full border pr-4 pl-10 text-sm outline-none sm:pl-12"
       />
     </div>
   );
