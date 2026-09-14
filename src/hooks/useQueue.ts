@@ -54,6 +54,20 @@ const useQueue = () => {
     }
   };
 
+  const removeFromQueue = (songId: string) => {
+    const index = queueRef.current.findIndex((s) => s._id === songId);
+
+    setOriginalQueue((prev) => prev.filter((s) => s._id !== songId));
+
+    if (index === -1) return;
+
+    setQueue((prev) => prev.filter((s) => s._id !== songId));
+
+    if (index <= songIndexRef.current) {
+      setCurrentSongIndex((current) => current - 1);
+    }
+  };
+
   const toggleShuffle = () => {
     const next = !isShuffle;
     setIsShuffle(next);
@@ -96,6 +110,7 @@ const useQueue = () => {
     playQueue,
     playNext,
     playPrevious,
+    removeFromQueue,
     toggleShuffle,
     startShuffled
   };

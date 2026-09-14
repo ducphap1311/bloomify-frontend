@@ -30,6 +30,7 @@ interface PlayerContextValue {
   isShuffle: boolean;
   playNext: () => void;
   playPrevious: () => void;
+  removeFromQueue: (songId: string) => void;
   toggleShuffle: () => void;
   currentQueueId: string | null;
   playQueue: (

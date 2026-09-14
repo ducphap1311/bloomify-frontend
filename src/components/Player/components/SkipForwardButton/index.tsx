@@ -7,14 +7,14 @@ import PlayerControlButton from "../PlayerControlButton";
 import { usePlayer } from "@/hooks";
 
 const SkipForwardButton = () => {
-  const { playNext, currentSongIndex, queue } = usePlayer();
+  const { playNext, currentSongIndex, queue, currentTrack } = usePlayer();
   const isLastTrack = currentSongIndex >= queue.length - 1;
-  const disabled = currentSongIndex < 0 || isLastTrack;
+  const disabled = !currentTrack || isLastTrack;
 
   return (
     <PlayerControlButton
       label={
-        currentSongIndex < 0
+        !currentTrack
           ? "Nothing playing"
           : isLastTrack
             ? "End of queue"

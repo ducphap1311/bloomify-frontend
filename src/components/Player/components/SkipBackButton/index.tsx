@@ -7,8 +7,8 @@ import PlayerControlButton from "../PlayerControlButton";
 import { usePlayer } from "@/hooks";
 
 const SkipBackButton = () => {
-  const { playPrevious, seek, currentTime, currentSongIndex } = usePlayer();
-  const disabled = currentSongIndex < 0;
+  const { playPrevious, seek, currentTime, currentTrack } = usePlayer();
+  const disabled = !currentTrack;
 
   const handlePrev = () => {
     if (currentTime > 3) seek(0);

@@ -2,7 +2,7 @@
 // libs
 import { Trash2 } from "lucide-react";
 // hooks
-import { useRemoveSongFromPlaylist } from "@/hooks";
+import { useRemoveSongFromPlaylist, usePlayer } from "@/hooks";
 
 const RemoveSongButton = ({
   playlistId,
@@ -12,10 +12,20 @@ const RemoveSongButton = ({
   songId: string | null;
 }) => {
   const { mutate: removeSong } = useRemoveSongFromPlaylist();
+  const { currentQueueId, removeFromQueue } = usePlayer();
 
   const handleRemove = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (songId) removeSong({ playlistId, songId });
+    if (!songId) return;
+
+    removeSong(
+      { playlistId, songId },
+      {
+        onSuccess: () => {
+          if (currentQueueId === playlistId) removeFromQueue(songId);
+        }
+      }
+    );
   };
 
   return (

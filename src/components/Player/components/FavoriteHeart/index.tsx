@@ -12,9 +12,12 @@ import {
 } from "@/hooks";
 // others
 import { cn } from "@/lib/utils";
+import CONSTANTS from "@/constants";
+
+const { LIKED_QUEUE_ID } = CONSTANTS;
 
 const FavoriteHeart = () => {
-  const { currentTrack } = usePlayer();
+  const { currentTrack, currentQueueId, removeFromQueue } = usePlayer();
   const { data: likedSongs = [] } = useLikedSongs();
   const { mutate: addLikedSong, isPending: isAdding } = useAddLikedSongs();
   const { mutate: deleteLikedSong, isPending: isDeleting } =
@@ -29,7 +32,13 @@ const FavoriteHeart = () => {
     if (!isLiked) {
       addLikedSong(currentTrack);
     } else if (liked?._id) {
-      deleteLikedSong(liked._id);
+      const songId = liked._id;
+
+      deleteLikedSong(songId, {
+        onSuccess: () => {
+          if (currentQueueId === LIKED_QUEUE_ID) removeFromQueue(songId);
+        }
+      });
     }
   };
 
