@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 // others
 import {
   OG_BASE,
+  OG_IMAGE,
   PRIVATE_ROBOTS,
   SITE_NAME,
   SITE_TAGLINE
@@ -31,12 +32,14 @@ const createPageMetadata = ({
       ...OG_BASE,
       title: shareTitle,
       description,
+      images: [OG_IMAGE],
       ...(path ? { url: path } : {})
     },
     twitter: {
       card: "summary_large_image",
       title: shareTitle,
-      description
+      description,
+      images: [OG_IMAGE]
     },
     ...(index ? {} : { robots: PRIVATE_ROBOTS })
   };
