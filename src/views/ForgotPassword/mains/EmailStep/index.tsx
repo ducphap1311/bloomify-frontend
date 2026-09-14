@@ -25,9 +25,7 @@ const EmailStep = ({ onSent }: { onSent: (email: string) => void }) => {
     try {
       await sendOtp(values);
       onSent(values.email);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch {}
   };
 
   return (

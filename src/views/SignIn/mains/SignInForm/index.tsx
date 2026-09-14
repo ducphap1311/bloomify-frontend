@@ -37,9 +37,7 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
       await signIn(values);
       if (inModal) router.back();
       else router.replace(HOME);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch {}
   };
 
   return (

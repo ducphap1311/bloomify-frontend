@@ -26,7 +26,6 @@ const OtpStep = ({
   const {
     control,
     handleSubmit,
-    setError,
     formState: { errors, isSubmitting }
   } = useForm<TOtpValues>({
     resolver: zodResolver(forgotPasswordProps.otpSchema),
@@ -38,11 +37,7 @@ const OtpStep = ({
     try {
       const { resetToken } = await verifyOtp({ email, otp });
       onVerified(resetToken);
-    } catch {
-      setError("otp", {
-        message: "Invalid or expired code. Please try again."
-      });
-    }
+    } catch {}
   };
 
   return (

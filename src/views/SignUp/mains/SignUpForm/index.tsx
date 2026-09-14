@@ -37,9 +37,7 @@ const SignUpForm = ({ inModal = false }: { inModal?: boolean }) => {
     try {
       await signUp(values);
       router.replace(inModal ? SIGN_IN : AUTH_SIGN_IN);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch {}
   };
 
   return (

@@ -1,7 +1,6 @@
 "use client";
 // libs
 import { useState } from "react";
-import axios from "axios";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
@@ -15,7 +14,6 @@ import DialogIconBadge from "@/components/DialogIconBadge";
 import DialogCancelButton from "@/components/DialogCancelButton";
 import { FieldGroup } from "@/components/ui/field";
 import SettingsPasswordField from "../SettingsPasswordField";
-import FormRootError from "@/views/ForgotPassword/components/FormRootError";
 // hooks
 import { useChangePassword } from "@/hooks";
 // forms
@@ -25,15 +23,6 @@ import CONSTANTS from "@/constants";
 
 const { CURRENT_PASSWORD, PASSWORD, CONFIRM_PASSWORD } =
   CONSTANTS.FIELD_NAMES.SETTINGS;
-
-const FALLBACK_MESSAGE = "Couldn't change your password. Please try again.";
-
-const getErrorMessage = (error: unknown) => {
-  if (axios.isAxiosError<{ msg?: string }>(error))
-    return error.response?.data?.msg ?? FALLBACK_MESSAGE;
-
-  return FALLBACK_MESSAGE;
-};
 
 const ChangePasswordDialog = () => {
   const [open, setOpen] = useState<boolean>(false);
@@ -56,8 +45,8 @@ const ChangePasswordDialog = () => {
     try {
       await changePassword({ currentPassword, newPassword: password });
       setOpen(false);
-    } catch (error) {
-      methods.setError("root", { message: getErrorMessage(error) });
+    } catch {
+      // lỗi đã được toast tập trung ở MutationCache trong providers.tsx
     }
   };
 
@@ -97,7 +86,6 @@ const ChangePasswordDialog = () => {
               label="Confirm new password"
               autoComplete="new-password"
             />
-            <FormRootError />
             <div className="flex justify-end gap-2 pt-1">
               <DialogCancelButton />
               <Button

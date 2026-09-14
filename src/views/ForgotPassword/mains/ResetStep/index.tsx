@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import StepHeader from "../../components/StepHeader";
 import NewPasswordField from "../../components/NewPasswordField";
-import FormRootError from "../../components/FormRootError";
 // hooks
 import { useResetPassword } from "@/hooks";
 // forms
@@ -36,9 +35,7 @@ const ResetStep = ({
       await resetPassword({ resetToken, password });
       onDone();
     } catch {
-      methods.setError("root", {
-        message: "This reset session has expired. Please start over."
-      });
+      // lỗi đã được toast tập trung ở MutationCache trong providers.tsx
     }
   };
 
@@ -56,7 +53,6 @@ const ResetStep = ({
             name="confirmPassword"
             label="Confirm new password"
           />
-          <FormRootError />
           <Button
             type="submit"
             loading={methods.formState.isSubmitting}
