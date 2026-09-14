@@ -28,13 +28,13 @@ const GreetingMessage = () => {
           Made for you
         </span>
       </span>
-      <h1 className="min-h-8 text-2xl font-bold tracking-tight sm:min-h-9 sm:text-3xl lg:min-h-10 lg:text-4xl">
+      <p className="min-h-8 text-2xl font-bold tracking-tight sm:min-h-9 sm:text-3xl lg:min-h-10 lg:text-4xl">
         {isReady && (
           <BubbleText
             text={`${getGreeting()}, ${user?.displayName ?? "there"}`}
           />
         )}
-      </h1>
+      </p>
       <p className="text-muted-foreground text-sm sm:text-base">
         Pick up where you left off or discover something new.
       </p>

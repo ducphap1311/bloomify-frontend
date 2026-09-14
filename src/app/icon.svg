@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <!-- khớp @utility bg-brand-gradient: to bottom right, blue-500 -> violet-600.
+         Dùng hex thay vì oklch vì favicon được vẽ trong ngữ cảnh hạn chế -->
+    <linearGradient id="b" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2b7fff" />
+      <stop offset="1" stop-color="#7f22fe" />
+    </linearGradient>
+  </defs>
+
+  <rect width="32" height="32" rx="6.5" fill="url(#b)" />
+
+  <!-- Chữ B là đường viền glyph lấy từ font, không phải <text>: <text> phải mượn
+       font của máy người xem nên mỗi hệ điều hành ra một dáng, còn đường viền
+       thì nằm sẵn trong file nên mọi nơi vẽ ra đúng một hình.
+       Cao 15/32 (47% khung), hợp với tỷ lệ của BrandLogo trên trang -->
+  <path fill="#fff" d="M9.72 8.5L15.71 8.5Q17.49 8.5 18.37 8.65Q19.24 8.8 19.93 9.27Q20.62 9.74 21.09 10.52Q21.55 11.3 21.55 12.28Q21.55 13.33 20.98 14.21Q20.41 15.09 19.44 15.53Q20.81 15.93 21.55 16.89Q22.28 17.85 22.28 19.15Q22.28 20.17 21.81 21.14Q21.33 22.11 20.51 22.69Q19.68 23.26 18.48 23.4Q17.72 23.48 14.82 23.5L9.72 23.5L9.72 8.5ZM12.75 11L12.75 14.47L14.73 14.47Q16.5 14.47 16.93 14.41Q17.71 14.32 18.15 13.88Q18.6 13.43 18.6 12.71Q18.6 12.01 18.22 11.57Q17.83 11.14 17.07 11.05Q16.62 11 14.49 11L12.75 11ZM12.75 16.96L12.75 20.97L15.55 20.97Q17.19 20.97 17.63 20.88Q18.3 20.76 18.73 20.28Q19.15 19.81 19.15 19.01Q19.15 18.33 18.82 17.86Q18.5 17.39 17.88 17.18Q17.26 16.96 15.19 16.96L12.75 16.96Z" />
+</svg>
