@@ -1,17 +1,14 @@
 "use client";
-// libs
-import { useState } from "react";
 // components
 import PlaylistBanner from "./mains/PlaylistBanner";
 import PlaylistDetailsSkeleton from "./mains/PlaylistDetailsSkeleton";
 import PlaylistNotFound from "./mains/PlaylistNotFound";
 import PlaylistSongList from "./mains/PlaylistSongList";
 // hooks
-import { useDebounce, usePlaylist } from "@/hooks";
+import { usePlaylist, useSearchQueryParam } from "@/hooks";
 
 const PlaylistDetails = ({ id }: { id: string }) => {
-  const [query, setQuery] = useState<string>("");
-  const debouncedQuery = useDebounce(query, 400);
+  const { query, setQuery, debouncedQuery } = useSearchQueryParam();
   const isSearching = !!debouncedQuery.trim();
   const {
     data: playlist,

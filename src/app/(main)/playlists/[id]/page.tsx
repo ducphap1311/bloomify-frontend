@@ -1,7 +1,10 @@
+// libs
+import { Suspense } from "react";
 // types
 import type { Metadata } from "next";
 // components
 import PlaylistDetails from "@/views/PlaylistDetails";
+import PlaylistDetailsSkeleton from "@/views/PlaylistDetails/mains/PlaylistDetailsSkeleton";
 // others
 import createPageMetadata from "@/utils/seo";
 
@@ -18,7 +21,12 @@ const PlaylistDetailsPage = async ({
 }) => {
   const { id } = await params;
 
-  return <PlaylistDetails id={id} />;
+  // PlaylistDetails đọc ?q= bằng useSearchParams => cần Suspense
+  return (
+    <Suspense fallback={<PlaylistDetailsSkeleton />}>
+      <PlaylistDetails id={id} />
+    </Suspense>
+  );
 };
 
 export default PlaylistDetailsPage;

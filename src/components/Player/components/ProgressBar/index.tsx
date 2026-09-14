@@ -2,7 +2,7 @@
 // libs
 import { Slider } from "@/components/ui/slider";
 // hooks
-import { usePlayer } from "@/hooks";
+import { usePlayerProgress } from "@/hooks";
 
 const formatTime = (seconds: number) => {
   const h = Math.floor(seconds / 3600);
@@ -16,7 +16,7 @@ const formatTime = (seconds: number) => {
 };
 
 const ProgressBar = () => {
-  const { currentTime, duration, seek } = usePlayer();
+  const { currentTime, duration, seek } = usePlayerProgress();
 
   return (
     <div className="flex w-full min-w-0 items-center gap-2">

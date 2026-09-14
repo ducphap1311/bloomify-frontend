@@ -1,14 +1,21 @@
 "use client";
 // libs
-import { createContext, useContext, useEffect, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef
+} from "react";
 // types
 import type { ISong, SetState } from "@/types/common";
+// components
+import { PlayerProgressProvider } from "@/contexts/PlayerProgressProvider";
 // hooks
 import {
   useAddHistory,
   useQueue,
   useRepeat,
-  useTrackProgress,
   useVolume,
   useYouTubePlayer
 } from "@/hooks";
@@ -22,9 +29,8 @@ interface PlayerContextValue {
   toggleRepeat: () => void;
   volume: number;
   changeVolume: (value: number) => void;
-  currentTime: number;
-  duration: number;
-  seek: (seconds: number) => void;
+  getCurrentTime: () => number;
+  seekTo: (seconds: number) => void;
   queue: ISong[];
   currentSongIndex: number;
   isShuffle: boolean;
@@ -57,11 +63,23 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
       }
     }
   });
-  const progress = useTrackProgress(playerRef, isPlaying);
   const { volume, changeVolume } = useVolume(playerRef, isPlayerReady);
 
   const { mutate: addHistory } = useAddHistory();
   const lastRecordedVideoIdRef = useRef<string | null>(null);
+
+  const getCurrentTime = useCallback(() => {
+    const time = playerRef.current?.getCurrentTime();
+    return Number.isFinite(time) ? (time as number) : 0;
+  }, [playerRef]);
+
+  const seekTo = useCallback(
+    (seconds: number) => {
+      if (!Number.isFinite(seconds)) return;
+      playerRef.current?.seekTo(seconds, true);
+    },
+    [playerRef]
+  );
 
   useEffect(() => {
     const track = queueControls.currentTrack;
@@ -82,10 +100,13 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
         toggleRepeat: repeat.toggleRepeat,
         volume,
         changeVolume,
-        ...progress
+        getCurrentTime,
+        seekTo
       }}
     >
-      {children}
+      <PlayerProgressProvider playerRef={playerRef} isPlaying={isPlaying}>
+        {children}
+      </PlayerProgressProvider>
     </PlayerContext.Provider>
   );
 };

@@ -1,5 +1,4 @@
 export type TLibraryTab = "all" | "playlists" | "liked";
-export type TLibrarySortKey = "recent" | "name";
 
 export interface ILibraryItem {
   id: string;

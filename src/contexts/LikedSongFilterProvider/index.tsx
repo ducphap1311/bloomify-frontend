@@ -1,10 +1,14 @@
 "use client";
 // libs
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext } from "react";
 // types
 import type { ISong } from "@/types/common";
 // hooks
-import { useDebounce, useLikedSongs, useReorderLikedSongs } from "@/hooks";
+import {
+  useLikedSongs,
+  useReorderLikedSongs,
+  useSearchQueryParam
+} from "@/hooks";
 
 interface ILikedSongsFilterValue {
   songs: ISong[];
@@ -29,8 +33,7 @@ export const LikedSongsFilterProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const [query, setQuery] = useState<string>("");
-  const debouncedQuery = useDebounce(query, 400);
+  const { query, setQuery, debouncedQuery } = useSearchQueryParam();
   const isSearching = !!debouncedQuery.trim();
   const {
     data: songs = [],
@@ -43,7 +46,6 @@ export const LikedSongsFilterProvider = ({
 
   const visibleSongs = songs;
   const canReorder = !query.trim();
-  // pending = đang fetch HOẶC đang gõ chờ debounce (data hiện tại là của từ khoá cũ)
   const isSearchPending = isFetching || query.trim() !== debouncedQuery.trim();
 
   return (

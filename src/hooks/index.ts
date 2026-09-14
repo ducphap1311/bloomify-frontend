@@ -1,5 +1,7 @@
 import useAddLikedSongs from "./useAddLikedSong";
 import useDebounce from "./useDebounce";
+import useQueryParam from "./useQueryParam";
+import useSearchQueryParam from "./useSearchQueryParam";
 import useDeleteLikedSong from "./useDeleteLikedSong";
 import useLikedSongs from "./useLikedSongs";
 import useSearchSongs from "./useSearchSongs";
@@ -13,6 +15,7 @@ import usePlaylist from "./usePlaylist";
 import useAddSongToPlaylist from "./useAddSongToPlaylist";
 import useRemoveSongFromPlaylist from "./useRemoveSongFromPlaylist";
 import { usePlayer } from "@/contexts/PlayerProvider";
+import { usePlayerProgress } from "@/contexts/PlayerProgressProvider";
 import useQueue from "./useQueue";
 import useRepeat from "./useRepeat";
 import useVolume from "./useVolume";
@@ -41,9 +44,12 @@ import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 export {
   useAddLikedSongs,
   useDebounce,
+  useQueryParam,
+  useSearchQueryParam,
   useDeleteLikedSong,
   useLikedSongs,
   usePlayer,
+  usePlayerProgress,
   useSearchSongs,
   useSearchPlaylistSongs,
   useSignIn,

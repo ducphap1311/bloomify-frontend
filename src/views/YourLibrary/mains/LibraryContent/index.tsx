@@ -1,28 +1,24 @@
 "use client";
-// libs
-import { useState } from "react";
 // types
-import type {
-  ILibraryItem,
-  TLibrarySortKey,
-  TLibraryTab
-} from "@/types/YourLibrary";
+import type { ILibraryItem, TLibraryTab } from "@/types/YourLibrary";
 // dataSources
-import { LIBRARY_GRADIENTS } from "@/dataSources/YourLibrary";
+import { LIBRARY_GRADIENTS, LIBRARY_TAB_KEYS } from "@/dataSources/YourLibrary";
 // components
 import LibraryTabs from "../../components/LibraryTabs";
-import LibrarySort from "../../components/LibrarySort";
 import LibraryGrid from "../../components/LibraryGrid";
 // hooks
-import { useLikedSongs, usePlaylists } from "@/hooks";
+import { useLikedSongs, usePlaylists, useQueryParam } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
 
 const { LIKED_SONGS } = CONSTANTS.ROUTES;
 
 const LibraryContent = () => {
-  const [tab, setTab] = useState<TLibraryTab>("all");
-  const [sort, setSort] = useState<TLibrarySortKey>("recent");
+  const [tab, setTab] = useQueryParam<TLibraryTab>(
+    "tab",
+    "all",
+    LIBRARY_TAB_KEYS
+  );
 
   const { data: likedSongs = [] } = useLikedSongs();
   const { data: playlists = [], isLoading, isError, refetch } = usePlaylists();
@@ -45,24 +41,16 @@ const LibraryContent = () => {
     href: `/playlists/${p._id}`
   }));
 
-  const sortedPlaylists =
-    sort === "name"
-      ? [...playlistItems].sort((a, b) => a.title.localeCompare(b.title))
-      : playlistItems;
-
   const items =
     tab === "liked"
       ? [likedItem]
       : tab === "playlists"
-        ? sortedPlaylists
-        : [likedItem, ...sortedPlaylists];
+        ? playlistItems
+        : [likedItem, ...playlistItems];
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <LibraryTabs tab={tab} setTab={setTab} />
-        <LibrarySort sort={sort} setSort={setSort} />
-      </div>
+      <LibraryTabs tab={tab} setTab={setTab} />
       <LibraryGrid
         items={items}
         isLoading={isLoading}

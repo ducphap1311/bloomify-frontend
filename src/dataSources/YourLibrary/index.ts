@@ -1,5 +1,5 @@
 // types
-import type { TLibrarySortKey, TLibraryTab } from "@/types/YourLibrary";
+import type { TLibraryTab } from "@/types/YourLibrary";
 
 export const LIBRARY_GRADIENTS = [
   "from-rose-500 to-orange-500",
@@ -15,7 +15,4 @@ export const LIBRARY_TABS: { key: TLibraryTab; label: string }[] = [
   { key: "liked", label: "Liked" }
 ];
 
-export const LIBRARY_SORT_OPTIONS: { key: TLibrarySortKey; label: string }[] = [
-  { key: "recent", label: "Recently added" },
-  { key: "name", label: "Name (A–Z)" }
-];
+export const LIBRARY_TAB_KEYS = LIBRARY_TABS.map(({ key }) => key);
