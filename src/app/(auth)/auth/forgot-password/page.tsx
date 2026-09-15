@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 // components
 import ForgotPassword from "@/views/ForgotPassword";
 // others
-import createPageMetadata from "@/utils/seo";
+import createPageMetadata from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Forgot password",

@@ -1,5 +1,5 @@
 // types
-import type { IPricingPlan } from "@/types/Pricing";
+import type { IPricingPlan, TBillingCycle } from "@/types/Pricing";
 
 export const FREE_LIMITS = {
   PLAYLISTS: 5,
@@ -9,6 +9,14 @@ export const FREE_LIMITS = {
 };
 
 export const YEARLY_DISCOUNT_LABEL = "Save 17%";
+
+export const BILLING_CYCLE_OPTIONS: {
+  key: TBillingCycle;
+  label: string;
+}[] = [
+  { key: "monthly", label: "Monthly" },
+  { key: "yearly", label: "Yearly" }
+];
 
 export const PRICING_PLANS: IPricingPlan[] = [
   {

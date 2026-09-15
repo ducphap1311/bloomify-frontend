@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 // types
 import type { ISong } from "@/types/common";
 // others
-import { shuffle } from "@/utils";
+import { shuffle } from "@/lib/utils";
 
 const useQueue = () => {
   const [currentTrack, setCurrentTrack] = useState<ISong | null>(null);

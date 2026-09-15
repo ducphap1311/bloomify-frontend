@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 // components
 import LikedSongs from "@/views/LikedSongs";
 // others
-import createPageMetadata from "@/utils/seo";
+import createPageMetadata from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Liked Songs",

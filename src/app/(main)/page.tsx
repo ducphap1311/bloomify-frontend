@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Home from "@/views/Home";
 // others
 import { SITE_DESCRIPTION } from "@/constants/seo";
-import createPageMetadata from "@/utils/seo";
+import createPageMetadata from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   description: SITE_DESCRIPTION,

@@ -2,14 +2,12 @@
 // types
 import type { TBillingCycle } from "@/types/Pricing";
 // dataSources
-import { YEARLY_DISCOUNT_LABEL } from "@/dataSources/Pricing";
+import {
+  BILLING_CYCLE_OPTIONS,
+  YEARLY_DISCOUNT_LABEL
+} from "@/dataSources/Pricing";
 // others
 import { cn } from "@/lib/utils";
-
-const OPTIONS: { key: TBillingCycle; label: string }[] = [
-  { key: "monthly", label: "Monthly" },
-  { key: "yearly", label: "Yearly" }
-];
 
 const BillingCycleToggle = ({
   value,
@@ -23,14 +21,14 @@ const BillingCycleToggle = ({
     aria-label="Billing cycle"
     className="bg-muted flex items-center gap-1 rounded-full p-1"
   >
-    {OPTIONS.map(({ key, label }) => (
+    {BILLING_CYCLE_OPTIONS.map(({ key, label }) => (
       <button
         key={key}
         type="button"
         aria-pressed={value === key}
         onClick={() => onChange(key)}
         className={cn(
-          "cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition",
+          "relative w-28 cursor-pointer rounded-full py-1.5 text-center text-sm font-medium transition",
           value === key
             ? "bg-blue-600 text-white"
             : "text-muted-foreground hover:text-foreground"
@@ -38,12 +36,7 @@ const BillingCycleToggle = ({
       >
         {label}
         {key === "yearly" && (
-          <span
-            className={cn(
-              "ml-1.5 text-xs",
-              value === key ? "text-white/80" : "text-blue-600"
-            )}
-          >
+          <span className="bg-brand-gradient absolute -top-2.5 -right-2 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
             {YEARLY_DISCOUNT_LABEL}
           </span>
         )}

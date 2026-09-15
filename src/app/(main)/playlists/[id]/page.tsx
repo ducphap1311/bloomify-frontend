@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import PlaylistDetails from "@/views/PlaylistDetails";
 import PlaylistDetailsSkeleton from "@/views/PlaylistDetails/mains/PlaylistDetailsSkeleton";
 // others
-import createPageMetadata from "@/utils/seo";
+import createPageMetadata from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Playlist",
@@ -21,7 +21,6 @@ const PlaylistDetailsPage = async ({
 }) => {
   const { id } = await params;
 
-  // PlaylistDetails đọc ?q= bằng useSearchParams => cần Suspense
   return (
     <Suspense fallback={<PlaylistDetailsSkeleton />}>
       <PlaylistDetails id={id} />
