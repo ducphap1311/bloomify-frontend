@@ -4,27 +4,14 @@ import { Heart } from "lucide-react";
 // types
 import type { ISong } from "@/types/common";
 // hooks
-import { useDeleteLikedSong, usePlayer } from "@/hooks";
-// others
-import CONSTANTS from "@/constants";
-
-const { LIKED_QUEUE_ID } = CONSTANTS;
+import { useDeleteLikedSong } from "@/hooks";
 
 const LikeButton = ({ song }: { song: ISong }) => {
   const { mutate: deleteLikedSong } = useDeleteLikedSong();
-  const { currentQueueId, removeFromQueue } = usePlayer();
 
   const handleUnlike = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!song._id) return;
-
-    const songId = song._id;
-
-    deleteLikedSong(songId, {
-      onSuccess: () => {
-        if (currentQueueId === LIKED_QUEUE_ID) removeFromQueue(songId);
-      }
-    });
+    if (song._id) deleteLikedSong(song._id);
   };
 
   return (

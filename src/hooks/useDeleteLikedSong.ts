@@ -1,14 +1,18 @@
 // libs
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+// contexts
+import { usePlayer } from "@/contexts/PlayerProvider";
 // others
 import axiosClient from "@/lib/axios";
 import CONSTANTS from "@/constants";
 import { ISong } from "@/types/common";
 
 const { GET_LIKED_SONGS } = CONSTANTS.ENDPOINTS;
+const { LIKED_QUEUE_ID } = CONSTANTS;
 
 const useDeleteLikedSong = () => {
   const queryClient = useQueryClient();
+  const { currentQueueId, removeFromQueue } = usePlayer();
 
   return useMutation({
     mutationFn: (id: string) => axiosClient.delete(`${GET_LIKED_SONGS}/${id}`),
@@ -21,6 +25,9 @@ const useDeleteLikedSong = () => {
       );
 
       return { previous };
+    },
+    onSuccess: (_data, id) => {
+      if (currentQueueId === LIKED_QUEUE_ID) removeFromQueue(id);
     },
     onError: (_err, _id, context) => {
       if (context?.previous)

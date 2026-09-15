@@ -9,6 +9,12 @@ const sitemap = (): MetadataRoute.Sitemap => [
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 1
+  },
+  {
+    url: `${SITE_URL}/pricing`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.8
   }
 ];
 

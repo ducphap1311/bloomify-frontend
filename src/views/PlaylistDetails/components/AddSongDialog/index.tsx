@@ -21,11 +21,20 @@ const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
   const [added, setAdded] = useState<string[]>([]);
   const [pending, setPending] = useState<string[]>([]);
   const debounced = useDebounce(query, 400);
-  const { data: results = [], isFetching } = useSearchPlaylistSongs(
-    playlistId,
-    debounced
-  );
+  const {
+    data: results = [],
+    isLoading,
+    isPlaceholderData
+  } = useSearchPlaylistSongs(playlistId, debounced);
   const { mutate: addSong } = useAddSongToPlaylist();
+
+  const isSearchPending =
+    query.trim() !== debounced.trim() || isLoading || isPlaceholderData;
+
+  const visibleResults = results.filter(
+    (song) => !song.isInPlaylist || added.includes(song.videoId)
+  );
+  const allAlreadyInPlaylist = !!results.length && !visibleResults.length;
 
   const handleAddSong = (song: ISong) => {
     setPending((prev) => [...prev, song.videoId]);
@@ -61,8 +70,9 @@ const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
         className="w-full"
       />
       <AddSongResults
-        results={results}
-        isFetching={isFetching || query.trim() !== debounced.trim()}
+        results={visibleResults}
+        allAlreadyInPlaylist={allAlreadyInPlaylist}
+        isSearchPending={isSearchPending}
         query={debounced.trim()}
         added={added}
         pending={pending}

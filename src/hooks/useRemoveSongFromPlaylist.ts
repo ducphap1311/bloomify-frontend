@@ -2,6 +2,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { IPlaylistDetails } from "@/types/common";
+// contexts
+import { usePlayer } from "@/contexts/PlayerProvider";
 // others
 import CONSTANTS from "@/constants";
 import axiosClient from "@/lib/axios";
@@ -10,6 +12,7 @@ const { ENDPOINTS } = CONSTANTS;
 
 const useRemoveSongFromPlaylist = () => {
   const queryClient = useQueryClient();
+  const { currentQueueId, removeFromQueue } = usePlayer();
 
   return useMutation({
     mutationFn: ({
@@ -44,6 +47,15 @@ const useRemoveSongFromPlaylist = () => {
       );
 
       return { previous, playlistId };
+    },
+    // Đặt ở đây chứ không truyền qua mutate(vars, { onSuccess }): callback truyền
+    // theo lời gọi được gắn vào observer của component, mà optimistic update ở
+    // onMutate xoá row ngay lập tức khiến component unmount, nên nó không bao giờ
+    // chạy. Callback khai trong useMutation thì gắn vào chính mutation nên vẫn chạy.
+    // Chỉ gỡ khi queue đang chạy chính là playlist này: cùng bài đó có thể đang
+    // nằm trong queue của một playlist khác và vẫn hợp lệ ở đó
+    onSuccess: (_data, { playlistId, songId }) => {
+      if (currentQueueId === playlistId) removeFromQueue(songId);
     },
     onError: (_e, _v, ctx) => {
       if (ctx?.previous)

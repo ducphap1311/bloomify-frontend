@@ -9,5 +9,6 @@ export const ROUTES = {
   RECENTLY_PLAYED: "/recently-played",
   LIKED_SONGS: "/liked-songs",
   PROFILE: "/profile",
-  SETTINGS: "/settings"
+  SETTINGS: "/settings",
+  PRICING: "/pricing"
 };

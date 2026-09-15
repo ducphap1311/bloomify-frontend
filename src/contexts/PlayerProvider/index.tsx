@@ -64,7 +64,6 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     }
   });
   const { volume, changeVolume } = useVolume(playerRef, isPlayerReady);
-
   const { mutate: addHistory } = useAddHistory();
   const lastRecordedVideoIdRef = useRef<string | null>(null);
 

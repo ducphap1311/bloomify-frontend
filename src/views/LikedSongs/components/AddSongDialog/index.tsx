@@ -17,10 +17,12 @@ const AddSongDialog = () => {
   const [added, setAdded] = useState<string[]>([]);
   const [pending, setPending] = useState<string[]>([]);
   const debounced = useDebounce(query, 400);
-  const { data: results = [], isFetching } = useSearchSongs(debounced.trim());
+  const { data: results = [], isLoading } = useSearchSongs(debounced.trim());
   const { mutate: addLikedSong } = useAddLikedSongs();
 
   const visibleResults = results.filter((song) => !song.isLiked);
+
+  const isSearchPending = query.trim() !== debounced.trim() || isLoading;
 
   const handleAdd = (song: ISong) => {
     setPending((prev) => [...prev, song.videoId]);
@@ -54,7 +56,7 @@ const AddSongDialog = () => {
       />
       <AddSongResults
         results={visibleResults}
-        isFetching={isFetching || query.trim() !== debounced.trim()}
+        isSearchPending={isSearchPending}
         query={debounced.trim()}
         added={added}
         pending={pending}

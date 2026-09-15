@@ -1,5 +1,5 @@
 // libs
-import { Search, SearchX } from "lucide-react";
+import { ListChecks, Search, SearchX } from "lucide-react";
 // types
 import type { IAddSongResult, ISong } from "@/types/common";
 // components
@@ -11,14 +11,16 @@ import { cn } from "@/lib/utils";
 
 const AddSongResults = ({
   results,
-  isFetching,
+  allAlreadyInPlaylist = false,
+  isSearchPending,
   query,
   added,
   pending,
   onAdd
 }: {
   results: IAddSongResult[];
-  isFetching: boolean;
+  allAlreadyInPlaylist?: boolean;
+  isSearchPending: boolean;
   query: string;
   added: string[];
   pending: string[];
@@ -30,7 +32,7 @@ const AddSongResults = ({
     "items-center justify-center overflow-hidden text-center"
   );
 
-  if (isFetching) {
+  if (isSearchPending) {
     return (
       <AddSongResultsSkeleton
         className={cn(containerClass, "overflow-hidden")}
@@ -43,6 +45,17 @@ const AddSongResults = ({
       <AddSongResultList
         {...{ results, added, pending, onAdd }}
         className={cn(containerClass, "overflow-y-auto")}
+      />
+    );
+  }
+
+  if (allAlreadyInPlaylist) {
+    return (
+      <AddSongResultsEmpty
+        icon={ListChecks}
+        title="Already in this playlist"
+        description="Every song matching this search has been added."
+        className={emptyStateClass}
       />
     );
   }
