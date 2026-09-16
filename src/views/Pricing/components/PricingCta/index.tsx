@@ -18,6 +18,7 @@ const PricingCta = ({
     return (
       <Button
         variant={isFree ? "outline" : "default"}
+        nativeButton={false}
         render={<Link href={AUTH_SIGN_UP} />}
         className={
           isFree

@@ -26,6 +26,7 @@ const MainError = ({
     <div className="flex h-full items-center justify-center">
       <ErrorState digest={error.digest} onRetry={unstable_retry}>
         <Button
+          nativeButton={false}
           render={<Link href={ROUTES.LIBRARY} />}
           variant="outline"
           className="w-full cursor-pointer py-5 sm:w-auto sm:px-6"

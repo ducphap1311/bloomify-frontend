@@ -33,6 +33,7 @@ const GlobalError = ({
             onRetry={unstable_retry}
           >
             <Button
+              nativeButton={false}
               render={<Link href="/"></Link>}
               variant="outline"
               className="w-full cursor-pointer py-5 sm:w-auto sm:px-6"

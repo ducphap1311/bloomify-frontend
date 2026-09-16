@@ -19,7 +19,11 @@ const PlaylistNotFound = () => (
         It may have been deleted, or the link is broken.
       </p>
     </div>
-    <Button variant="outline" render={<Link href={LIBRARY} />}>
+    <Button
+      variant="outline"
+      nativeButton={false}
+      render={<Link href={LIBRARY} />}
+    >
       Back to Library
     </Button>
   </div>

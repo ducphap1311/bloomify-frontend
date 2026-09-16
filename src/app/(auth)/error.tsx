@@ -30,6 +30,7 @@ const AuthError = ({
         onRetry={unstable_retry}
       >
         <Button
+          nativeButton={false}
           render={<Link href={ROUTES.AUTH_SIGN_IN} />}
           variant="outline"
           className="w-full cursor-pointer py-5 sm:w-auto sm:px-6"

@@ -16,6 +16,7 @@ const DoneStep = () => (
       </p>
     </div>
     <Button
+      nativeButton={false}
       render={<Link href={CONSTANTS.ROUTES.AUTH_SIGN_IN} />}
       className="w-full bg-blue-600 py-5 text-white hover:bg-blue-600/90"
     >

@@ -43,12 +43,14 @@ const NotFound = () => (
 
       <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:justify-center">
         <Button
+          nativeButton={false}
           render={<Link href={ROUTES.HOME} />}
           className="w-full cursor-pointer bg-blue-600 py-5 text-white transition hover:bg-blue-600/90 sm:w-auto sm:px-6"
         >
           Back to home
         </Button>
         <Button
+          nativeButton={false}
           render={<Link href={ROUTES.LIBRARY} />}
           variant="outline"
           className="w-full cursor-pointer py-5 sm:w-auto sm:px-6"

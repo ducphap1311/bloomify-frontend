@@ -20,6 +20,7 @@ const CurrentPlanRow = ({ isPremium }: { isPremium: boolean }) => (
     <Button
       variant="outline"
       size="sm"
+      nativeButton={false}
       render={<Link href={PRICING} />}
       className="shrink-0 cursor-pointer"
     >
