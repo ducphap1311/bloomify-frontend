@@ -12,7 +12,7 @@ const useCountdown = (initialSeconds: number) => {
     return () => clearTimeout(timer);
   }, [seconds]);
 
-  const restart = () => setSeconds(initialSeconds);
+  const restart = (next: number = initialSeconds) => setSeconds(next);
 
   return { seconds, isDone: seconds <= 0, restart };
 };
