@@ -1,5 +1,7 @@
 // libs
 import { Dispatch, SetStateAction } from "react";
+// types
+import type { TPlan } from "./Billing";
 
 export type SetState<T> = Dispatch<SetStateAction<T>>;
 
@@ -33,6 +35,7 @@ export interface IUserProfile {
   email: string;
   username: string;
   avatarUrl?: string | null;
+  plan: TPlan;
   createdAt?: string;
 }
 

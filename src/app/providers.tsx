@@ -5,27 +5,38 @@ import {
   QueryClientProvider
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { AxiosError } from "axios";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { toast } from "sonner";
 // components
 import { Toaster } from "@/components/ui/sonner";
 // others
-import { getErrorMessage } from "@/lib/errors";
+import { getApiError, isPlanLimitError } from "@/lib/errors";
+import { showUpgradePrompt } from "@/lib/utils";
 
 const Providers = ({ children }: { children: React.ReactNode }) => {
   const [queryClient] = useState(
     () =>
       new QueryClient({
         mutationCache: new MutationCache({
-          onError: (error) => toast.error(getErrorMessage(error))
+          onError: (error, _variables, _context, mutation) => {
+            const { msg } = getApiError(error);
+
+            if (isPlanLimitError(error)) {
+              showUpgradePrompt(msg);
+              return;
+            }
+
+            if (mutation.meta?.skipGlobalToast) return;
+
+            toast.error(msg);
+          }
         }),
         defaultOptions: {
           queries: {
             staleTime: 5 * 60 * 1000,
             retry: (count, error) => {
-              const status = (error as AxiosError)?.response?.status;
+              const { status } = getApiError(error);
               if (status && status >= 400 && status < 500) return false;
 
               return count < 2;

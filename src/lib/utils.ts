@@ -15,3 +15,17 @@ export const shuffle = <T>(items: T[]) => {
 
   return arr;
 };
+
+type TUpgradePromptHandler = (message: string) => void;
+
+let handler: TUpgradePromptHandler | null = null;
+
+export const registerUpgradePrompt = (next: TUpgradePromptHandler) => {
+  handler = next;
+
+  return () => {
+    if (handler === next) handler = null;
+  };
+};
+
+export const showUpgradePrompt = (message: string) => handler?.(message);

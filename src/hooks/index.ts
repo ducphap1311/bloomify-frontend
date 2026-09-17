@@ -36,6 +36,11 @@ import useClearHistory from "./useClearHistory";
 import useInfiniteHistory from "./useInfiniteHistory";
 import useInfiniteScroll from "./useInfiniteScroll";
 import useProfile from "./useProfile";
+import useSubscription from "./useSubscription";
+import useCheckoutSession from "./useCheckoutSession";
+import useActivatePremium from "./useActivatePremium";
+import useCreateCheckoutSession from "./useCreateCheckoutSession";
+import useCreatePortalSession from "./useCreatePortalSession";
 import useUpdateProfile from "./useUpdateProfile";
 import useUploadAvatar from "./useUploadAvatar";
 import useChangePassword from "./useChangePassword";
@@ -80,6 +85,11 @@ export {
   useInfiniteHistory,
   useInfiniteScroll,
   useProfile,
+  useSubscription,
+  useCheckoutSession,
+  useActivatePremium,
+  useCreateCheckoutSession,
+  useCreatePortalSession,
   useUpdateProfile,
   useUploadAvatar,
   useChangePassword,
