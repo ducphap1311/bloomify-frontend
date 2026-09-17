@@ -4,6 +4,7 @@ import Script from "next/script";
 import Header from "@/components/Header";
 import Player from "@/components/Player";
 import Sidebar from "@/components/Sidebar";
+import UpgradeDialog from "@/components/UpgradeDialog";
 import { PlayerProvider } from "@/contexts/PlayerProvider";
 import { SearchFocusProvider } from "@/contexts/SearchFocusProvider";
 import AuthProvider from "@/wrappers/AuthProvider";
@@ -31,6 +32,7 @@ export default function RootLayout({
           </div>
         </SearchFocusProvider>
         {authModal}
+        <UpgradeDialog />
         <Script
           src="https://www.youtube.com/iframe_api"
           strategy="afterInteractive"

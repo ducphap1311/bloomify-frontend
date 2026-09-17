@@ -15,10 +15,10 @@ const useLikedSongs = (search: string = "") => {
   return useQuery({
     queryKey: trimmed ? [GET_LIKED_SONGS, trimmed] : [GET_LIKED_SONGS],
     queryFn: async ({ signal }) => {
-      const { data } = await axiosClient.get<{ songs: ISong[] }>(
+      const { data } = await axiosClient.get<{ total: number; songs: ISong[] }>(
         GET_LIKED_SONGS,
         {
-          params: { limit: 100, ...(trimmed && { q: trimmed }) },
+          params: trimmed ? { q: trimmed } : undefined,
           signal
         }
       );

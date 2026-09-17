@@ -3,16 +3,15 @@
 import { Sparkles } from "lucide-react";
 // components
 import SettingsSectionHeader from "../../components/SettingsSectionHeader";
+import SubscriptionSkeleton from "../../components/SubscriptionSkeleton";
 import CurrentPlanRow from "../../components/CurrentPlanRow";
 import PlanUsageList from "../../components/PlanUsageList";
 // hooks
-import { useLikedSongs, usePlaylists } from "@/hooks";
+import { usePlanUsage } from "@/hooks";
 
 const SubscriptionSection = () => {
-  const { data: playlists = [] } = usePlaylists();
-  const { data: likedSongs = [] } = useLikedSongs();
-
-  const isPremium = false;
+  const { isLoading, isPremium, playlistCount, likedSongCount } =
+    usePlanUsage();
 
   return (
     <section className="bg-card rounded-xl border">
@@ -23,12 +22,18 @@ const SubscriptionSection = () => {
         iconClass="bg-violet-500/10 text-violet-600"
       />
       <div className="flex flex-col divide-y px-4 md:px-5">
-        <CurrentPlanRow isPremium={isPremium} />
-        {!isPremium && (
-          <PlanUsageList
-            playlistCount={playlists.length}
-            likedSongCount={likedSongs.length}
-          />
+        {isLoading ? (
+          <SubscriptionSkeleton />
+        ) : (
+          <>
+            <CurrentPlanRow isPremium={isPremium} />
+            {!isPremium && (
+              <PlanUsageList
+                playlistCount={playlistCount}
+                likedSongCount={likedSongCount}
+              />
+            )}
+          </>
         )}
       </div>
     </section>

@@ -36,6 +36,7 @@ import useClearHistory from "./useClearHistory";
 import useInfiniteHistory from "./useInfiniteHistory";
 import useInfiniteScroll from "./useInfiniteScroll";
 import useProfile from "./useProfile";
+import usePlanUsage from "./usePlanUsage";
 import useSubscription from "./useSubscription";
 import useCheckoutSession from "./useCheckoutSession";
 import useActivatePremium from "./useActivatePremium";
@@ -85,6 +86,7 @@ export {
   useInfiniteHistory,
   useInfiniteScroll,
   useProfile,
+  usePlanUsage,
   useSubscription,
   useCheckoutSession,
   useActivatePremium,

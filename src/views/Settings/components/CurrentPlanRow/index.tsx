@@ -6,7 +6,7 @@ import SettingsRow from "../SettingsRow";
 // others
 import CONSTANTS from "@/constants";
 
-const { PRICING } = CONSTANTS.ROUTES;
+const { ROUTES } = CONSTANTS;
 
 const CurrentPlanRow = ({ isPremium }: { isPremium: boolean }) => (
   <SettingsRow
@@ -21,10 +21,10 @@ const CurrentPlanRow = ({ isPremium }: { isPremium: boolean }) => (
       variant="outline"
       size="sm"
       nativeButton={false}
-      render={<Link href={PRICING} />}
+      render={<Link href={isPremium ? ROUTES.BILLING : ROUTES.PRICING} />}
       className="shrink-0 cursor-pointer"
     >
-      See plans
+      {isPremium ? "Manage" : "See plans"}
     </Button>
   </SettingsRow>
 );
