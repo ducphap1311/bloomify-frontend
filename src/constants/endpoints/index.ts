@@ -13,7 +13,10 @@ const ENDPOINTS = {
   CHANGE_PASSWORD: "/users/me/password",
   HISTORY: "/history",
   MY_PROFILE: "/users/me",
-  MY_PROFILE_AVATAR: "/users/me/avatar"
+  MY_PROFILE_AVATAR: "/users/me/avatar",
+  BILLING_CHECKOUT_SESSION: "/billing/checkout-session",
+  BILLING_PORTAL_SESSION: "/billing/portal-session",
+  BILLING_SUBSCRIPTION: "/billing/subscription"
 };
 
 export default ENDPOINTS;

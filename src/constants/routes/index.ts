@@ -10,5 +10,8 @@ export const ROUTES = {
   LIKED_SONGS: "/liked-songs",
   PROFILE: "/profile",
   SETTINGS: "/settings",
-  PRICING: "/pricing"
+  PRICING: "/pricing",
+  BILLING: "/settings/billing",
+  BILLING_SUCCESS: "/billing/success",
+  BILLING_CANCEL: "/billing/cancel"
 };
