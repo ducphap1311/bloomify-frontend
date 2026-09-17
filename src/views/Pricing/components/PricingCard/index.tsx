@@ -33,7 +33,11 @@ const PricingCard = ({
       yearlyPrice={plan.yearlyPrice}
       cycle={cycle}
     />
-    <PricingCta isFree={plan.key === "free"} isSignedIn={isSignedIn} />
+    <PricingCta
+      isFree={plan.key === "free"}
+      isSignedIn={isSignedIn}
+      cycle={cycle}
+    />
     <PricingFeatureList features={plan.features} />
   </div>
 );

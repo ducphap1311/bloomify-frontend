@@ -1,7 +1,10 @@
 // libs
 import Link from "next/link";
+// types
+import type { TBillingCycle } from "@/types/Pricing";
 // components
 import { Button } from "@/components/ui/button";
+import UpgradeButton from "../UpgradeButton";
 // others
 import CONSTANTS from "@/constants";
 
@@ -9,10 +12,12 @@ const { AUTH_SIGN_UP } = CONSTANTS.ROUTES;
 
 const PricingCta = ({
   isFree,
-  isSignedIn
+  isSignedIn,
+  cycle
 }: {
   isFree: boolean;
   isSignedIn: boolean;
+  cycle: TBillingCycle;
 }) => {
   if (!isSignedIn) {
     return (
@@ -39,11 +44,7 @@ const PricingCta = ({
     );
   }
 
-  return (
-    <Button className="w-full cursor-pointer bg-blue-600 text-white hover:bg-blue-600/90">
-      Upgrade to Premium
-    </Button>
-  );
+  return <UpgradeButton cycle={cycle} />;
 };
 
 export default PricingCta;
