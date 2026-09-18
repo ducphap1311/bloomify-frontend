@@ -1,7 +1,7 @@
 // types
 import type { ISubscription, TBillingView } from "@/types/Billing";
 
-export const CHECKOUT_COOLDOWN_SECONDS = 120;
+export const CHECKOUT_COOLDOWN_SECONDS = 60;
 
 export const PERIOD_END_FORMATTER = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -18,6 +18,7 @@ export const BILLING_VIEWS: Record<
   }
 > = {
   free: { badge: "Free", tone: "neutral", action: "upgrade" },
+  canceled: { badge: "Canceled", tone: "neutral", action: "upgrade" },
   active: { badge: "Active", tone: "success", action: "manage" },
   ending: { badge: "Ending soon", tone: "warning", action: "resume" },
   "past-due": {
@@ -36,6 +37,7 @@ export const BILLING_TONE_CLASSES = {
 
 export const BILLING_PERIOD_LABELS: Record<TBillingView, string> = {
   free: "",
+  canceled: "Canceled on",
   active: "Renews on",
   ending: "Ends on",
   "past-due": "Retrying payment until"
@@ -65,14 +67,34 @@ export const BILLING_BANNERS: Partial<
 export const getBillingView = (
   subscription: ISubscription | null
 ): TBillingView => {
-  if (!subscription || subscription.plan !== "premium") return "free";
+  if (!subscription) return "free";
 
-  const { status, cancelAtPeriodEnd } = subscription;
+  const { plan, status, cancelAtPeriodEnd } = subscription;
 
-  if (status === "past_due") return "past-due";
-  if (status === "active" || status === "trialing") {
-    return cancelAtPeriodEnd ? "ending" : "active";
+  if (plan === "premium") {
+    if (status === "past_due") return "past-due";
+    if (status === "active" || status === "trialing") {
+      return cancelAtPeriodEnd ? "ending" : "active";
+    }
   }
 
+  if (status === "canceled" || status === "unpaid") return "canceled";
+
   return "free";
+};
+
+export const getBillingPeriod = (
+  view: TBillingView,
+  subscription: ISubscription | null
+) => {
+  if (!subscription) return null;
+
+  const date =
+    view === "canceled"
+      ? subscription.canceledAt
+      : subscription.currentPeriodEnd;
+
+  if (!date) return null;
+
+  return { label: BILLING_PERIOD_LABELS[view], date };
 };

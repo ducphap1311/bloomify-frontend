@@ -10,38 +10,40 @@ import useCheckoutSession from "./useCheckoutSession";
 import { refreshAccessToken } from "@/lib/auth";
 import CONSTANTS from "@/constants";
 
-const { BILLING, SIGN_IN } = CONSTANTS.ROUTES;
+const { BILLING, BILLING_SUCCESS, SIGN_IN } = CONSTANTS.ROUTES;
 const { BILLING_SUBSCRIPTION, MY_PROFILE } = CONSTANTS.ENDPOINTS;
 
 const useActivatePremium = (sessionId?: string) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const authStatus = useAuthStatus();
-  const {
-    data: subscription,
-    isError,
-    error,
-    refetch
-  } = useCheckoutSession(sessionId);
+  const { data, isError, error, refetch } = useCheckoutSession(sessionId);
 
   useEffect(() => {
     if (authStatus === "anonymous") router.push(SIGN_IN);
   }, [authStatus, router]);
 
   useEffect(() => {
-    if (!subscription) return;
+    if (!data?.paid) return;
 
     const finish = async () => {
-      queryClient.setQueryData([BILLING_SUBSCRIPTION], subscription);
+      queryClient.setQueryData([BILLING_SUBSCRIPTION], data.subscription);
       queryClient.invalidateQueries({ queryKey: [MY_PROFILE] });
+      window.history.replaceState(null, "", BILLING_SUCCESS);
       await refreshAccessToken().catch(() => null);
       router.replace(BILLING);
     };
 
     finish();
-  }, [subscription, queryClient, router]);
+  }, [data, queryClient, router]);
 
-  return { authStatus, isError, error, refetch };
+  return {
+    authStatus,
+    isError,
+    error,
+    refetch,
+    isUnpaid: data !== undefined && !data.paid
+  };
 };
 
 export default useActivatePremium;

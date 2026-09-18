@@ -17,7 +17,14 @@ export interface ISubscription {
   status: TSubscriptionStatus | null;
   cycle: TBillingCycle | null;
   currentPeriodEnd: string | null;
+  canceledAt: string | null;
   cancelAtPeriodEnd: boolean;
 }
 
-export type TBillingView = "free" | "active" | "ending" | "past-due";
+export interface ICheckoutSessionResult {
+  paid: boolean;
+  subscription: ISubscription;
+}
+
+export type TBillingView =
+  "free" | "canceled" | "active" | "ending" | "past-due";

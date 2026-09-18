@@ -2,7 +2,7 @@
 // libs
 import { useQuery } from "@tanstack/react-query";
 // types
-import type { ISubscription } from "@/types/Billing";
+import type { ICheckoutSessionResult } from "@/types/Billing";
 // hooks
 import useAuthStatus from "./useAuthStatus";
 // others
@@ -17,12 +17,12 @@ const useCheckoutSession = (sessionId?: string) => {
   return useQuery({
     queryKey: [BILLING_CHECKOUT_SESSION, sessionId],
     queryFn: async ({ signal }) => {
-      const { data } = await axiosClient.get<{ subscription: ISubscription }>(
+      const { data } = await axiosClient.get<ICheckoutSessionResult>(
         `${BILLING_CHECKOUT_SESSION}/${sessionId}`,
         { signal }
       );
 
-      return data.subscription;
+      return data;
     },
     enabled: !!sessionId && authStatus === "authenticated",
     retry: false,

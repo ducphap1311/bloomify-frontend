@@ -36,7 +36,13 @@ const useCreateCheckoutSession = ({
       }
 
       if (status === 429) {
-        onCooldown?.(retryAfterSeconds ?? CHECKOUT_COOLDOWN_SECONDS);
+        toast.error(msg);
+        onCooldown?.(
+          Math.min(
+            retryAfterSeconds ?? CHECKOUT_COOLDOWN_SECONDS,
+            CHECKOUT_COOLDOWN_SECONDS
+          )
+        );
         return;
       }
 

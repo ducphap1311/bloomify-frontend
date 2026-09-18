@@ -1,29 +1,20 @@
-// types
-import type { TBillingView } from "@/types/Billing";
 // dataSources
-import {
-  BILLING_PERIOD_LABELS,
-  PERIOD_END_FORMATTER
-} from "@/dataSources/Billing";
+import { PERIOD_END_FORMATTER } from "@/dataSources/Billing";
 
 const BillingPeriodRow = ({
-  view,
-  periodEnd
+  period
 }: {
-  view: TBillingView;
-  periodEnd: string | null;
+  period: { label: string; date: string } | null;
 }) => {
-  if (!periodEnd) return null;
+  if (!period) return null;
 
   return (
     <>
       <div className="border-t" />
       <p className="text-sm">
-        <span className="text-muted-foreground">
-          {BILLING_PERIOD_LABELS[view]}{" "}
-        </span>
+        <span className="text-muted-foreground">{period.label} </span>
         <span className="font-medium">
-          {PERIOD_END_FORMATTER.format(new Date(periodEnd))}
+          {PERIOD_END_FORMATTER.format(new Date(period.date))}
         </span>
       </p>
     </>

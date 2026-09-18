@@ -15,7 +15,10 @@ import CONSTANTS from "@/constants";
 
 const { PRICING } = CONSTANTS.ROUTES;
 
-const PORTAL_LABELS: Record<string, string> = {
+const PRIMARY_CLASS =
+  "w-full cursor-pointer bg-blue-600 py-5 text-white hover:bg-blue-600/90 sm:w-auto sm:px-6";
+
+const PORTAL_LABELS: Partial<Record<string, string>> = {
   manage: "Manage subscription",
   resume: "Resume subscription",
   "update-card": "Update payment method"
@@ -30,7 +33,7 @@ const BillingActions = ({ view }: { view: TBillingView }) => {
       <Button
         nativeButton={false}
         render={<Link href={PRICING} />}
-        className="w-full cursor-pointer bg-blue-600 py-5 text-white hover:bg-blue-600/90 sm:w-auto sm:px-6"
+        className={PRIMARY_CLASS}
       >
         Upgrade to Premium
       </Button>
@@ -41,7 +44,7 @@ const BillingActions = ({ view }: { view: TBillingView }) => {
     <Button
       onClick={() => openPortal()}
       loading={isPending || isSuccess}
-      className="w-full cursor-pointer bg-blue-600 py-5 text-white hover:bg-blue-600/90 sm:w-auto sm:px-6"
+      className={PRIMARY_CLASS}
     >
       {PORTAL_LABELS[action]}
       <ExternalLink className="size-4" />
