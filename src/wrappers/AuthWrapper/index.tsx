@@ -14,7 +14,7 @@ import CONSTANTS from "@/constants";
 
 const { ROUTES } = CONSTANTS;
 
-const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -37,4 +37,4 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
-export default AuthProvider;
+export default AuthWrapper;

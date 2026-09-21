@@ -39,6 +39,10 @@ function DialogOverlay({
   );
 }
 
+function DialogPopup({ ...props }: DialogPrimitive.Popup.Props) {
+  return <DialogPrimitive.Popup data-slot="dialog-popup" {...props} />;
+}
+
 function DialogContent({
   className,
   children,
@@ -153,6 +157,7 @@ export {
   DialogFooter,
   DialogHeader,
   DialogOverlay,
+  DialogPopup,
   DialogPortal,
   DialogTitle,
   DialogTrigger
