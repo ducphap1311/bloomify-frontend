@@ -3,34 +3,55 @@
 import { RotateCcw, TriangleAlert } from "lucide-react";
 // components
 import { Button } from "@/components/ui/button";
+// others
+import { cn } from "@/lib/utils";
 
 const ErrorState = ({
   title = "Something went wrong",
   description = "An unexpected error interrupted this page. Trying again usually fixes it.",
   digest,
   onRetry,
+  compact = false,
   children
 }: {
   title?: string;
   description?: string;
   digest?: string;
   onRetry: () => void;
+  compact?: boolean;
   children?: React.ReactNode;
 }) => (
   <div
     role="alert"
-    className="flex flex-col items-center gap-5 px-4 py-12 text-center"
+    className={cn(
+      "flex flex-col items-center px-4 text-center",
+      compact ? "gap-3 py-8" : "gap-5 py-12"
+    )}
   >
     <span
       aria-hidden
-      className="bg-destructive/10 text-destructive flex size-14 items-center justify-center rounded-full"
+      className={cn(
+        "bg-destructive/10 text-destructive flex items-center justify-center rounded-full",
+        compact ? "size-11" : "size-14"
+      )}
     >
-      <TriangleAlert className="size-7" />
+      <TriangleAlert className={compact ? "size-5" : "size-7"} />
     </span>
 
-    <div className="flex max-w-md flex-col gap-2">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-      <p className="text-muted-foreground text-sm sm:text-base">
+    <div className={cn("flex flex-col", compact ? "gap-1" : "max-w-md gap-2")}>
+      {compact ? (
+        <p className="font-medium">{title}</p>
+      ) : (
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {title}
+        </h1>
+      )}
+      <p
+        className={cn(
+          "text-muted-foreground text-sm",
+          !compact && "sm:text-base"
+        )}
+      >
         {description}
       </p>
       {digest && (
@@ -40,12 +61,23 @@ const ErrorState = ({
       )}
     </div>
 
-    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:justify-center">
+    <div
+      className={cn(
+        "flex gap-2",
+        compact
+          ? "flex-row"
+          : "w-full flex-col sm:w-auto sm:flex-row sm:justify-center"
+      )}
+    >
       <Button
         onClick={onRetry}
-        className="w-full cursor-pointer bg-blue-600 py-5 text-white transition hover:bg-blue-600/90 sm:w-auto sm:px-6"
+        size={compact ? "sm" : "default"}
+        className={cn(
+          "cursor-pointer bg-blue-600 text-white transition hover:bg-blue-600/90",
+          !compact && "w-full py-5 sm:w-auto sm:px-6"
+        )}
       >
-        <RotateCcw className="size-4" />
+        <RotateCcw className={compact ? "size-3.5" : "size-4"} />
         Try again
       </Button>
       {children}
