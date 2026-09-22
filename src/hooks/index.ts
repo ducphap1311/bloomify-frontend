@@ -45,7 +45,13 @@ import useCreatePortalSession from "./useCreatePortalSession";
 import useUpdateProfile from "./useUpdateProfile";
 import useUploadAvatar from "./useUploadAvatar";
 import useChangePassword from "./useChangePassword";
+import useChatUnreadAndPresence from "./useChatUnreadAndPresence";
+import useChatMessages from "./useChatMessages";
+import useSendChatMessage from "./useSendChatMessage";
+import useChatScroll from "./useChatScroll";
+import useTypingSignal from "./useTypingSignal";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
+import { useChat } from "@/contexts/ChatProvider";
 
 export {
   useAddLikedSongs,
@@ -95,5 +101,11 @@ export {
   useUpdateProfile,
   useUploadAvatar,
   useChangePassword,
-  useSearchFocus
+  useSearchFocus,
+  useChat,
+  useChatUnreadAndPresence,
+  useChatMessages,
+  useSendChatMessage,
+  useChatScroll,
+  useTypingSignal
 };

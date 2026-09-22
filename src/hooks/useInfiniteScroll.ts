@@ -2,13 +2,23 @@
 // libs
 import { useEffect, useRef } from "react";
 
-const useInfiniteScroll = (onLoadMore: () => void, enabled: boolean) => {
+const useInfiniteScroll = (
+  onLoadMore: () => void,
+  enabled: boolean,
+  options?: {
+    root?: React.RefObject<HTMLElement | null>;
+    rootMargin?: string;
+  }
+) => {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const onLoadMoreRef = useRef(onLoadMore);
 
   useEffect(() => {
     onLoadMoreRef.current = onLoadMore;
   }, [onLoadMore]);
+
+  const root = options?.root;
+  const rootMargin = options?.rootMargin ?? "200px";
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -18,12 +28,12 @@ const useInfiniteScroll = (onLoadMore: () => void, enabled: boolean) => {
       (entries) => {
         if (entries[0].isIntersecting) onLoadMoreRef.current();
       },
-      { rootMargin: "200px" }
+      { root: root?.current ?? null, rootMargin }
     );
     observer.observe(sentinel);
 
     return () => observer.disconnect();
-  }, [enabled]);
+  }, [enabled, root, rootMargin]);
 
   return sentinelRef;
 };

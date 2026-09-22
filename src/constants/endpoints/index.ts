@@ -16,7 +16,10 @@ const ENDPOINTS = {
   MY_PROFILE_AVATAR: "/users/me/avatar",
   BILLING_CHECKOUT_SESSION: "/billing/checkout-session",
   BILLING_PORTAL_SESSION: "/billing/portal-session",
-  BILLING_SUBSCRIPTION: "/billing/subscription"
+  BILLING_SUBSCRIPTION: "/billing/subscription",
+  CHAT_UNREAD_AND_PRESENCE: "/chat/conversation",
+  CHAT_MESSAGES: "/chat/messages",
+  MARK_CHAT_READ: "/chat/read"
 };
 
 export default ENDPOINTS;

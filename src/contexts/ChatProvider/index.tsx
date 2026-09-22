@@ -10,11 +10,8 @@ import {
 // types
 import type { TChatConnectionStatus } from "@/types/Chat";
 import type { SetState } from "@/types/common";
-// dataSources
-import {
-  CHAT_PREVIEW_CONNECTION_STATUS,
-  CHAT_PREVIEW_TYPING
-} from "@/dataSources/Chat/preview";
+// mocks
+import { MOCK_CHAT_CONNECTION_STATUS, MOCK_CHAT_TYPING } from "@/mocks/Chat";
 
 interface IChatContextValue {
   isChatOpen: boolean;
@@ -32,9 +29,9 @@ const ChatContext = createContext<IChatContextValue | null>(null);
 export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
   const [isChatOpen, setChatOpen] = useState<boolean>(false);
   const [messageDraft, setMessageDraft] = useState<string>("");
-  const [isAdminTyping] = useState<boolean>(CHAT_PREVIEW_TYPING);
+  const [isAdminTyping] = useState<boolean>(MOCK_CHAT_TYPING);
   const [connectionStatus] = useState<TChatConnectionStatus>(
-    CHAT_PREVIEW_CONNECTION_STATUS
+    MOCK_CHAT_CONNECTION_STATUS
   );
 
   const openChat = useCallback(() => setChatOpen(true), []);

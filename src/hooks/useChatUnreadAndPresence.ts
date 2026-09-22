@@ -1,10 +1,10 @@
 "use client";
 // types
 import type { IChatUnreadAndPresence } from "@/types/Chat";
-// dataSources
-import { CHAT_PREVIEW_UNREAD_AND_PRESENCE } from "@/dataSources/Chat/preview";
+// mocks
+import { MOCK_CHAT_UNREAD_AND_PRESENCE } from "@/mocks/Chat";
 
 const useChatUnreadAndPresence = (): IChatUnreadAndPresence =>
-  CHAT_PREVIEW_UNREAD_AND_PRESENCE;
+  MOCK_CHAT_UNREAD_AND_PRESENCE;
 
 export default useChatUnreadAndPresence;
