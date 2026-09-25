@@ -1,6 +1,6 @@
 "use client";
 // libs
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 // components
 import ChatEmptyState from "../../components/ChatEmptyState";
 import ChatLoadEarlier from "../../components/ChatLoadEarlier";
@@ -13,7 +13,10 @@ import {
   useChat,
   useChatMessages,
   useChatScroll,
+  useChatUnreadAndPresence,
   useInfiniteScroll,
+  useIsDocumentVisible,
+  useMarkChatRead,
   useSendChatMessage
 } from "@/hooks";
 
@@ -31,12 +34,28 @@ const ChatMessageList = () => {
     isFetchingNextPage
   } = useChatMessages();
   const { retry } = useSendChatMessage();
-  const { unseenCount, scrollToBottom } = useChatScroll(listRef, messages);
+  const { isAtBottom, unseenCount, scrollToBottom } = useChatScroll(
+    listRef,
+    messages
+  );
   const sentinelRef = useInfiniteScroll(
     fetchNextPage,
     hasNextPage && !isFetchingNextPage,
     { root: listRef, rootMargin: "120px" }
   );
+
+  const { unreadCount } = useChatUnreadAndPresence();
+  const { markRead } = useMarkChatRead();
+  const isDocumentVisible = useIsDocumentVisible();
+
+  const lastMessage = messages.at(-1);
+
+  useEffect(() => {
+    if (!isAtBottom || !isDocumentVisible || unreadCount === 0) return;
+    if (lastMessage?.sender !== "admin") return;
+
+    markRead(lastMessage._id);
+  }, [isAtBottom, isDocumentVisible, unreadCount, lastMessage, markRead]);
 
   const renderConversation = () => {
     if (isLoading) return <ChatMessageSkeleton />;

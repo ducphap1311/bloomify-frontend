@@ -1,8 +1,6 @@
 // types
 import type { IChatMessage, TChatListItem } from "@/types/Chat";
 
-export const CHAT_TRANSPORT: "mock" | "socket" = "mock";
-
 export const CHAT_PAGE_SIZE = 30;
 export const CHAT_MAX_MESSAGE_LENGTH = 1000;
 export const CHAT_COUNTER_THRESHOLD = 0.9;
@@ -10,6 +8,7 @@ export const CHAT_COUNTER_THRESHOLD = 0.9;
 export const CHAT_GROUP_WINDOW_MS = 5 * 60 * 1000;
 export const CHAT_TYPING_IDLE_MS = 2000;
 export const CHAT_TYPING_TIMEOUT_MS = 4000;
+export const CHAT_POLL_INTERVAL_MS = 10 * 1000;
 
 export const CHAT_SUPPORT = {
   name: "Bloomify Support",
