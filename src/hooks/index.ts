@@ -50,6 +50,8 @@ import useChatMessages from "./useChatMessages";
 import useSendChatMessage from "./useSendChatMessage";
 import useChatScroll from "./useChatScroll";
 import useTypingSignal from "./useTypingSignal";
+import useMarkChatRead from "./useMarkChatRead";
+import useIsDocumentVisible from "./useIsDocumentVisible";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 import { useChat } from "@/contexts/ChatProvider";
 
@@ -107,5 +109,7 @@ export {
   useChatMessages,
   useSendChatMessage,
   useChatScroll,
-  useTypingSignal
+  useTypingSignal,
+  useMarkChatRead,
+  useIsDocumentVisible
 };
