@@ -1,5 +1,5 @@
 // types
-import type { TBillingCycle } from "./Pricing";
+import type { TBillingCycle } from "../Pricing";
 
 export type TPlan = "free" | "premium";
 
