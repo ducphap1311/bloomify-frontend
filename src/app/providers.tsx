@@ -59,8 +59,6 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
     >
       <QueryClientProvider client={queryClient}>
         {children}
-        {/* top-center chứ không để mặc định bottom-right: Player chiếm dải dưới
-            cùng màn hình nên toast sẽ bị che */}
         <Toaster position="top-center" />
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>
