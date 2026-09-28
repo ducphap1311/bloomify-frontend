@@ -14,6 +14,7 @@ import SignUpButton from "../../components/SignUpButton";
 import EmailField from "@/components/EmailField";
 import PasswordField from "@/components/PasswordField";
 import SignInLink from "../../components/SignInLink";
+import SocialSignIn from "@/components/SocialSignIn";
 // hooks
 import { useSignUp } from "@/hooks";
 // forms
@@ -53,6 +54,7 @@ const SignUpForm = ({ inModal = false }: { inModal?: boolean }) => {
           <PasswordField />
           <ConfirmPasswordField />
           <SignUpButton />
+          <SocialSignIn inModal={inModal} context="signup" />
         </FieldGroup>
         <SignInLink inModal={inModal} />
       </form>

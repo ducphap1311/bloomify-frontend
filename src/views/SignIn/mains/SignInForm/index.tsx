@@ -2,7 +2,6 @@
 // libs
 import { FieldGroup } from "@/components/ui/field";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 // types
 import type { TSignInValues } from "@/types/SignIn";
@@ -13,14 +12,11 @@ import PasswordField from "@/components/PasswordField";
 import SignInTitles from "../../components/SignInTitles";
 import SignUpLink from "../../components/SignUpLink";
 import ForgotPasswordLink from "../../components/ForgotPasswordLink";
+import SocialSignIn from "@/components/SocialSignIn";
 // hooks
-import { useSignIn } from "@/hooks";
+import { useSignIn, useSignInRedirect } from "@/hooks";
 // forms
 import { signInFormProps } from "@/forms/SignIn/props";
-// others
-import CONSTANTS from "@/constants";
-
-const { HOME } = CONSTANTS.ROUTES;
 
 const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
   const methods = useForm<TSignInValues>({
@@ -30,13 +26,12 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
   });
   const { handleSubmit } = methods;
   const { mutateAsync: signIn } = useSignIn();
-  const router = useRouter();
+  const redirectAfterSignIn = useSignInRedirect(inModal);
 
   const onSubmit = async (values: TSignInValues) => {
     try {
       await signIn(values);
-      if (inModal) router.back();
-      else router.replace(HOME);
+      redirectAfterSignIn();
     } catch {}
   };
 
@@ -51,6 +46,7 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
           <EmailField />
           <PasswordField labelAction={<ForgotPasswordLink />} />
           <SignInButton />
+          <SocialSignIn inModal={inModal} context="signin" promptOneTap />
         </FieldGroup>
         <SignUpLink inModal={inModal} />
       </form>

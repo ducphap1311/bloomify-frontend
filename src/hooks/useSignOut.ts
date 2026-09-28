@@ -1,5 +1,6 @@
 // libs
 import { useMutation } from "@tanstack/react-query";
+import { googleLogout } from "@react-oauth/google";
 // others
 import CONSTANTS from "@/constants";
 import axiosClient from "@/lib/axios";
@@ -12,6 +13,7 @@ const useSignOut = () =>
   useMutation({
     mutationFn: () => axiosClient.post(SIGN_OUT),
     onSettled: () => {
+      googleLogout();
       removeAccessToken();
       broadcastSignOut();
       window.location.replace(AUTH_SIGN_IN);
