@@ -19,7 +19,8 @@ const ENDPOINTS = {
   BILLING_SUBSCRIPTION: "/billing/subscription",
   CHAT_UNREAD_AND_PRESENCE: "/chat/conversation",
   CHAT_MESSAGES: "/chat/messages",
-  MARK_CHAT_READ: "/chat/read"
+  MARK_CHAT_READ: "/chat/read",
+  SIGN_IN_WITH_GOOGLE: "/auth/google"
 };
 
 export default ENDPOINTS;
