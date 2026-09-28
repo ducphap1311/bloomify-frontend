@@ -68,6 +68,14 @@ const useQueue = () => {
     }
   };
 
+  const addToQueue = (song: ISong) => {
+    const append = (prev: ISong[]) =>
+      prev.some((s) => s.videoId === song.videoId) ? prev : [...prev, song];
+
+    setQueue(append);
+    setOriginalQueue(append);
+  };
+
   const toggleShuffle = () => {
     const next = !isShuffle;
     setIsShuffle(next);
@@ -111,6 +119,7 @@ const useQueue = () => {
     playNext,
     playPrevious,
     removeFromQueue,
+    addToQueue,
     toggleShuffle,
     startShuffled
   };

@@ -3,14 +3,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { ISong } from "@/types/common";
+// contexts
+import { usePlayer } from "@/contexts/PlayerProvider";
 // others
 import CONSTANTS from "@/constants";
 import axiosClient from "@/lib/axios";
 
 const { ADD_LIKED_SONG, GET_LIKED_SONGS } = CONSTANTS.ENDPOINTS;
+const { LIKED_QUEUE_ID } = CONSTANTS;
 
 const useAddLikedSongs = () => {
   const queryClient = useQueryClient();
+  const { currentQueueId, addToQueue } = usePlayer();
 
   return useMutation({
     mutationFn: ({ _id, ...song }: ISong) =>
@@ -30,13 +34,16 @@ const useAddLikedSongs = () => {
 
       return { previous };
     },
-    onSuccess: (res) => {
+    onSuccess: (res, song) => {
       const saved = res.data.song;
       queryClient.setQueryData<ISong[]>([GET_LIKED_SONGS], (old = []) =>
         old.map((s) =>
           s.videoId === saved.videoId ? { ...s, _id: saved._id } : s
         )
       );
+
+      if (currentQueueId === LIKED_QUEUE_ID)
+        addToQueue({ ...song, _id: saved._id, isLiked: true });
     },
     onError: (_err, _song, context) => {
       if (context?.previous)
