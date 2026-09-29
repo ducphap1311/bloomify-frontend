@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         hostname: process.env.NEXT_PUBLIC_AVATAR_IMAGE_HOSTNAME || "",
         pathname: process.env.NEXT_PUBLIC_AVATAR_IMAGE_PATHNAME || "/**",
         search: ""
+      },
+      {
+        protocol: "https",
+        hostname: process.env.NEXT_PUBLIC_GOOGLE_AVATAR_IMAGE_HOSTNAME || ""
       }
     ]
   }
