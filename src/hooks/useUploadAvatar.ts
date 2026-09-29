@@ -2,7 +2,7 @@
 // libs
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { MY_PROFILE, MY_PROFILE_AVATAR } = CONSTANTS.ENDPOINTS;

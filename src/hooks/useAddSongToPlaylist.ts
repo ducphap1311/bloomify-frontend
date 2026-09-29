@@ -6,7 +6,7 @@ import type { IPlaylistSong, ISong } from "@/types/common";
 import { usePlayer } from "@/contexts/PlayerProvider";
 // others
 import CONSTANTS from "@/constants";
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 
 const { ENDPOINTS } = CONSTANTS;
 

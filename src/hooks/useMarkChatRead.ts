@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { IChatUnreadAndPresence } from "@/types/Chat";
 // others
 import CONSTANTS from "@/constants";
-import { getChatTransport } from "@/lib/chat/transport";
+import { getChatTransport } from "@/services/chat/transport";
 
 const { CHAT_UNREAD_AND_PRESENCE } = CONSTANTS.ENDPOINTS;
 

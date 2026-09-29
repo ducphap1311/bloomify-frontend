@@ -4,8 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { IChatMessage, ISendChatMessageInput } from "@/types/Chat";
 // others
-import { patchChatMessage, upsertChatMessage } from "@/lib/chat/cache";
-import { getChatTransport } from "@/lib/chat/transport";
+import { patchChatMessage, upsertChatMessage } from "@/services/chat/cache";
+import { getChatTransport } from "@/services/chat/transport";
 
 const useSendChatMessage = () => {
   const queryClient = useQueryClient();

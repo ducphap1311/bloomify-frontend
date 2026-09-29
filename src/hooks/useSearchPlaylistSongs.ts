@@ -4,7 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 // types
 import type { IPlaylistSearchSong } from "@/types/common";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { PLAYLISTS } = CONSTANTS.ENDPOINTS;

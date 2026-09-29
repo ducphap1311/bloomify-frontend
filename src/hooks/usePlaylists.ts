@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 // types
 import type { IPlaylist } from "@/types/common";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { ENDPOINTS } = CONSTANTS;

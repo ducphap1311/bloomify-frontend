@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import type { TResetPasswordValues } from "@/types/ForgotPassword";
 // others
 import CONSTANTS from "@/constants";
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 
 const { RESET_PASSWORD } = CONSTANTS.ENDPOINTS;
 

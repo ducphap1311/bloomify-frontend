@@ -15,8 +15,8 @@ import {
   notifyUnauthorized,
   refreshAccessToken,
   removeAccessToken
-} from "@/lib/auth";
-import axiosClient from "@/lib/axios";
+} from "@/services/auth";
+import axiosClient from "@/services/axios";
 
 const { CHAT_MESSAGES, CHAT_UNREAD_AND_PRESENCE, MARK_CHAT_READ } =
   CONSTANTS.ENDPOINTS;

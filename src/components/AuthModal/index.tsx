@@ -5,7 +5,7 @@ import { useEffect } from "react";
 // components
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
 // others
-import { resetUnauthorizedGuard } from "@/lib/auth";
+import { resetUnauthorizedGuard } from "@/services/auth";
 
 const AuthModal = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();

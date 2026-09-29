@@ -10,8 +10,8 @@ import useAuthStatus from "./useAuthStatus";
 import { CHAT_PAGE_SIZE, CHAT_POLL_INTERVAL_MS } from "@/dataSources/Chat";
 // others
 import CONSTANTS from "@/constants";
-import { keepInFlightMessages } from "@/lib/chat/cache";
-import { getChatTransport } from "@/lib/chat/transport";
+import { keepInFlightMessages } from "@/services/chat/cache";
+import { getChatTransport } from "@/services/chat/transport";
 
 const { CHAT_MESSAGES } = CONSTANTS.ENDPOINTS;
 

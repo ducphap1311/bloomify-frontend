@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 // contexts
 import { usePlayer } from "@/contexts/PlayerProvider";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 import { ISong } from "@/types/common";
 

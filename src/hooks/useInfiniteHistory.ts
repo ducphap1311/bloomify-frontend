@@ -6,7 +6,7 @@ import type { IHistoryPage } from "@/types/common";
 // dataSources
 import { HISTORY_PAGE_SIZE } from "@/dataSources/RecentlyPlayed";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { HISTORY } = CONSTANTS.ENDPOINTS;

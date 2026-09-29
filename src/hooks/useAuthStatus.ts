@@ -2,9 +2,9 @@
 // libs
 import { useSyncExternalStore } from "react";
 // types
-import type { TAuthStatus } from "@/lib/auth";
+import type { TAuthStatus } from "@/services/auth";
 // others
-import { getAuthStatus, subscribeToken } from "@/lib/auth";
+import { getAuthStatus, subscribeToken } from "@/services/auth";
 
 const getServerSnapshot = (): TAuthStatus => "pending";
 

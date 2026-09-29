@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 // types
 import type { IVerifyOtpResponse } from "@/types/ForgotPassword";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { VERIFY_OTP } = CONSTANTS.ENDPOINTS;

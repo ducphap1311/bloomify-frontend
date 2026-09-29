@@ -7,7 +7,7 @@ import type { ISong } from "@/types/common";
 import { usePlayer } from "@/contexts/PlayerProvider";
 // others
 import CONSTANTS from "@/constants";
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 
 const { ADD_LIKED_SONG, GET_LIKED_SONGS } = CONSTANTS.ENDPOINTS;
 const { LIKED_QUEUE_ID } = CONSTANTS;

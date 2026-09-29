@@ -2,7 +2,7 @@
 // libs
 import { useSyncExternalStore } from "react";
 // others
-import { getCurrentUser, subscribeToken } from "@/lib/auth";
+import { getCurrentUser, subscribeToken } from "@/services/auth";
 
 const getServerSnapshot = () => null;
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 // dataSources
 import { CHAT_TYPING_IDLE_MS } from "@/dataSources/Chat";
 // others
-import { getChatTransport } from "@/lib/chat/transport";
+import { getChatTransport } from "@/services/chat/transport";
 
 /**
  * Báo cho phía bên kia biết mình đang gõ. Chỉ phát khi trạng thái ĐỔI, không

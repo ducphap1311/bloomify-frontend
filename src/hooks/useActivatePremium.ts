@@ -7,7 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import useAuthStatus from "./useAuthStatus";
 import useCheckoutSession from "./useCheckoutSession";
 // others
-import { refreshAccessToken } from "@/lib/auth";
+import { refreshAccessToken } from "@/services/auth";
 import CONSTANTS from "@/constants";
 
 const { BILLING, BILLING_SUCCESS, SIGN_IN } = CONSTANTS.ROUTES;

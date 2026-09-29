@@ -6,7 +6,7 @@ import type { ISubscription } from "@/types/Billing";
 // hooks
 import useAuthStatus from "./useAuthStatus";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import { getApiError } from "@/lib/errors";
 import CONSTANTS from "@/constants";
 

@@ -9,7 +9,7 @@ import { CHECKOUT_COOLDOWN_SECONDS } from "@/dataSources/Billing";
 // hooks
 import useCreatePortalSession from "./useCreatePortalSession";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import { getApiError } from "@/lib/errors";
 import CONSTANTS from "@/constants";
 

@@ -6,7 +6,7 @@ import type { IUserProfile } from "@/types/common";
 // hooks
 import useCurrentUser from "./useCurrentUser";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { MY_PROFILE } = CONSTANTS.ENDPOINTS;

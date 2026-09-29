@@ -4,9 +4,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { ISignInResponse, TSignInValues } from "@/types/SignIn";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
-import { setAccessToken } from "@/lib/auth";
+import { setAccessToken } from "@/services/auth";
 
 const { SIGN_IN } = CONSTANTS.ENDPOINTS;
 

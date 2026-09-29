@@ -10,7 +10,7 @@ import useAuthStatus from "./useAuthStatus";
 import { CHAT_POLL_INTERVAL_MS } from "@/dataSources/Chat";
 // others
 import CONSTANTS from "@/constants";
-import { getChatTransport } from "@/lib/chat/transport";
+import { getChatTransport } from "@/services/chat/transport";
 
 const { CHAT_UNREAD_AND_PRESENCE } = CONSTANTS.ENDPOINTS;
 

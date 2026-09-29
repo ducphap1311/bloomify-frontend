@@ -6,7 +6,7 @@ import type { ISong } from "@/types/common";
 // hooks
 import { HISTORY_INFINITE_KEY } from "./useInfiniteHistory";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { HISTORY } = CONSTANTS.ENDPOINTS;

@@ -9,7 +9,7 @@ import {
   registerUnauthorizedHandler,
   removeAccessToken,
   subscribeAuthChannel
-} from "@/lib/auth";
+} from "@/services/auth";
 import CONSTANTS from "@/constants";
 
 const { ROUTES } = CONSTANTS;

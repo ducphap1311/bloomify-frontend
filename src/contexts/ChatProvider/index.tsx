@@ -24,8 +24,8 @@ import {
   markOwnMessagesRead,
   setAdminPresence,
   upsertChatMessage
-} from "@/lib/chat/cache";
-import { getChatTransport } from "@/lib/chat/transport";
+} from "@/services/chat/cache";
+import { getChatTransport } from "@/services/chat/transport";
 
 const { CHAT_MESSAGES, CHAT_UNREAD_AND_PRESENCE } = CONSTANTS.ENDPOINTS;
 

@@ -6,7 +6,7 @@ import type { ICheckoutSessionResult } from "@/types/Billing";
 // hooks
 import useAuthStatus from "./useAuthStatus";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { BILLING_CHECKOUT_SESSION } = CONSTANTS.ENDPOINTS;

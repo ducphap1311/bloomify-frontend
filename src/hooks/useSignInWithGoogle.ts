@@ -7,9 +7,9 @@ import type {
   IGoogleSignInResponse
 } from "@/types/SocialSignIn";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
-import { setAccessToken } from "@/lib/auth";
+import { setAccessToken } from "@/services/auth";
 
 const { SIGN_IN_WITH_GOOGLE } = CONSTANTS.ENDPOINTS;
 

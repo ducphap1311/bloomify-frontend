@@ -3,8 +3,8 @@ import { useMutation } from "@tanstack/react-query";
 import { googleLogout } from "@react-oauth/google";
 // others
 import CONSTANTS from "@/constants";
-import axiosClient from "@/lib/axios";
-import { broadcastSignOut, removeAccessToken } from "@/lib/auth";
+import axiosClient from "@/services/axios";
+import { broadcastSignOut, removeAccessToken } from "@/services/auth";
 
 const { SIGN_OUT } = CONSTANTS.ENDPOINTS;
 const { AUTH_SIGN_IN } = CONSTANTS.ROUTES;

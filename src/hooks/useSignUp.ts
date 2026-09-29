@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 // types
 import type { TSignUpValues } from "@/types/SignUp";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { SIGN_UP } = CONSTANTS.ENDPOINTS;

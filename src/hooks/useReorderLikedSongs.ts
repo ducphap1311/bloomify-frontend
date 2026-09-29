@@ -5,7 +5,7 @@ import { arrayMove } from "@dnd-kit/sortable";
 // types
 import type { ISong } from "@/types/common";
 // others
-import axiosClient from "@/lib/axios";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { GET_LIKED_SONGS } = CONSTANTS.ENDPOINTS;

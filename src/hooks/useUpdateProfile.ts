@@ -4,8 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { IUserProfile } from "@/types/common";
 // others
-import { setAccessToken } from "@/lib/auth";
-import axiosClient from "@/lib/axios";
+import { setAccessToken } from "@/services/auth";
+import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { MY_PROFILE } = CONSTANTS.ENDPOINTS;
