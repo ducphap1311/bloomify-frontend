@@ -11,6 +11,7 @@ const ENDPOINTS = {
   VERIFY_OTP: "/auth/verify-reset-otp",
   RESET_PASSWORD: "/auth/reset-password",
   CHANGE_PASSWORD: "/users/me/password",
+  SET_PASSWORD: "/users/me/password",
   HISTORY: "/history",
   MY_PROFILE: "/users/me",
   MY_PROFILE_AVATAR: "/users/me/avatar",

@@ -1,7 +1,10 @@
 // libs
 import { useFormContext } from "react-hook-form";
 // types
-import type { TChangePasswordValues } from "@/types/Settings";
+import type {
+  TChangePasswordValues,
+  TSetPasswordValues
+} from "@/types/Settings";
 // components
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import PasswordInput from "@/components/PasswordInput";
@@ -11,7 +14,7 @@ const SettingsPasswordField = ({
   label,
   autoComplete
 }: {
-  name: keyof TChangePasswordValues;
+  name: keyof TChangePasswordValues | keyof TSetPasswordValues;
   label: string;
   autoComplete: "current-password" | "new-password";
 }) => {

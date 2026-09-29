@@ -5,13 +5,17 @@ import { ShieldCheck } from "lucide-react";
 import SettingsSectionHeader from "../../components/SettingsSectionHeader";
 import SettingsRow from "../../components/SettingsRow";
 import ChangePasswordDialog from "../../components/ChangePasswordDialog";
+import SetPasswordDialog from "../../components/SetPasswordDialog";
 // hooks
-import { useCurrentUser } from "@/hooks";
+import { useCurrentUser, useProfile } from "@/hooks";
 
 const AccountSection = () => {
   const user = useCurrentUser();
+  const { data: profile } = useProfile();
 
   if (!user) return null;
+
+  const needsPassword = profile?.hasPassword === false;
 
   return (
     <section className="bg-card rounded-xl border">
@@ -24,9 +28,13 @@ const AccountSection = () => {
         <SettingsRow label="Email address" description={user.email} />
         <SettingsRow
           label="Password"
-          description="Change your sign-in password"
+          description={
+            needsPassword
+              ? "Add a password to also sign in with your email"
+              : "Change your sign-in password"
+          }
         >
-          <ChangePasswordDialog />
+          {needsPassword ? <SetPasswordDialog /> : <ChangePasswordDialog />}
         </SettingsRow>
       </div>
     </section>

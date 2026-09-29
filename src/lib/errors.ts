@@ -50,6 +50,3 @@ export const isPlanLimitError = (error: unknown) => {
 
   return status === 403 && code === CONSTANTS.ERROR_CODES.PLAN_LIMIT_REACHED;
 };
-
-export const isPasswordNotSetError = (error: unknown) =>
-  getApiError(error).code === CONSTANTS.ERROR_CODES.PASSWORD_NOT_SET;

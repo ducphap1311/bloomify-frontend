@@ -10,7 +10,6 @@ import CONSTANTS from "@/constants";
 
 const { ROUTES } = CONSTANTS;
 
-// Next 16.2: prop là `unstable_retry` (re-fetch + re-render segment), không phải `reset`
 const MainError = ({
   error,
   unstable_retry

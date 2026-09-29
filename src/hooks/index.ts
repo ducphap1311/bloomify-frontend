@@ -36,7 +36,6 @@ import useClearHistory from "./useClearHistory";
 import useInfiniteHistory from "./useInfiniteHistory";
 import useInfiniteScroll from "./useInfiniteScroll";
 import useProfile from "./useProfile";
-import usePlanUsage from "./usePlanUsage";
 import useSubscription from "./useSubscription";
 import useCheckoutSession from "./useCheckoutSession";
 import useActivatePremium from "./useActivatePremium";
@@ -45,6 +44,7 @@ import useCreatePortalSession from "./useCreatePortalSession";
 import useUpdateProfile from "./useUpdateProfile";
 import useUploadAvatar from "./useUploadAvatar";
 import useChangePassword from "./useChangePassword";
+import useSetPassword from "./useSetPassword";
 import useChatUnreadAndPresence from "./useChatUnreadAndPresence";
 import useChatMessages from "./useChatMessages";
 import useSendChatMessage from "./useSendChatMessage";
@@ -96,7 +96,6 @@ export {
   useInfiniteHistory,
   useInfiniteScroll,
   useProfile,
-  usePlanUsage,
   useSubscription,
   useCheckoutSession,
   useActivatePremium,
@@ -105,6 +104,7 @@ export {
   useUpdateProfile,
   useUploadAvatar,
   useChangePassword,
+  useSetPassword,
   useSearchFocus,
   useChat,
   useChatUnreadAndPresence,

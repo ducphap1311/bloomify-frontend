@@ -37,7 +37,7 @@ export interface IUserProfile {
   avatarUrl?: string | null;
   plan: TPlan;
   createdAt?: string;
-  googleLinked?: boolean;
+  hasPassword?: boolean;
 }
 
 export interface IHistoryPage {

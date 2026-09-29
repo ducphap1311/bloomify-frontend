@@ -10,8 +10,7 @@ const { CHANGE_PASSWORD } = CONSTANTS.ENDPOINTS;
 const useChangePassword = () => {
   return useMutation({
     mutationFn: (payload: { currentPassword: string; newPassword: string }) =>
-      axiosClient.patch(CHANGE_PASSWORD, payload),
-    meta: { skipGlobalToast: true }
+      axiosClient.patch(CHANGE_PASSWORD, payload)
   });
 };
 
