@@ -1,8 +1,10 @@
 // forms
-import { changePasswordInitialValues } from "../data";
-import { changePasswordSchema } from "../validations";
+import { changePasswordInitialValues, setPasswordInitialValues } from "../data";
+import { changePasswordSchema, setPasswordSchema } from "../validations";
 
 export const settingsProps = {
   changePasswordSchema,
-  changePasswordInitialValues
+  changePasswordInitialValues,
+  setPasswordSchema,
+  setPasswordInitialValues
 };

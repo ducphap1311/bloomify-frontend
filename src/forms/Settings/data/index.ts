@@ -9,3 +9,8 @@ export const changePasswordInitialValues = {
   [PASSWORD]: "",
   [CONFIRM_PASSWORD]: ""
 };
+
+export const setPasswordInitialValues = {
+  [PASSWORD]: "",
+  [CONFIRM_PASSWORD]: ""
+};

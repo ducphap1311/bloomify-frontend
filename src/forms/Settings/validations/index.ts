@@ -25,3 +25,16 @@ export const changePasswordSchema = z
     message: "New password must be different from the current one",
     path: [PASSWORD]
   });
+
+export const setPasswordSchema = z
+  .object({
+    [PASSWORD]: z
+      .string()
+      .nonempty("Password is required")
+      .regex(PASSWORD_REGEX, PASSWORD_RULE_MESSAGE),
+    [CONFIRM_PASSWORD]: z.string()
+  })
+  .refine((data) => data[PASSWORD] === data[CONFIRM_PASSWORD], {
+    message: "Passwords do not match",
+    path: [CONFIRM_PASSWORD]
+  });
