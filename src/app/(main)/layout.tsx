@@ -10,8 +10,6 @@ import { ChatProvider } from "@/contexts/ChatProvider";
 import { PlayerProvider } from "@/contexts/PlayerProvider";
 import { SearchFocusProvider } from "@/contexts/SearchFocusProvider";
 import AuthWrapper from "@/wrappers/AuthWrapper";
-// others
-import "../globals.css";
 
 export default function RootLayout({
   children,
@@ -39,7 +37,7 @@ export default function RootLayout({
           <UpgradeDialog />
           <Script
             src="https://www.youtube.com/iframe_api"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         </PlayerProvider>
       </ChatProvider>
