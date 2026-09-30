@@ -1,8 +1,6 @@
 // types
 import type { TBillingCycle } from "@/types/Pricing";
 
-// Tự suy ra con số theo chu kỳ, để thẻ không phải giữ biến trung gian.
-// Giá 0 nghĩa là gói miễn phí, khớp với quy ước trong dataSources/Pricing.
 const PricingPrice = ({
   monthlyPrice,
   yearlyPrice,

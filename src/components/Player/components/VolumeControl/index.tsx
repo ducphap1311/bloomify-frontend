@@ -71,7 +71,6 @@ const VolumeControl = () => {
           getThumbAriaLabel={() => "Volume"}
         />
       </div>
-      {/* chiếm chỗ sẵn để không xô layout khi hiện/ẩn */}
       <span
         className={cn(
           "text-muted-foreground w-7 text-right text-xs tabular-nums transition-opacity",

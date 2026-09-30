@@ -34,9 +34,7 @@ const ResetStep = ({
     try {
       await resetPassword({ resetToken, password });
       onDone();
-    } catch {
-      // lỗi đã được toast tập trung ở MutationCache trong providers.tsx
-    }
+    } catch {}
   };
 
   return (

@@ -45,9 +45,7 @@ const ChangePasswordDialog = () => {
     try {
       await changePassword({ currentPassword, newPassword: password });
       setOpen(false);
-    } catch {
-      // lỗi đã được toast tập trung ở MutationCache trong providers.tsx
-    }
+    } catch {}
   };
 
   return (
