@@ -2,12 +2,16 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-COPY package.json .
+COPY package.json yarn.lock ./
 
-RUN npm install
+RUN yarn install --frozen-lockfile
 
 COPY . .
 
+RUN yarn build && chown -R node:node .next
+
+USER node
+
 EXPOSE 3000
 
-CMD ["yarn", "dev"]
+CMD ["yarn", "start"]
