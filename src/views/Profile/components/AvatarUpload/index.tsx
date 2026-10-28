@@ -6,7 +6,10 @@ import { Camera, Loader2 } from "lucide-react";
 import AccountAvatar from "@/components/Header/components/AccountAvatar";
 // hooks
 import { useCurrentUser, useProfile, useUploadAvatar } from "@/hooks";
+// others
+import { getErrorMessage } from "@/lib/errors";
 
+const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_SIZE_MB = 5;
 const INPUT_ID = "avatar-upload";
 
@@ -15,6 +18,7 @@ const AvatarUpload = () => {
   const { data: profile } = useProfile();
   const { mutate: uploadAvatar, isPending } = useUploadAvatar();
   const [preview, setPreview] = useState<string | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
@@ -30,8 +34,8 @@ const AvatarUpload = () => {
     e.target.value = "";
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setError("Please choose an image file.");
+    if (!AVATAR_TYPES.includes(file.type)) {
+      setError("Please choose a JPEG, PNG, WebP or GIF image.");
       return;
     }
     if (file.size > MAX_SIZE_MB * 1024 * 1024) {
@@ -41,12 +45,17 @@ const AvatarUpload = () => {
 
     setError("");
     setPreview(URL.createObjectURL(file));
-    uploadAvatar(file, {
-      onError: () => {
-        setPreview(null);
-        setError("Couldn't upload avatar. Please try again.");
+    uploadAvatar(
+      { file, onProgress: setProgress },
+      {
+        onSuccess: () => setPreview(null),
+        onError: (uploadError) => {
+          setPreview(null);
+          setError(getErrorMessage(uploadError));
+        },
+        onSettled: () => setProgress(null)
       }
-    });
+    );
   };
 
   return (
@@ -72,12 +81,19 @@ const AvatarUpload = () => {
         <input
           id={INPUT_ID}
           type="file"
-          accept="image/*"
+          accept={AVATAR_TYPES.join(",")}
           onChange={handleFileChange}
           disabled={isPending}
           className="hidden"
         />
       </div>
+      {isPending && (
+        <p className="text-muted-foreground text-xs">
+          {progress !== null && progress < 100
+            ? `Uploading… ${progress}%`
+            : "Processing…"}
+        </p>
+      )}
       {error && <p className="text-destructive text-xs">{error}</p>}
     </div>
   );

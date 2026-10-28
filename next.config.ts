@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: process.env.NEXT_PUBLIC_GOOGLE_AVATAR_IMAGE_HOSTNAME || ""
+      },
+      {
+        protocol: "https",
+        hostname: process.env.NEXT_PUBLIC_S3_AVATAR_IMAGE_HOSTNAME || ""
       }
     ]
   }

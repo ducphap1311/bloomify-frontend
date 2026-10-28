@@ -15,6 +15,7 @@ const ENDPOINTS = {
   HISTORY: "/history",
   MY_PROFILE: "/users/me",
   MY_PROFILE_AVATAR: "/users/me/avatar",
+  MY_PROFILE_AVATAR_UPLOAD_URL: "/users/me/avatar/upload-url",
   BILLING_CHECKOUT_SESSION: "/billing/checkout-session",
   BILLING_PORTAL_SESSION: "/billing/portal-session",
   BILLING_SUBSCRIPTION: "/billing/subscription",
