@@ -2,7 +2,8 @@
 // dataSources
 import { RESEND_COOLDOWN_S } from "@/dataSources/ForgotPassword";
 // hooks
-import { useCountdown, useForgotPassword } from "@/hooks";
+import { useCountdown } from "@/hooks";
+import useForgotPassword from "../../hooks/useForgotPassword";
 
 const ResendOtp = ({ email }: { email: string }) => {
   const { seconds, isDone, restart } = useCountdown(RESEND_COOLDOWN_S);

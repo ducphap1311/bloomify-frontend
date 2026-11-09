@@ -5,7 +5,8 @@ import { useState } from "react";
 import CustomConfirmDialog from "@/components/CustomConfirmDialog";
 import ClearHistoryTrigger from "../ClearHistoryTrigger";
 // hooks
-import { useClearHistory, useInfiniteHistory } from "@/hooks";
+import useClearHistory from "../../hooks/useClearHistory";
+import useInfiniteHistory from "../../hooks/useInfiniteHistory";
 
 const ClearHistoryButton = () => {
   const [open, setOpen] = useState<boolean>(false);

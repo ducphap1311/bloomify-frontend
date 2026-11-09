@@ -9,7 +9,7 @@ import { FieldGroup } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import EmailField from "@/components/EmailField";
 // hooks
-import { useForgotPassword } from "@/hooks";
+import useForgotPassword from "../../hooks/useForgotPassword";
 // forms
 import { forgotPasswordProps } from "@/forms/ForgotPassword/props";
 

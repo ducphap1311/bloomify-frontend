@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import CustomConfirmDialog from "@/components/CustomConfirmDialog";
 import DeletePlaylistTrigger from "../DeletePlaylistTrigger";
 // hooks
-import { useDeletePlaylist } from "@/hooks";
+import useDeletePlaylist from "../../hooks/useDeletePlaylist";
 // others
 import CONSTANTS from "@/constants";
 

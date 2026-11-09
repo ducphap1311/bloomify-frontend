@@ -9,11 +9,8 @@ import { CHECKOUT_COOLDOWN_SECONDS } from "@/dataSources/Billing";
 // components
 import { Button } from "@/components/ui/button";
 // hooks
-import {
-  useCountdown,
-  useCreateCheckoutSession,
-  useSubscription
-} from "@/hooks";
+import { useCountdown, useSubscription } from "@/hooks";
+import useCreateCheckoutSession from "../../hooks/useCreateCheckoutSession";
 // others
 import CONSTANTS from "@/constants";
 

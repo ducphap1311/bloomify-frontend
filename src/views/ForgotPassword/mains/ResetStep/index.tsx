@@ -12,7 +12,7 @@ import { FieldGroup } from "@/components/ui/field";
 import StepHeader from "../../components/StepHeader";
 import NewPasswordField from "../../components/NewPasswordField";
 // hooks
-import { useResetPassword } from "@/hooks";
+import useResetPassword from "../../hooks/useResetPassword";
 // forms
 import { forgotPasswordProps } from "@/forms/ForgotPassword/props";
 

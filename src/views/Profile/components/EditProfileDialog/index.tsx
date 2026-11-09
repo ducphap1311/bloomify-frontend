@@ -9,7 +9,8 @@ import BaseDialog from "@/components/BaseDialog";
 import DialogIconBadge from "@/components/DialogIconBadge";
 import EditProfileForm from "../EditProfileForm";
 // hooks
-import { useCurrentUser, useProfile, useUpdateProfile } from "@/hooks";
+import { useCurrentUser, useProfile } from "@/hooks";
+import useUpdateProfile from "../../hooks/useUpdateProfile";
 
 const EditProfileDialog = () => {
   const [open, setOpen] = useState<boolean>(false);

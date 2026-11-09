@@ -8,7 +8,7 @@ import createPageMetadata from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Pricing",
   description:
-    "Compare the free and Premium plans on Bloomify. Start free, then lift the limits on playlists, liked songs and history.",
+    "Compare the free and Premium plans on Bloomify. Start free, then lift the limits on playlists and liked songs.",
   path: "/pricing",
   index: true
 });

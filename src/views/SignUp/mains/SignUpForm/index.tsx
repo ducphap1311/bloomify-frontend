@@ -16,7 +16,7 @@ import PasswordField from "@/components/PasswordField";
 import SignInLink from "../../components/SignInLink";
 import SocialSignIn from "@/components/SocialSignIn";
 // hooks
-import { useSignUp } from "@/hooks";
+import useSignUp from "../../hooks/useSignUp";
 // forms
 import { signUpProps } from "@/forms/SignUp/props";
 // others

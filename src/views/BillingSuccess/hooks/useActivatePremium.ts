@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 // hooks
-import useAuthStatus from "./useAuthStatus";
+import { useAuthStatus } from "@/hooks";
 import useCheckoutSession from "./useCheckoutSession";
 // others
 import { refreshAccessToken } from "@/services/auth";

@@ -3,8 +3,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { ISong } from "@/types/common";
-// hooks
-import { HISTORY_INFINITE_KEY } from "./useInfiniteHistory";
+// dataSources
+import { HISTORY_INFINITE_KEY } from "@/dataSources/RecentlyPlayed";
 // others
 import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";

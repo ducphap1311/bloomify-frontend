@@ -4,14 +4,15 @@ import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 // types
 import type { IHistoryPage } from "@/types/common";
 // dataSources
-import { HISTORY_PAGE_SIZE } from "@/dataSources/RecentlyPlayed";
+import {
+  HISTORY_INFINITE_KEY,
+  HISTORY_PAGE_SIZE
+} from "@/dataSources/RecentlyPlayed";
 // others
 import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
 
 const { HISTORY } = CONSTANTS.ENDPOINTS;
-
-export const HISTORY_INFINITE_KEY = "infinite";
 
 const useInfiniteHistory = (search: string = "") => {
   const trimmed = search.trim();

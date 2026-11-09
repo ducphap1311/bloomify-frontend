@@ -14,7 +14,8 @@ import SignUpLink from "../../components/SignUpLink";
 import ForgotPasswordLink from "../../components/ForgotPasswordLink";
 import SocialSignIn from "@/components/SocialSignIn";
 // hooks
-import { useSignIn, useSignInRedirect } from "@/hooks";
+import { useSignInRedirect } from "@/hooks";
+import useSignIn from "../../hooks/useSignIn";
 // forms
 import { signInFormProps } from "@/forms/SignIn/props";
 

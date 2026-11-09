@@ -10,11 +10,8 @@ import BaseDialog from "@/components/BaseDialog";
 import SongSearchFilterInput from "@/components/SongSearchFilterInput";
 import AddSongResults from "../AddSongResults";
 // hooks
-import {
-  useAddSongToPlaylist,
-  useDebounce,
-  useSearchPlaylistSongs
-} from "@/hooks";
+import { useAddSongToPlaylist, useDebounce } from "@/hooks";
+import useSearchPlaylistSongs from "../../hooks/useSearchPlaylistSongs";
 
 const AddSongDialog = ({ playlistId }: { playlistId: string }) => {
   const [query, setQuery] = useState("");

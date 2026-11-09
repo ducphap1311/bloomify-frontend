@@ -7,7 +7,8 @@ import HistoryToolbar from "../../components/HistoryToolbar";
 import HistoryRowList from "../../components/HistoryRowList";
 import HistoryLoadMore from "../../components/HistoryLoadMore";
 // hooks
-import { useDebounce, useInfiniteHistory, useInfiniteScroll } from "@/hooks";
+import { useDebounce, useInfiniteScroll } from "@/hooks";
+import useInfiniteHistory from "../../hooks/useInfiniteHistory";
 
 const SEARCH_DEBOUNCE_MS = 400;
 

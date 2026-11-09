@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 // types
 import type { ICheckoutSessionResult } from "@/types/Billing";
 // hooks
-import useAuthStatus from "./useAuthStatus";
+import { useAuthStatus } from "@/hooks";
 // others
 import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";

@@ -5,7 +5,8 @@ import { Camera, Loader2 } from "lucide-react";
 // components
 import AccountAvatar from "@/components/Header/components/AccountAvatar";
 // hooks
-import { useCurrentUser, useProfile, useUploadAvatar } from "@/hooks";
+import { useCurrentUser, useProfile } from "@/hooks";
+import useUploadAvatar from "../../hooks/useUploadAvatar";
 // others
 import { getErrorMessage } from "@/lib/errors";
 

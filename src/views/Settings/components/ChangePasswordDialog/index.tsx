@@ -15,7 +15,7 @@ import DialogCancelButton from "@/components/DialogCancelButton";
 import { FieldGroup } from "@/components/ui/field";
 import SettingsPasswordField from "../SettingsPasswordField";
 // hooks
-import { useChangePassword } from "@/hooks";
+import useChangePassword from "../../hooks/useChangePassword";
 // forms
 import { settingsProps } from "@/forms/Settings/props";
 // others

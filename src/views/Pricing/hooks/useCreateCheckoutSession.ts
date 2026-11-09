@@ -7,7 +7,7 @@ import type { TBillingCycle } from "@/types/Pricing";
 // dataSources
 import { CHECKOUT_COOLDOWN_SECONDS } from "@/dataSources/Billing";
 // hooks
-import useCreatePortalSession from "./useCreatePortalSession";
+import { useCreatePortalSession } from "@/hooks";
 // others
 import axiosClient from "@/services/axios";
 import { getApiError } from "@/lib/errors";

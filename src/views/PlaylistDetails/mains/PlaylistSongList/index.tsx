@@ -8,7 +8,7 @@ import SongRowSkeletonList from "@/components/SongRowSkeletonList";
 import SortableSongList from "@/components/SortableSongList";
 import SortableSongRow from "@/components/SortableSongRow";
 // hooks
-import { useReorderPlaylistSongs } from "@/hooks";
+import useReorderPlaylistSongs from "../../hooks/useReorderPlaylistSongs";
 
 const PlaylistSongList = ({
   playlist,

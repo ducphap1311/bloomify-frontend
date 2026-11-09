@@ -2,7 +2,7 @@
 // libs
 import { Trash2 } from "lucide-react";
 // hooks
-import { useRemoveSongFromPlaylist } from "@/hooks";
+import useRemoveSongFromPlaylist from "../../hooks/useRemoveSongFromPlaylist";
 
 const RemoveSongButton = ({
   playlistId,

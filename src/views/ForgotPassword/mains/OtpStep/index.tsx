@@ -12,7 +12,7 @@ import StepHeader from "../../components/StepHeader";
 import OtpField from "../../components/OtpField";
 import ResendOtp from "../../components/ResendOtp";
 // hooks
-import { useVerifyOtp } from "@/hooks";
+import useVerifyOtp from "../../hooks/useVerifyOtp";
 // forms
 import { forgotPasswordProps } from "@/forms/ForgotPassword/props";
 

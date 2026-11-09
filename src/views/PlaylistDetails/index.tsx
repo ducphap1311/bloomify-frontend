@@ -5,7 +5,8 @@ import PlaylistDetailsSkeleton from "./mains/PlaylistDetailsSkeleton";
 import PlaylistNotFound from "./mains/PlaylistNotFound";
 import PlaylistSongList from "./mains/PlaylistSongList";
 // hooks
-import { usePlaylist, useSearchQueryParam } from "@/hooks";
+import { useSearchQueryParam } from "@/hooks";
+import usePlaylist from "./hooks/usePlaylist";
 
 const PlaylistDetails = ({ id }: { id: string }) => {
   const { query, setQuery, debouncedQuery } = useSearchQueryParam();
