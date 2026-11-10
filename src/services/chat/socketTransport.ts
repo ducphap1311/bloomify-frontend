@@ -22,7 +22,6 @@ const { CHAT_MESSAGES, CHAT_UNREAD_AND_PRESENCE, MARK_CHAT_READ } =
   CONSTANTS.ENDPOINTS;
 
 const NAMESPACE = "/chat";
-const RECONNECT_GRACE_MS = 3000;
 
 const AUTH_ERROR = {
   TOKEN_EXPIRED: "TOKEN_EXPIRED",
@@ -49,35 +48,37 @@ const emit = (event: TChatEvent) =>
 
 let socket: Socket | null = null;
 let generation = 0;
-let reconnectGraceTimer: ReturnType<typeof setTimeout> | null = null;
-
-const clearReconnectGrace = () => {
-  if (reconnectGraceTimer) clearTimeout(reconnectGraceTimer);
-  reconnectGraceTimer = null;
-};
 
 const signOut = () => {
   removeAccessToken();
   notifyUnauthorized();
 };
 
+const refreshAndReconnect = (instance: Socket) => {
+  refreshAccessToken()
+    .then(() => {
+      if (instance === socket) instance.connect();
+    })
+    .catch(signOut);
+};
+
 const handleOffline = () => {
-  clearReconnectGrace();
   emit({ type: "connection", status: "offline" });
 };
 
 const handleOnline = () => {
+  if (socket?.connected) {
+    emit({ type: "connection", status: "connected" });
+    return;
+  }
+
   emit({ type: "connection", status: "reconnecting" });
-  clearReconnectGrace();
-  reconnectGraceTimer = setTimeout(
-    () => emit({ type: "connection", status: "connected" }),
-    RECONNECT_GRACE_MS
-  );
+
+  if (socket?.active) socket.disconnect().connect();
 };
 
 const attachSocketEvents = (instance: Socket) => {
   instance.on("connect", () => {
-    clearReconnectGrace();
     emit({ type: "connection", status: "connected" });
     emit({ type: "realtime", isConnected: true });
   });
@@ -90,7 +91,7 @@ const attachSocketEvents = (instance: Socket) => {
     emit({ type: "realtime", isConnected: false });
 
     if (error.message === AUTH_ERROR.TOKEN_EXPIRED) {
-      refreshAccessToken().catch(signOut);
+      refreshAndReconnect(instance);
       return;
     }
 
@@ -100,11 +101,7 @@ const attachSocketEvents = (instance: Socket) => {
     }
   });
 
-  instance.on(SERVER_EVENT.AUTH_EXPIRED, () => {
-    refreshAccessToken()
-      .then(() => instance.connect())
-      .catch(signOut);
-  });
+  instance.on(SERVER_EVENT.AUTH_EXPIRED, () => refreshAndReconnect(instance));
 
   instance.on(SERVER_EVENT.MESSAGE_NEW, (message: IChatMessage) =>
     emit({ type: "message", message })
@@ -157,7 +154,6 @@ export const createSocketChatTransport = (): IChatTransport => ({
 
   disconnect: () => {
     generation++;
-    clearReconnectGrace();
     window.removeEventListener("online", handleOnline);
     window.removeEventListener("offline", handleOffline);
 
@@ -203,6 +199,6 @@ export const createSocketChatTransport = (): IChatTransport => ({
   },
 
   sendTyping: (isTyping) => {
-    socket?.emit(CLIENT_EVENT.TYPING, { isTyping });
+    socket?.volatile.emit(CLIENT_EVENT.TYPING, { isTyping });
   }
 });

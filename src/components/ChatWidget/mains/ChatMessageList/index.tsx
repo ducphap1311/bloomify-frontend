@@ -48,14 +48,22 @@ const ChatMessageList = () => {
   const { markRead } = useMarkChatRead();
   const isDocumentVisible = useIsDocumentVisible();
 
-  const lastMessage = messages.at(-1);
+  const lastAdminMessageId = messages.findLast(
+    (message) => message.sender === "admin"
+  )?._id;
 
   useEffect(() => {
     if (!isAtBottom || !isDocumentVisible || unreadCount === 0) return;
-    if (lastMessage?.sender !== "admin") return;
+    if (!lastAdminMessageId) return;
 
-    markRead(lastMessage._id);
-  }, [isAtBottom, isDocumentVisible, unreadCount, lastMessage, markRead]);
+    markRead(lastAdminMessageId);
+  }, [
+    isAtBottom,
+    isDocumentVisible,
+    unreadCount,
+    lastAdminMessageId,
+    markRead
+  ]);
 
   const renderConversation = () => {
     if (isLoading) return <ChatMessageSkeleton />;
