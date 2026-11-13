@@ -4,6 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { arrayMove } from "@dnd-kit/sortable";
 // types
 import type { IPlaylistDetails } from "@/types/common";
+// contexts
+import { usePlayer } from "@/contexts/PlayerProvider";
 // others
 import axiosClient from "@/services/axios";
 import CONSTANTS from "@/constants";
@@ -12,6 +14,7 @@ const { PLAYLISTS } = CONSTANTS.ENDPOINTS;
 
 const useReorderPlaylistSongs = (playlistId: string) => {
   const queryClient = useQueryClient();
+  const { currentQueueId, reorderQueue } = usePlayer();
 
   const { mutate: persistOrder } = useMutation({
     mutationFn: (songIds: string[]) =>
@@ -43,6 +46,7 @@ const useReorderPlaylistSongs = (playlistId: string) => {
       ...current,
       songs
     });
+    if (currentQueueId === playlistId) reorderQueue(songs);
 
     const songIds = songs.map((song) => song._id);
     if (songIds.some((id) => !id)) return;

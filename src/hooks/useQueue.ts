@@ -76,6 +76,17 @@ const useQueue = () => {
     setOriginalQueue(append);
   };
 
+  const reorderQueue = (songs: ISong[]) => {
+    setOriginalQueue(songs);
+
+    if (isShuffle) return;
+
+    setQueue(songs);
+    setCurrentSongIndex(
+      songs.findIndex((s) => s.videoId === currentTrack?.videoId)
+    );
+  };
+
   const toggleShuffle = () => {
     const next = !isShuffle;
     setIsShuffle(next);
@@ -120,6 +131,7 @@ const useQueue = () => {
     playPrevious,
     removeFromQueue,
     addToQueue,
+    reorderQueue,
     toggleShuffle,
     startShuffled
   };
