@@ -32,11 +32,13 @@ const SERVER_EVENT = {
   MESSAGE_NEW: "message:new",
   MESSAGE_READ: "message:read",
   TYPING: "typing",
-  PRESENCE: "presence",
-  AUTH_EXPIRED: "auth:expired"
+  PRESENCE: "presence"
 } as const;
 
 const CLIENT_EVENT = { TYPING: "typing" } as const;
+
+const RECONNECT_DELAY_MIN_MS = 1_000;
+const RECONNECT_DELAY_MAX_MS = 30_000;
 
 const getSocketUrl = () =>
   new URL(process.env.NEXT_PUBLIC_API_URL ?? "", window.location.origin)
@@ -48,10 +50,32 @@ const emit = (event: TChatEvent) =>
 
 let socket: Socket | null = null;
 let generation = 0;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let retryAttempts = 0;
 
 const signOut = () => {
   removeAccessToken();
   notifyUnauthorized();
+};
+
+const clearRetry = () => {
+  if (retryTimer) clearTimeout(retryTimer);
+  retryTimer = null;
+};
+
+// socket.io stops retrying once the server refuses the handshake, so retry by hand.
+const scheduleReconnect = (instance: Socket) => {
+  clearRetry();
+
+  const delay = Math.min(
+    RECONNECT_DELAY_MIN_MS * 2 ** retryAttempts++,
+    RECONNECT_DELAY_MAX_MS
+  );
+
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    instance.connect();
+  }, delay);
 };
 
 const refreshAndReconnect = (instance: Socket) => {
@@ -79,16 +103,25 @@ const handleOnline = () => {
 
 const attachSocketEvents = (instance: Socket) => {
   instance.on("connect", () => {
+    clearRetry();
+    retryAttempts = 0;
     emit({ type: "connection", status: "connected" });
     emit({ type: "realtime", isConnected: true });
   });
 
-  instance.on("disconnect", () =>
-    emit({ type: "realtime", isConnected: false })
-  );
+  instance.on("disconnect", (reason) => {
+    emit({ type: "realtime", isConnected: false });
+
+    // The server only kicks when the handshake token expires (right after `auth:expired`).
+    // The token is usually refreshed by then; if not, the handshake fails with TOKEN_EXPIRED.
+    if (reason === "io server disconnect") instance.connect();
+  });
 
   instance.on("connect_error", (error: Error) => {
     emit({ type: "realtime", isConnected: false });
+
+    // Still active means a network-level failure that socket.io retries itself.
+    if (instance.active) return;
 
     if (error.message === AUTH_ERROR.TOKEN_EXPIRED) {
       refreshAndReconnect(instance);
@@ -96,12 +129,13 @@ const attachSocketEvents = (instance: Socket) => {
     }
 
     if (error.message === AUTH_ERROR.UNAUTHENTICATED) {
-      instance.disconnect();
       signOut();
+      return;
     }
-  });
 
-  instance.on(SERVER_EVENT.AUTH_EXPIRED, () => refreshAndReconnect(instance));
+    // SERVICE_UNAVAILABLE (or anything unexpected) is transient: retry with backoff.
+    scheduleReconnect(instance);
+  });
 
   instance.on(SERVER_EVENT.MESSAGE_NEW, (message: IChatMessage) =>
     emit({ type: "message", message })
@@ -146,7 +180,8 @@ export const createSocketChatTransport = (): IChatTransport => ({
       socket = io(getSocketUrl(), {
         auth: (cb) => cb({ token: getAccessToken() }),
         withCredentials: true,
-        reconnectionDelayMax: 30_000
+        reconnectionDelay: RECONNECT_DELAY_MIN_MS,
+        reconnectionDelayMax: RECONNECT_DELAY_MAX_MS
       });
       attachSocketEvents(socket);
     });
@@ -156,6 +191,8 @@ export const createSocketChatTransport = (): IChatTransport => ({
     generation++;
     window.removeEventListener("online", handleOnline);
     window.removeEventListener("offline", handleOffline);
+    clearRetry();
+    retryAttempts = 0;
 
     socket?.removeAllListeners();
     socket?.disconnect();
