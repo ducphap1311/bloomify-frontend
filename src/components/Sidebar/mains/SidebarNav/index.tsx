@@ -1,6 +1,7 @@
 // components
 import MainNavigation from "../MainNavigation";
 import NavigationActions from "../NavigationActions";
+import PricingNavigation from "../PricingNavigation";
 
 const SidebarNav = () => {
   return (
@@ -8,6 +9,7 @@ const SidebarNav = () => {
       <MainNavigation />
       <div className="border-t" />
       <NavigationActions />
+      <PricingNavigation />
     </div>
   );
 };

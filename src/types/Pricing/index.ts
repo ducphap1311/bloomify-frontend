@@ -1,5 +1,7 @@
 export type TBillingCycle = "monthly" | "yearly";
 
+export type TPricingViewer = "loading" | "guest" | "free" | "premium";
+
 export interface IPricingPlan {
   key: "free" | "premium";
   name: string;

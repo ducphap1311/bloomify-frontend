@@ -1,9 +1,10 @@
 // libs
-import { Clock, Heart, Home, Library } from "lucide-react";
+import { Clock, Heart, Home, Library, Sparkles } from "lucide-react";
 // others
 import CONSTANTS from "@/constants";
 
-const { HOME, LIBRARY, RECENTLY_PLAYED, LIKED_SONGS } = CONSTANTS.ROUTES;
+const { HOME, LIBRARY, RECENTLY_PLAYED, LIKED_SONGS, PRICING } =
+  CONSTANTS.ROUTES;
 
 export const MAIN_NAV = [
   { icon: Home, label: "Home", href: HOME },
@@ -14,3 +15,5 @@ export const MAIN_NAV = [
 export const ACTIONS = [
   { icon: Heart, label: "Liked Songs", href: LIKED_SONGS }
 ];
+
+export const PRICING_NAV = { icon: Sparkles, label: "Pricing", href: PRICING };

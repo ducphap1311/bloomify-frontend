@@ -9,13 +9,11 @@ import { PRICING_PLANS } from "@/dataSources/Pricing";
 import BillingCycleToggle from "../../components/BillingCycleToggle";
 import PricingCard from "../../components/PricingCard";
 // hooks
-import { useAuthStatus } from "@/hooks";
+import usePricingViewer from "../../hooks/usePricingViewer";
 
 const PricingPlans = () => {
   const [cycle, setCycle] = useState<TBillingCycle>("monthly");
-  const authStatus = useAuthStatus();
-
-  const isSignedIn = authStatus === "authenticated";
+  const { viewer, isBillingUnavailable } = usePricingViewer();
 
   return (
     <div className="flex flex-col items-center gap-6">
@@ -27,7 +25,8 @@ const PricingPlans = () => {
             key={plan.key}
             plan={plan}
             cycle={cycle}
-            isSignedIn={isSignedIn}
+            viewer={viewer}
+            isBillingUnavailable={isBillingUnavailable}
           />
         ))}
       </div>

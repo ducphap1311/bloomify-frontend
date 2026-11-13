@@ -1,5 +1,9 @@
 // types
-import type { IPricingPlan, TBillingCycle } from "@/types/Pricing";
+import type {
+  IPricingPlan,
+  TBillingCycle,
+  TPricingViewer
+} from "@/types/Pricing";
 // components
 import PricingPlanHeading from "../PricingPlanHeading";
 import PricingPrice from "../PricingPrice";
@@ -11,11 +15,13 @@ import { cn } from "@/lib/utils";
 const PricingCard = ({
   plan,
   cycle,
-  isSignedIn
+  viewer,
+  isBillingUnavailable
 }: {
   plan: IPricingPlan;
   cycle: TBillingCycle;
-  isSignedIn: boolean;
+  viewer: TPricingViewer;
+  isBillingUnavailable: boolean;
 }) => (
   <div
     className={cn(
@@ -35,7 +41,8 @@ const PricingCard = ({
     />
     <PricingCta
       isFree={plan.key === "free"}
-      isSignedIn={isSignedIn}
+      viewer={viewer}
+      isBillingUnavailable={isBillingUnavailable}
       cycle={cycle}
     />
     <PricingFeatureList features={plan.features} />
