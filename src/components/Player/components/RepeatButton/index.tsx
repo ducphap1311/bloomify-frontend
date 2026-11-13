@@ -19,7 +19,7 @@ const RepeatButton = () => {
       className={cn(
         "p-2 transition hover:scale-110 active:scale-95 md:p-0",
         isPlayerRepeat
-          ? "text-green-500"
+          ? "text-blue-500"
           : "text-muted-foreground hover:text-foreground"
       )}
     >

@@ -27,7 +27,6 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
   const { handleSubmit } = methods;
   const { mutateAsync: signIn } = useSignIn();
 
-  // GuestWrapper leaves the screen once the token is set.
   const onSubmit = async (values: TSignInValues) => {
     try {
       await signIn(values);

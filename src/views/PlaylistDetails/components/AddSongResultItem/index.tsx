@@ -36,7 +36,7 @@ const AddSongResultItem = ({
       variant={isAdded ? "outline" : "default"}
       loading={isPending}
       disabled={isAdded}
-      aria-label={isAdded ? "Added" : undefined}
+      aria-label={isAdded ? `${song.title} added` : `Add ${song.title}`}
       onClick={onAdd}
       className="ml-auto w-14 cursor-pointer"
     >

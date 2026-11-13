@@ -17,8 +17,18 @@ const RecentRow = ({
 }) => {
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label={`Play ${song.title}`}
       onClick={onPlay}
-      className="hover:bg-muted group grid cursor-pointer grid-cols-[minmax(0,1fr)_2rem] items-center gap-3 rounded-md px-2 py-2 transition md:grid-cols-[2rem_minmax(0,1fr)_4rem_2rem] md:gap-4 md:px-3"
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+
+        e.preventDefault();
+        onPlay();
+      }}
+      className="hover:bg-muted focus-visible:ring-ring/50 group grid cursor-pointer grid-cols-[minmax(0,1fr)_2rem] items-center gap-3 rounded-md px-2 py-2 transition outline-none focus-visible:ring-3 md:grid-cols-[2rem_minmax(0,1fr)_4rem_2rem] md:gap-4 md:px-3"
     >
       <span className="text-muted-foreground hidden text-sm md:block">
         {index + 1}

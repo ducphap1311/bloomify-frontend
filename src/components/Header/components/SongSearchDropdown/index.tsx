@@ -6,25 +6,22 @@ import SongsList from "../SongsList";
 import DotsLoader from "../DotsLoader";
 import SongNotFound from "../SongsNotFound";
 // hooks
-import { useDebounce, useSearchSongs } from "@/hooks";
+import { useSearchSongs } from "@/hooks";
 
 const SongSearchDropdown = ({
-  songSearchInput,
+  debouncedSongSearchInput,
+  isListOpen,
   setIsResultDropdownOpen,
-  setSongSearchInput,
-  isResultDropdownOpen
+  setSongSearchInput
 }: {
-  songSearchInput: string;
+  debouncedSongSearchInput: string;
+  isListOpen: boolean;
   setIsResultDropdownOpen: SetState<boolean>;
   setSongSearchInput: SetState<string>;
-  isResultDropdownOpen: boolean;
 }) => {
-  const debouncedSongSearchInput = useDebounce(songSearchInput, 400);
   const { data: songs, isFetching } = useSearchSongs(
-    debouncedSongSearchInput.toLowerCase().trim()
+    isListOpen ? debouncedSongSearchInput.toLowerCase().trim() : ""
   );
-
-  const isSearching = debouncedSongSearchInput.trim().length > 0;
 
   const handleSelect = (value: string) => {
     setIsResultDropdownOpen(false);
@@ -32,8 +29,7 @@ const SongSearchDropdown = ({
   };
 
   return (
-    isResultDropdownOpen &&
-    isSearching && (
+    isListOpen && (
       <CommandList
         className="bg-popover fixed inset-x-2 top-[72px] z-50 mt-2 max-h-80 rounded-xl border shadow-lg md:absolute md:inset-x-auto md:top-full md:w-full"
         onMouseDown={(e) => e.preventDefault()}

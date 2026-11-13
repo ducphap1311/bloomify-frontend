@@ -2,6 +2,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 // types
 import type { IPlaylistSong, ISong } from "@/types/common";
+// dataSources
+import { PLAYLIST_SONGS_SEARCH_KEY } from "@/dataSources/PlaylistDetails";
 // contexts
 import { usePlayer } from "@/contexts/PlayerProvider";
 // others
@@ -29,7 +31,10 @@ const useAddSongToPlaylist = () => {
     onSuccess: (res, { playlistId }) => {
       if (currentQueueId === playlistId) addToQueue(res.data.song);
 
-      queryClient.invalidateQueries({ queryKey: [ENDPOINTS.PLAYLISTS] });
+      queryClient.invalidateQueries({
+        queryKey: [ENDPOINTS.PLAYLISTS],
+        predicate: ({ queryKey }) => queryKey[2] !== PLAYLIST_SONGS_SEARCH_KEY
+      });
     }
   });
 };

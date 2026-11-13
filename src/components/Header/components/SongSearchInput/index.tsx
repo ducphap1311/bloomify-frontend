@@ -1,5 +1,6 @@
 "use client";
 // libs
+import { useEffect, useRef } from "react";
 import { Search } from "lucide-react";
 import { Command as CommandPrimitive } from "cmdk";
 // types
@@ -8,15 +9,32 @@ import type { SetState } from "@/types/common";
 import { useSearchFocus } from "@/hooks";
 
 const SongSearchInput = ({
+  isListOpen,
   setIsResultDropdownOpen,
   songSearchInput,
   setSongSearchInput
 }: {
+  isListOpen: boolean;
   setIsResultDropdownOpen: SetState<boolean>;
   songSearchInput: string;
   setSongSearchInput: SetState<string>;
 }) => {
   const { searchInputRef } = useSearchFocus();
+  const listIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const input = searchInputRef.current;
+    if (!input) return;
+
+    listIdRef.current ??= input.getAttribute("aria-controls");
+    input.setAttribute("aria-expanded", String(isListOpen));
+
+    if (isListOpen && listIdRef.current) {
+      input.setAttribute("aria-controls", listIdRef.current);
+    } else {
+      input.removeAttribute("aria-controls");
+    }
+  }, [isListOpen, searchInputRef]);
 
   return (
     <div className="relative">
@@ -26,7 +44,10 @@ const SongSearchInput = ({
         placeholder="Search for songs, artists, or albums"
         aria-label="Search songs"
         onFocus={() => setIsResultDropdownOpen(true)}
-        onValueChange={(value) => setSongSearchInput(value)}
+        onValueChange={(value) => {
+          setSongSearchInput(value);
+          setIsResultDropdownOpen(true);
+        }}
         value={songSearchInput}
         className="placeholder:text-muted-foreground bg-muted-foreground/5 border-input focus:bg-background h-11 w-full rounded-full border pr-4 pl-10 text-sm outline-none sm:pl-12"
       />

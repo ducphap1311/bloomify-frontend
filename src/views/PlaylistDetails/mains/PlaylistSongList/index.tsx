@@ -38,6 +38,7 @@ const PlaylistSongList = ({
   return (
     <SortableSongList
       ids={songs.map((s) => s.videoId)}
+      getItemLabel={(id) => songs.find((s) => s.videoId === id)?.title ?? id}
       onReorder={reorderSongs}
       disabled={!canReorder}
     >

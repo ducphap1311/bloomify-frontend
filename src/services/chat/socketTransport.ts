@@ -63,7 +63,6 @@ const clearRetry = () => {
   retryTimer = null;
 };
 
-// socket.io stops retrying once the server refuses the handshake, so retry by hand.
 const scheduleReconnect = (instance: Socket) => {
   clearRetry();
 
@@ -112,15 +111,12 @@ const attachSocketEvents = (instance: Socket) => {
   instance.on("disconnect", (reason) => {
     emit({ type: "realtime", isConnected: false });
 
-    // The server only kicks when the handshake token expires (right after `auth:expired`).
-    // The token is usually refreshed by then; if not, the handshake fails with TOKEN_EXPIRED.
     if (reason === "io server disconnect") instance.connect();
   });
 
   instance.on("connect_error", (error: Error) => {
     emit({ type: "realtime", isConnected: false });
 
-    // Still active means a network-level failure that socket.io retries itself.
     if (instance.active) return;
 
     if (error.message === AUTH_ERROR.TOKEN_EXPIRED) {
@@ -133,7 +129,6 @@ const attachSocketEvents = (instance: Socket) => {
       return;
     }
 
-    // SERVICE_UNAVAILABLE (or anything unexpected) is transient: retry with backoff.
     scheduleReconnect(instance);
   });
 

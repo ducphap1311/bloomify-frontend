@@ -43,8 +43,11 @@ const SortableSongRow = ({
           wasDragged.current = false;
         }
       }}
-      {...attributes}
+      {...(disabled ? {} : attributes)}
       {...listeners}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget) listeners?.onKeyDown?.(e);
+      }}
     >
       {children}
     </div>

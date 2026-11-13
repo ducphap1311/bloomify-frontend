@@ -7,6 +7,7 @@ import EditProfileFooter from "../EditProfileFooter";
 const EditProfileForm = ({
   username,
   email,
+  isUnchanged,
   isPending,
   hasError,
   onUsernameChange,
@@ -14,6 +15,7 @@ const EditProfileForm = ({
 }: {
   username: string;
   email: string;
+  isUnchanged: boolean;
   isPending: boolean;
   hasError: boolean;
   onUsernameChange: (value: string) => void;
@@ -42,7 +44,7 @@ const EditProfileForm = ({
       )}
       <EditProfileFooter
         isPending={isPending}
-        disabled={!username.trim() || isPending}
+        disabled={!username.trim() || isUnchanged || isPending}
       />
     </form>
   );

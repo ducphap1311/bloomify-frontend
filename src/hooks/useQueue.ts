@@ -14,6 +14,7 @@ const useQueue = () => {
   const [isShuffle, setIsShuffle] = useState<boolean>(false);
   const queueRef = useRef(queue);
   const songIndexRef = useRef(currentSongIndex);
+  const isCurrentRemovedRef = useRef(false);
 
   useEffect(() => {
     queueRef.current = queue;
@@ -30,6 +31,7 @@ const useQueue = () => {
   ) => {
     if (!songs.length) return;
 
+    isCurrentRemovedRef.current = false;
     setQueue(songs);
     setCurrentSongIndex(startIndex);
     setCurrentTrack(songs[startIndex]);
@@ -41,14 +43,19 @@ const useQueue = () => {
   const playNext = () => {
     const next = songIndexRef.current + 1;
     if (next < queueRef.current.length) {
+      isCurrentRemovedRef.current = false;
       setCurrentSongIndex(next);
       setCurrentTrack(queueRef.current[next]);
     }
   };
 
   const playPrevious = () => {
-    const prev = songIndexRef.current - 1;
+    const prev = isCurrentRemovedRef.current
+      ? songIndexRef.current
+      : songIndexRef.current - 1;
+
     if (prev >= 0) {
+      isCurrentRemovedRef.current = false;
       setCurrentSongIndex(prev);
       setCurrentTrack(queueRef.current[prev]);
     }
@@ -62,6 +69,8 @@ const useQueue = () => {
     if (index === -1) return;
 
     setQueue((prev) => prev.filter((s) => s._id !== songId));
+
+    if (index === songIndexRef.current) isCurrentRemovedRef.current = true;
 
     if (index <= songIndexRef.current) {
       setCurrentSongIndex((current) => current - 1);
@@ -95,6 +104,7 @@ const useQueue = () => {
 
     if (next) {
       const rest = originalQueue.filter((s) => s._id !== currentTrack._id);
+      isCurrentRemovedRef.current = false;
       setQueue([currentTrack, ...shuffle(rest)]);
       setCurrentSongIndex(0);
     } else {
@@ -111,6 +121,7 @@ const useQueue = () => {
     const first = songs[start];
     const rest = songs.filter((_, i) => i !== start);
 
+    isCurrentRemovedRef.current = false;
     setOriginalQueue(songs);
     setQueue([first, ...shuffle(rest)]);
     setCurrentSongIndex(0);

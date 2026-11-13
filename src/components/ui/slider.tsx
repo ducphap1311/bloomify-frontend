@@ -9,9 +9,15 @@ function Slider({
   min = 0,
   max = 100,
   getThumbAriaLabel,
+  getThumbAriaValueText,
   ...props
 }: SliderPrimitive.Root.Props & {
   getThumbAriaLabel?: (index: number) => string;
+  getThumbAriaValueText?: (
+    formattedValue: string,
+    value: number,
+    index: number
+  ) => string;
 }) {
   const _values = Array.isArray(value)
     ? value
@@ -47,6 +53,7 @@ function Slider({
             data-slot="slider-thumb"
             key={index}
             getAriaLabel={getThumbAriaLabel}
+            getAriaValueText={getThumbAriaValueText}
             className="border-ring ring-ring/50 relative block size-3 shrink-0 rounded-full border bg-white transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 disabled:pointer-events-none disabled:opacity-50"
           />
         ))}

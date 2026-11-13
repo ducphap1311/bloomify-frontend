@@ -25,9 +25,19 @@ const HistoryRow = ({ song, index }: { song: IHistorySong; index: number }) => {
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label={`${isCurrentlyPlaying ? "Pause" : "Play"} ${song.title}`}
       onClick={handleRowClick}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+
+        e.preventDefault();
+        handleRowClick();
+      }}
       className={cn(
-        "group grid cursor-pointer grid-cols-[minmax(0,1fr)_auto_2rem] items-center gap-2 rounded-md px-2 py-2 transition md:grid-cols-[2rem_minmax(0,2fr)_minmax(0,1fr)_2.5rem] md:gap-4 md:px-4",
+        "focus-visible:ring-ring/50 group grid cursor-pointer grid-cols-[minmax(0,1fr)_auto_2rem] items-center gap-2 rounded-md px-2 py-2 transition outline-none focus-visible:ring-3 md:grid-cols-[2rem_minmax(0,2fr)_minmax(0,1fr)_2.5rem] md:gap-4 md:px-4",
         isActive ? "bg-muted" : "hover:bg-muted"
       )}
     >

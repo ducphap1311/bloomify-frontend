@@ -47,6 +47,7 @@ interface PlayerContextValue {
     queueId?: string | null
   ) => void;
   startShuffled: (songs: ISong[], queueId?: string | null) => void;
+  resetRecordedTrack: () => void;
 }
 
 export const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -82,6 +83,26 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     [playerRef]
   );
 
+  const playQueue: PlayerContextValue["playQueue"] = (
+    songs,
+    startIndex = 0,
+    queueId = null
+  ) => {
+    const isSameTrack =
+      songs[startIndex]?.videoId === queueControls.currentTrack?.videoId;
+
+    queueControls.playQueue(songs, startIndex, queueId);
+
+    if (!isSameTrack) return;
+
+    playerRef.current?.seekTo(0, true);
+    playerRef.current?.playVideo();
+  };
+
+  const resetRecordedTrack = useCallback(() => {
+    lastRecordedVideoIdRef.current = null;
+  }, []);
+
   useEffect(() => {
     const track = queueControls.currentTrack;
     if (!isPlaying || !track) return;
@@ -95,6 +116,8 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     <PlayerContext.Provider
       value={{
         ...queueControls,
+        playQueue,
+        resetRecordedTrack,
         isPlaying,
         togglePlay,
         isPlayerRepeat: repeat.isPlayerRepeat,

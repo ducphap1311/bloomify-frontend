@@ -65,6 +65,7 @@ const EditProfileDialog = () => {
       <EditProfileForm
         username={username}
         email={user.email}
+        isUnchanged={username.trim() === currentName}
         isPending={isPending}
         hasError={Boolean(error)}
         onUsernameChange={setUsername}

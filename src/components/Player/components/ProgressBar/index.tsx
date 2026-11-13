@@ -24,11 +24,14 @@ const ProgressBar = () => {
         {formatTime(currentTime)}
       </span>
       <Slider
-        value={currentTime}
+        value={Math.floor(currentTime)}
         onValueChange={(value) => seek(value as number)}
         min={0}
         max={duration || 0}
         getThumbAriaLabel={() => "Seek"}
+        getThumbAriaValueText={(_, value) =>
+          `${formatTime(value)} of ${formatTime(duration)}`
+        }
         className="flex-1"
       />
       <span className="text-muted-foreground w-10 text-xs tabular-nums">

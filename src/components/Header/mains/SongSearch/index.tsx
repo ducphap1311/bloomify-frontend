@@ -5,11 +5,17 @@ import { useState } from "react";
 import { Command } from "@/components/ui/command";
 import SongSearchInput from "../../components/SongSearchInput";
 import SongSearchDropdown from "../../components/SongSearchDropdown";
+// hooks
+import { useDebounce } from "@/hooks";
 
 const SongSearch = () => {
   const [isResultDropdownOpen, setIsResultDropdownOpen] =
     useState<boolean>(false);
   const [songSearchInput, setSongSearchInput] = useState<string>("");
+  const debouncedSongSearchInput = useDebounce(songSearchInput, 400);
+
+  const isListOpen =
+    isResultDropdownOpen && debouncedSongSearchInput.trim().length > 0;
 
   return (
     <div
@@ -25,6 +31,7 @@ const SongSearch = () => {
       >
         <SongSearchInput
           {...{
+            isListOpen,
             setIsResultDropdownOpen,
             songSearchInput,
             setSongSearchInput
@@ -32,10 +39,10 @@ const SongSearch = () => {
         />
         <SongSearchDropdown
           {...{
-            songSearchInput,
+            debouncedSongSearchInput,
+            isListOpen,
             setIsResultDropdownOpen,
-            setSongSearchInput,
-            isResultDropdownOpen
+            setSongSearchInput
           }}
         />
       </Command>

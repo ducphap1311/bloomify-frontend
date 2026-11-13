@@ -3,6 +3,7 @@
 import { getBillingView } from "@/dataSources/Billing";
 // components
 import ErrorState from "@/components/ErrorState";
+import SignInPrompt from "@/components/SignInPrompt";
 import BillingHeader from "./components/BillingHeader";
 import BillingSkeleton from "./components/BillingSkeleton";
 import BillingUnavailable from "./components/BillingUnavailable";
@@ -19,6 +20,15 @@ const Billing = () => {
   const view = getBillingView(subscription);
 
   const renderBody = () => {
+    if (authStatus === "anonymous") {
+      return (
+        <SignInPrompt
+          title="Sign in to manage billing"
+          description="Your plan and payment details show up here once you're signed in."
+        />
+      );
+    }
+
     if (authStatus === "pending" || isPending) return <BillingSkeleton />;
 
     if (isBillingUnavailable) return <BillingUnavailable />;

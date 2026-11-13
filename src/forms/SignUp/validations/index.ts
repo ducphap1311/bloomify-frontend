@@ -27,6 +27,6 @@ export const signUpSchema = z
     [CONFIRM_PASSWORD]: z.string()
   })
   .refine((data) => data[PASSWORD] === data[CONFIRM_PASSWORD], {
-    message: "Password do not match",
+    message: "Passwords do not match",
     path: [CONFIRM_PASSWORD]
   });
