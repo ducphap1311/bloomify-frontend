@@ -15,25 +15,19 @@ import {
 import SocialSignInDivider from "../../components/SocialSignInDivider";
 import GoogleButtonFrame from "../../components/GoogleButtonFrame";
 // hooks
-import { useSignInRedirect, useSignInWithGoogle } from "@/hooks";
+import { useSignInWithGoogle } from "@/hooks";
 
 interface IGoogleSignInProps {
-  inModal: boolean;
   context: TGoogleSignInContext;
   promptOneTap: boolean;
 }
 
-const GoogleSignIn = ({
-  inModal,
-  context,
-  promptOneTap
-}: IGoogleSignInProps) => {
+const GoogleSignIn = ({ context, promptOneTap }: IGoogleSignInProps) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const [buttonWidth, setButtonWidth] = useState<number | null>(null);
   const { scriptLoadedSuccessfully } = useGoogleOAuth();
   const { resolvedTheme } = useTheme();
   const { mutate: signInWithGoogle, isPending } = useSignInWithGoogle();
-  const redirectAfterSignIn = useSignInRedirect(inModal);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -71,10 +65,7 @@ const GoogleSignIn = ({
             onSuccess={({ credential }) => {
               if (!credential) return;
 
-              signInWithGoogle(
-                { credential },
-                { onSuccess: redirectAfterSignIn }
-              );
+              signInWithGoogle({ credential });
             }}
           />
         )}

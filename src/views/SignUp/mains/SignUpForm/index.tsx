@@ -54,7 +54,7 @@ const SignUpForm = ({ inModal = false }: { inModal?: boolean }) => {
           <PasswordField />
           <ConfirmPasswordField />
           <SignUpButton />
-          <SocialSignIn inModal={inModal} context="signup" />
+          <SocialSignIn context="signup" />
         </FieldGroup>
         <SignInLink inModal={inModal} />
       </form>

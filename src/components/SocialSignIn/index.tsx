@@ -10,13 +10,11 @@ import { GOOGLE_CLIENT_ID } from "@/dataSources/SocialSignIn";
 import GoogleSignIn from "./mains/GoogleSignIn";
 
 interface ISocialSignInProps {
-  inModal?: boolean;
   context: TGoogleSignInContext;
   promptOneTap?: boolean;
 }
 
 const SocialSignIn = ({
-  inModal = false,
   context,
   promptOneTap = false
 }: ISocialSignInProps) => {
@@ -29,11 +27,7 @@ const SocialSignIn = ({
       clientId={GOOGLE_CLIENT_ID}
       onScriptLoadError={() => setHasGoogleScriptFailed(true)}
     >
-      <GoogleSignIn
-        inModal={inModal}
-        context={context}
-        promptOneTap={promptOneTap}
-      />
+      <GoogleSignIn context={context} promptOneTap={promptOneTap} />
     </GoogleOAuthProvider>
   );
 };

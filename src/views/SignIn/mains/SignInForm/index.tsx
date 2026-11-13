@@ -14,7 +14,6 @@ import SignUpLink from "../../components/SignUpLink";
 import ForgotPasswordLink from "../../components/ForgotPasswordLink";
 import SocialSignIn from "@/components/SocialSignIn";
 // hooks
-import { useSignInRedirect } from "@/hooks";
 import useSignIn from "../../hooks/useSignIn";
 // forms
 import { signInFormProps } from "@/forms/SignIn/props";
@@ -27,12 +26,11 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
   });
   const { handleSubmit } = methods;
   const { mutateAsync: signIn } = useSignIn();
-  const redirectAfterSignIn = useSignInRedirect(inModal);
 
+  // GuestWrapper leaves the screen once the token is set.
   const onSubmit = async (values: TSignInValues) => {
     try {
       await signIn(values);
-      redirectAfterSignIn();
     } catch {}
   };
 
@@ -47,7 +45,7 @@ const SignInForm = ({ inModal = false }: { inModal?: boolean }) => {
           <EmailField />
           <PasswordField labelAction={<ForgotPasswordLink />} />
           <SignInButton />
-          <SocialSignIn inModal={inModal} context="signin" promptOneTap />
+          <SocialSignIn context="signin" promptOneTap />
         </FieldGroup>
         <SignUpLink inModal={inModal} />
       </form>

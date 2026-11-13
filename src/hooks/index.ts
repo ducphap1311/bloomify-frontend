@@ -34,7 +34,6 @@ import useTypingSignal from "./useTypingSignal";
 import useMarkChatRead from "./useMarkChatRead";
 import useIsDocumentVisible from "./useIsDocumentVisible";
 import useSignInWithGoogle from "./useSignInWithGoogle";
-import useSignInRedirect from "./useSignInRedirect";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 import { useChat } from "@/contexts/ChatProvider";
 
@@ -76,6 +75,5 @@ export {
   useTypingSignal,
   useMarkChatRead,
   useIsDocumentVisible,
-  useSignInWithGoogle,
-  useSignInRedirect
+  useSignInWithGoogle
 };
