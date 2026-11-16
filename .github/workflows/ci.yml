@@ -1,9 +1,9 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [main]
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
 
 permissions:
@@ -15,19 +15,29 @@ concurrency:
 
 jobs:
   check:
+    name: Lint, typecheck and build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       HUSKY: 0
       NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - name: Checkout
+      - name: Check out the code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: yarn
+
+      - name: Cache Next.js build
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ hashFiles('src/**', 'public/**', 'next.config.ts') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -40,3 +50,48 @@ jobs:
 
       - name: Build
         run: yarn build
+
+  build:
+    name: Build and push image
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_SONG_WATCH_URL=${{ vars.NEXT_PUBLIC_SONG_WATCH_URL }}
+            NEXT_PUBLIC_DOWNLOAD_SERVICE_URL=${{ vars.NEXT_PUBLIC_DOWNLOAD_SERVICE_URL }}
+            NEXT_PUBLIC_SONG_IMAGE_HOSTNAME=${{ vars.NEXT_PUBLIC_SONG_IMAGE_HOSTNAME }}
+            NEXT_PUBLIC_AVATAR_IMAGE_HOSTNAME=${{ vars.NEXT_PUBLIC_AVATAR_IMAGE_HOSTNAME }}
+            NEXT_PUBLIC_AVATAR_IMAGE_PATHNAME=${{ vars.NEXT_PUBLIC_AVATAR_IMAGE_PATHNAME }}
+            NEXT_PUBLIC_GOOGLE_AVATAR_IMAGE_HOSTNAME=${{ vars.NEXT_PUBLIC_GOOGLE_AVATAR_IMAGE_HOSTNAME }}
+            NEXT_PUBLIC_S3_AVATAR_IMAGE_HOSTNAME=${{ vars.NEXT_PUBLIC_S3_AVATAR_IMAGE_HOSTNAME }}
+            NEXT_PUBLIC_GOOGLE_CLIENT_ID=${{ vars.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
