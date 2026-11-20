@@ -5,12 +5,14 @@ const ChatDraftInput = ({
   inputRef,
   value,
   onChange,
-  onSend
+  onSend,
+  label = "Write a message"
 }: {
   inputRef: React.RefObject<HTMLTextAreaElement | null>;
   value: string;
   onChange: (value: string) => void;
   onSend: () => void;
+  label?: string;
 }) => {
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== "Enter" || event.shiftKey) return;
@@ -28,8 +30,8 @@ const ChatDraftInput = ({
       onChange={(event) => onChange(event.target.value)}
       onKeyDown={handleKeyDown}
       rows={1}
-      placeholder="Write a message…"
-      aria-label="Write a message"
+      placeholder={`${label}…`}
+      aria-label={label}
       className="max-h-32 min-h-11 flex-1 resize-none rounded-xl py-2.5"
     />
   );

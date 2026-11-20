@@ -1,0 +1,89 @@
+// libs
+import { EventSourceParserStream } from "eventsource-parser/stream";
+// types
+import type {
+  IAskAssistantInput,
+  IAssistantStreamResult
+} from "@/types/Assistant";
+// others
+import CONSTANTS from "@/constants";
+import { ApiResponseError, createApiResponseError } from "@/lib/errors";
+import {
+  getAccessToken,
+  notifyUnauthorized,
+  refreshAccessToken,
+  removeAccessToken
+} from "@/services/auth";
+
+const { ASSISTANT_ASK_STREAM } = CONSTANTS.ENDPOINTS;
+
+interface IStreamEventData {
+  text?: string;
+  answer?: string;
+  msg?: string;
+}
+
+const postQuestion = (question: string, token: string | null) =>
+  fetch(`${process.env.NEXT_PUBLIC_API_URL}${ASSISTANT_ASK_STREAM}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token && { Authorization: `Bearer ${token}` })
+    },
+    body: JSON.stringify({ question } satisfies IAskAssistantInput)
+  });
+
+const postWithFreshToken = async (question: string) => {
+  const response = await postQuestion(question, getAccessToken());
+  if (response.status !== 401) return response;
+
+  let token: string;
+  try {
+    token = await refreshAccessToken();
+  } catch {
+    removeAccessToken();
+    notifyUnauthorized();
+
+    return response;
+  }
+
+  return postQuestion(question, token);
+};
+
+const parseEventData = (data: string) =>
+  (data ? JSON.parse(data) : {}) as IStreamEventData;
+
+export const askAssistantStream = async (
+  question: string,
+  { onDelta }: { onDelta: (text: string) => void }
+): Promise<IAssistantStreamResult> => {
+  const response = await postWithFreshToken(question);
+  const isEventStream = response.headers
+    .get("content-type")
+    ?.startsWith("text/event-stream");
+
+  if (!response.ok || !isEventStream || !response.body) {
+    throw await createApiResponseError(response);
+  }
+
+  const reader = response.body
+    .pipeThrough(new TextDecoderStream())
+    .pipeThrough(new EventSourceParserStream())
+    .getReader();
+
+  for (;;) {
+    const { value: message, done } = await reader.read();
+    if (done) break;
+
+    const { event } = message;
+    const data = parseEventData(message.data);
+
+    if (event === "delta") onDelta(data.text ?? "");
+    if (event === "done" || event === "refusal") {
+      return { event, answer: data.answer ?? "" };
+    }
+    if (event === "error") throw new ApiResponseError({ msg: data.msg });
+  }
+
+  throw new ApiResponseError({});
+};

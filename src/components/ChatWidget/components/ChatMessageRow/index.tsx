@@ -23,7 +23,12 @@ const ChatMessageRow = ({
       isOwn ? "items-end" : "items-start"
     )}
   >
-    <ChatMessageBubble message={message} isOwn={isOwn} />
+    <ChatMessageBubble
+      text={message.text}
+      createdAt={message.createdAt}
+      isOwn={isOwn}
+      isDimmed={message.status !== undefined && message.status !== "sent"}
+    />
     <ChatMessageStatus
       message={message}
       isLastOwnMessage={isLastOwnMessage}

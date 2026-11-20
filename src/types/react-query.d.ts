@@ -4,6 +4,7 @@ declare module "@tanstack/react-query" {
   interface Register {
     mutationMeta: {
       skipGlobalToast?: boolean;
+      skipUpgradePrompt?: boolean;
     };
   }
 }
