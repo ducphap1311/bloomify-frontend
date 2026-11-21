@@ -20,7 +20,33 @@ const parseRetryAfter = (value: unknown) => {
 const FALLBACK_MESSAGE = "Something went wrong. Please try again.";
 const OFFLINE_MESSAGE = "Cannot reach the server. Check your connection.";
 
+export class ApiResponseError extends Error {
+  readonly apiError: IApiError;
+
+  constructor({ msg, ...details }: Partial<IApiError>) {
+    const message = typeof msg === "string" ? msg : FALLBACK_MESSAGE;
+
+    super(message);
+    this.name = "ApiResponseError";
+    this.apiError = { msg: message, ...details };
+  }
+}
+
+export const createApiResponseError = async (response: Response) => {
+  const data: Partial<IApiError> = await response.json().catch(() => ({}));
+
+  return new ApiResponseError({
+    msg: data.msg,
+    code: data.code,
+    status: response.status,
+    errors: data.errors,
+    retryAfterSeconds: parseRetryAfter(response.headers.get("retry-after"))
+  });
+};
+
 export const getApiError = (error: unknown): IApiError => {
+  if (error instanceof ApiResponseError) return error.apiError;
+
   const axiosError = error as AxiosError<Partial<IApiError>> | undefined;
   const status = axiosError?.response?.status;
   const data = axiosError?.response?.data;
@@ -45,8 +71,5 @@ export const getApiError = (error: unknown): IApiError => {
 
 export const getErrorMessage = (error: unknown) => getApiError(error).msg;
 
-export const isPlanLimitError = (error: unknown) => {
-  const { status, code } = getApiError(error);
-
-  return status === 403 && code === CONSTANTS.ERROR_CODES.PLAN_LIMIT_REACHED;
-};
+export const isPlanLimitError = (error: unknown) =>
+  getApiError(error).code === CONSTANTS.ERROR_CODES.PLAN_LIMIT_REACHED;

@@ -22,6 +22,8 @@ const ENDPOINTS = {
   CHAT_UNREAD_AND_PRESENCE: "/chat/conversation",
   CHAT_MESSAGES: "/chat/messages",
   MARK_CHAT_READ: "/chat/read",
+  ASSISTANT_ASK_STREAM: "/assistant/ask/stream",
+  ASSISTANT_MESSAGES: "/assistant/messages",
   SIGN_IN_WITH_GOOGLE: "/auth/google"
 };
 

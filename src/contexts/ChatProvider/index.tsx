@@ -11,7 +11,7 @@ import {
   useState
 } from "react";
 // types
-import type { TChatConnectionStatus } from "@/types/Chat";
+import type { TChatConnectionStatus, TChatTab } from "@/types/Chat";
 import type { SetState } from "@/types/common";
 // dataSources
 import { CHAT_TYPING_TIMEOUT_MS } from "@/dataSources/Chat";
@@ -34,6 +34,8 @@ interface IChatContextValue {
   openChat: () => void;
   closeChat: () => void;
   setChatOpen: SetState<boolean>;
+  activeTab: TChatTab;
+  setActiveTab: SetState<TChatTab>;
   messageDraft: string;
   setMessageDraft: SetState<string>;
   isAdminTyping: boolean;
@@ -47,6 +49,7 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
   const queryClient = useQueryClient();
   const authStatus = useAuthStatus();
   const [isChatOpen, setChatOpen] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<TChatTab>("support");
   const [messageDraft, setMessageDraft] = useState<string>("");
   const [isAdminTyping, setIsAdminTyping] = useState<boolean>(false);
   const [connectionStatus, setConnectionStatus] =
@@ -55,7 +58,10 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
     useState<boolean>(false);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const openChat = useCallback(() => setChatOpen(true), []);
+  const openChat = useCallback(() => {
+    setActiveTab("support");
+    setChatOpen(true);
+  }, []);
   const closeChat = useCallback(() => setChatOpen(false), []);
 
   useEffect(() => {
@@ -139,6 +145,8 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
       openChat,
       closeChat,
       setChatOpen,
+      activeTab,
+      setActiveTab,
       messageDraft,
       setMessageDraft,
       isAdminTyping,
@@ -149,6 +157,7 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
       isChatOpen,
       openChat,
       closeChat,
+      activeTab,
       messageDraft,
       isAdminTyping,
       connectionStatus,

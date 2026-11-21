@@ -1,5 +1,7 @@
 export type TChatSender = "user" | "admin";
 
+export type TChatTab = "support" | "assistant";
+
 export type TChatMessageStatus = "sending" | "sent" | "failed";
 
 export interface IChatMessage {

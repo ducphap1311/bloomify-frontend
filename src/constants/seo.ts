@@ -6,7 +6,7 @@ export const SITE_DESCRIPTION =
   "Stream millions of songs, build playlists, and keep every track you love in one place with Bloomify.";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
 ).replace(/\/+$/, "");
 
 export const OG_IMAGE = {

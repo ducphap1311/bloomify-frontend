@@ -1,3 +1,7 @@
+// libs
+import { Flower } from "lucide-react";
+// types
+import type { TChatTab } from "@/types/Chat";
 // others
 import { cn } from "@/lib/utils";
 
@@ -5,6 +9,12 @@ const SIZE_CLASSES = {
   sm: "size-7 text-xs",
   md: "size-9 text-sm",
   lg: "size-12 text-lg"
+} as const;
+
+const ICON_SIZE_CLASSES = {
+  sm: "size-3.5",
+  md: "size-4.5",
+  lg: "size-6"
 } as const;
 
 const TONE_CLASSES = {
@@ -15,11 +25,13 @@ const TONE_CLASSES = {
 const ChatSupportAvatar = ({
   size = "md",
   tone = "brand",
+  variant = "support",
   isOnline,
   className
 }: {
   size?: keyof typeof SIZE_CLASSES;
   tone?: keyof typeof TONE_CLASSES;
+  variant?: TChatTab;
   isOnline?: boolean;
   className?: string;
 }) => (
@@ -31,7 +43,11 @@ const ChatSupportAvatar = ({
         SIZE_CLASSES[size]
       )}
     >
-      B
+      {variant === "assistant" ? (
+        <Flower aria-hidden className={ICON_SIZE_CLASSES[size]} />
+      ) : (
+        "B"
+      )}
     </span>
     {isOnline !== undefined && (
       <span

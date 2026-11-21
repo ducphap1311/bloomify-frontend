@@ -23,7 +23,7 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
             const { msg } = getApiError(error);
 
             if (isPlanLimitError(error)) {
-              showUpgradePrompt(msg);
+              if (!mutation.meta?.skipUpgradePrompt) showUpgradePrompt(msg);
               return;
             }
 

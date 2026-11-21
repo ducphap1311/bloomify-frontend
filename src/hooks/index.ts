@@ -34,8 +34,11 @@ import useTypingSignal from "./useTypingSignal";
 import useMarkChatRead from "./useMarkChatRead";
 import useIsDocumentVisible from "./useIsDocumentVisible";
 import useSignInWithGoogle from "./useSignInWithGoogle";
+import useAssistantScroll from "./useAssistantScroll";
+import useSmoothText from "./useSmoothText";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 import { useChat } from "@/contexts/ChatProvider";
+import { useAssistant } from "@/contexts/AssistantProvider";
 
 export {
   useAddLikedSongs,
@@ -75,5 +78,8 @@ export {
   useTypingSignal,
   useMarkChatRead,
   useIsDocumentVisible,
-  useSignInWithGoogle
+  useSignInWithGoogle,
+  useAssistant,
+  useAssistantScroll,
+  useSmoothText
 };
