@@ -32,6 +32,9 @@ export class ApiResponseError extends Error {
   }
 }
 
+export const createNetworkError = () =>
+  new ApiResponseError({ msg: OFFLINE_MESSAGE });
+
 export const createApiResponseError = async (response: Response) => {
   const data: Partial<IApiError> = await response.json().catch(() => ({}));
 

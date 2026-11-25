@@ -7,7 +7,11 @@ import type {
 } from "@/types/Assistant";
 // others
 import CONSTANTS from "@/constants";
-import { ApiResponseError, createApiResponseError } from "@/lib/errors";
+import {
+  ApiResponseError,
+  createApiResponseError,
+  createNetworkError
+} from "@/lib/errors";
 import {
   getAccessToken,
   notifyUnauthorized,
@@ -23,15 +27,23 @@ interface IStreamEventData {
   msg?: string;
 }
 
-const postQuestion = (question: string, token: string | null) =>
-  fetch(`${process.env.NEXT_PUBLIC_API_URL}${ASSISTANT_ASK_STREAM}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token && { Authorization: `Bearer ${token}` })
-    },
-    body: JSON.stringify({ question } satisfies IAskAssistantInput)
-  });
+const postQuestion = async (question: string, token: string | null) => {
+  try {
+    return await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}${ASSISTANT_ASK_STREAM}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token && { Authorization: `Bearer ${token}` })
+        },
+        body: JSON.stringify({ question } satisfies IAskAssistantInput)
+      }
+    );
+  } catch {
+    throw createNetworkError();
+  }
+};
 
 const postWithFreshToken = async (question: string) => {
   const response = await postQuestion(question, getAccessToken());

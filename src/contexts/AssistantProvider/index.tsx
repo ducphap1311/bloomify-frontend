@@ -37,6 +37,9 @@ const { ASSISTANT_MESSAGES } = CONSTANTS.ENDPOINTS;
 const MESSAGES_QUERY_KEY = [ASSISTANT_MESSAGES];
 const NO_MESSAGES: IAssistantMessage[] = [];
 
+const hasUnsyncedMessages = (messages: IAssistantMessage[] = []) =>
+  messages.some((message) => message.status !== "sent");
+
 interface IAskQuestionVariables extends IAskAssistantInput {
   questionId: string;
   answerId: string;
@@ -80,7 +83,12 @@ export const AssistantProvider = ({
       return data.messages.map(toAssistantMessage);
     },
     enabled: isChatOpen && activeTab === "assistant",
-    staleTime: Infinity,
+    staleTime: (query) =>
+      queryClient.isMutating({ mutationKey: MESSAGES_QUERY_KEY }) > 0 ||
+      hasUnsyncedMessages(query.state.data)
+        ? Infinity
+        : 0,
+    refetchOnWindowFocus: true,
     retry: false
   });
 
@@ -138,6 +146,8 @@ export const AssistantProvider = ({
         if (bufferedAnswerText) flushBufferedAnswerText();
       }
     },
+    mutationKey: MESSAGES_QUERY_KEY,
+    networkMode: "always",
     meta: { skipGlobalToast: true, skipUpgradePrompt: true },
     retry: 0,
 
@@ -167,6 +177,7 @@ export const AssistantProvider = ({
   });
 
   const clearConversationMutation = useMutation({
+    mutationKey: MESSAGES_QUERY_KEY,
     mutationFn: () => axiosClient.delete(ASSISTANT_MESSAGES),
     retry: 0,
 
@@ -190,7 +201,7 @@ export const AssistantProvider = ({
   const { mutate: mutateClearConversation, isPending: isClearingConversation } =
     clearConversationMutation;
   const canAskQuestion =
-    messagesQuery.isSuccess && !isAnswering && !isClearingConversation;
+    messagesQuery.data !== undefined && !isAnswering && !isClearingConversation;
 
   const askQuestion = useCallback(
     (text: string) => {
@@ -207,6 +218,7 @@ export const AssistantProvider = ({
         "",
         "streaming"
       );
+      void queryClient.cancelQueries({ queryKey: MESSAGES_QUERY_KEY });
       updateMessages((messages) => [
         ...messages,
         questionMessage,
@@ -218,7 +230,7 @@ export const AssistantProvider = ({
         answerId: answerMessage.id
       });
     },
-    [canAskQuestion, mutateAskQuestion, updateMessages]
+    [canAskQuestion, mutateAskQuestion, queryClient, updateMessages]
   );
 
   const retryQuestion = useCallback(
@@ -246,7 +258,7 @@ export const AssistantProvider = ({
     () => ({
       messages: messagesQuery.data ?? NO_MESSAGES,
       isLoadingMessages: messagesQuery.isLoading,
-      isMessagesError: messagesQuery.isError,
+      isMessagesError: messagesQuery.isLoadingError,
       messagesError: messagesQuery.error,
       refetchMessages,
       questionDraft,
@@ -261,7 +273,7 @@ export const AssistantProvider = ({
     [
       messagesQuery.data,
       messagesQuery.isLoading,
-      messagesQuery.isError,
+      messagesQuery.isLoadingError,
       messagesQuery.error,
       refetchMessages,
       questionDraft,
