@@ -16,9 +16,11 @@ const BOTTOM_THRESHOLD = 40;
 
 const useChatScroll = (
   listRef: React.RefObject<HTMLDivElement | null>,
-  messages: IChatMessage[]
+  messages: IChatMessage[],
+  isAdminTyping = false
 ) => {
   const [isAtBottom, setIsAtBottom] = useState<boolean>(true);
+  const isAtBottomRef = useRef<boolean>(true);
   const [lastSeenMessageKey, setLastSeenMessageKey] = useState<string | null>(
     null
   );
@@ -46,6 +48,7 @@ const useChatScroll = (
           listElement.clientHeight <=
         BOTTOM_THRESHOLD;
 
+      isAtBottomRef.current = isNowAtBottom;
       setIsAtBottom(isNowAtBottom);
 
       const newestMessage = messagesRef.current.at(-1);
@@ -101,6 +104,14 @@ const useChatScroll = (
       clientHeight: listElement.clientHeight
     };
   }, [messages, listRef]);
+
+  useLayoutEffect(() => {
+    const listElement = listRef.current;
+    if (!listElement || !isAdminTyping || !isAtBottomRef.current) return;
+
+    listElement.scrollTo({ top: listElement.scrollHeight, behavior: "smooth" });
+    previousLayoutRef.current.scrollHeight = listElement.scrollHeight;
+  }, [isAdminTyping, listRef]);
 
   const scrollToBottom = useCallback(() => {
     const listElement = listRef.current;

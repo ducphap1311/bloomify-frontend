@@ -36,7 +36,8 @@ const ChatMessageList = () => {
   const { retry } = useSendChatMessage();
   const { isAtBottom, unseenCount, scrollToBottom } = useChatScroll(
     listRef,
-    messages
+    messages,
+    isAdminTyping
   );
   const sentinelRef = useInfiniteScroll(
     fetchNextPage,

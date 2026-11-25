@@ -39,7 +39,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 fixed inset-0 isolate z-50 bg-black/10 duration-200 supports-backdrop-filter:backdrop-blur-xs",
+        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 fixed inset-0 isolate z-50 bg-black/30 duration-200",
         className
       )}
       {...props}
@@ -63,7 +63,7 @@ function SheetContent({
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
-          "bg-background data-open:animate-in data-closed:animate-out fixed z-50 flex flex-col gap-4 p-4 text-sm shadow-lg duration-200 outline-none",
+          "bg-background data-open:animate-in data-closed:animate-out fixed z-50 flex flex-col gap-4 p-4 text-sm shadow-lg duration-200 will-change-transform outline-none data-closed:ease-in data-open:ease-out",
           SIDE_CLASSES[side],
           className
         )}
