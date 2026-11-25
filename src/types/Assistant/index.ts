@@ -9,6 +9,7 @@ export interface IAssistantMessage {
   text: string;
   createdAt: string;
   status: TAssistantMessageStatus;
+  isLocalOnly?: boolean;
 }
 
 export interface IAssistantServerMessage {

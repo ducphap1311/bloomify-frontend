@@ -62,6 +62,14 @@ const postWithFreshToken = async (question: string) => {
   return postQuestion(question, token);
 };
 
+const readStreamMessage = async <T>(reader: ReadableStreamDefaultReader<T>) => {
+  try {
+    return await reader.read();
+  } catch {
+    throw createNetworkError();
+  }
+};
+
 const parseEventData = (data: string) =>
   (data ? JSON.parse(data) : {}) as IStreamEventData;
 
@@ -84,7 +92,7 @@ export const askAssistantStream = async (
     .getReader();
 
   for (;;) {
-    const { value: message, done } = await reader.read();
+    const { value: message, done } = await readStreamMessage(reader);
     if (done) break;
 
     const { event } = message;

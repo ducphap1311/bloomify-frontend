@@ -60,7 +60,7 @@ const AssistantMessageList = () => {
 
   return (
     <div className="relative min-h-0 flex-1">
-      <div ref={listRef} className="h-full overflow-y-auto p-3">
+      <div ref={listRef} className="relative h-full overflow-y-auto p-3">
         <div ref={contentRef} className="flex min-h-full flex-col gap-3">
           {renderConversation()}
         </div>

@@ -38,7 +38,7 @@ const MESSAGES_QUERY_KEY = [ASSISTANT_MESSAGES];
 const NO_MESSAGES: IAssistantMessage[] = [];
 
 const hasUnsyncedMessages = (messages: IAssistantMessage[] = []) =>
-  messages.some((message) => message.status !== "sent");
+  messages.some((message) => message.status !== "sent" || message.isLocalOnly);
 
 interface IAskQuestionVariables extends IAskAssistantInput {
   questionId: string;
@@ -151,9 +151,15 @@ export const AssistantProvider = ({
     meta: { skipGlobalToast: true, skipUpgradePrompt: true },
     retry: 0,
 
-    onSuccess: ({ answer }, { questionId, answerId }) => {
-      updateMessage(questionId, () => ({ status: "sent" }));
-      updateMessage(answerId, () => ({ text: answer, status: "sent" }));
+    onSuccess: ({ event, answer }, { questionId, answerId }) => {
+      const isLocalOnly = event === "refusal";
+
+      updateMessage(questionId, () => ({ status: "sent", isLocalOnly }));
+      updateMessage(answerId, () => ({
+        text: answer,
+        status: "sent",
+        isLocalOnly
+      }));
     },
     onError: (error, { questionId, answerId, question }) => {
       removeMessage(answerId);
@@ -179,6 +185,7 @@ export const AssistantProvider = ({
   const clearConversationMutation = useMutation({
     mutationKey: MESSAGES_QUERY_KEY,
     mutationFn: () => axiosClient.delete(ASSISTANT_MESSAGES),
+    networkMode: "always",
     retry: 0,
 
     onMutate: async () => {
