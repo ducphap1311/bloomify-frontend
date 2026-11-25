@@ -25,7 +25,11 @@ const ChatWidget = () => {
 
   return (
     <AssistantProvider>
-      <div ref={layerRef} className="pointer-events-none absolute inset-0 z-40">
+      <div
+        ref={layerRef}
+        data-chat-widget
+        className="pointer-events-none absolute inset-0 z-40"
+      >
         <Dialog
           open={isChatOpen}
           onOpenChange={handleOpenChange}

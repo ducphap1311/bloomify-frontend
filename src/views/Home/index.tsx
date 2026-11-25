@@ -4,6 +4,8 @@ import { SITE_NAME, SITE_TAGLINE } from "@/constants/seo";
 import HomeGreeting from "./mains/HomeGreeting";
 import ContinueListening from "./mains/ContinueListening";
 import RecentlyPlayed from "./mains/RecentlyPlayed";
+import HomeAbout from "./mains/HomeAbout";
+import HideWhenAuthenticated from "@/wrappers/HideWhenAuthenticated";
 
 const Home = () => {
   return (
@@ -12,6 +14,9 @@ const Home = () => {
       <HomeGreeting />
       <ContinueListening />
       <RecentlyPlayed />
+      <HideWhenAuthenticated>
+        <HomeAbout />
+      </HideWhenAuthenticated>
     </div>
   );
 };

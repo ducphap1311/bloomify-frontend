@@ -2,6 +2,8 @@ export const SITE_NAME = "Bloomify";
 
 export const SITE_TAGLINE = "Your music, all in one place";
 
+export const SITE_HOME_TITLE = `${SITE_NAME} - Music streaming`;
+
 export const SITE_DESCRIPTION =
   "Stream millions of songs, build playlists, and keep every track you love in one place with Bloomify.";
 
