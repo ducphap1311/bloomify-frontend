@@ -4,7 +4,12 @@ import type { IPricingPlan, TBillingCycle } from "@/types/Pricing";
 export const FREE_LIMITS = {
   PLAYLISTS: 5,
   SONGS_PER_PLAYLIST: 50,
-  LIKED_SONGS: 100
+  LIKED_SONGS: 100,
+  ASSISTANT_QUESTIONS_PER_DAY: 10
+};
+
+export const PREMIUM_LIMITS = {
+  ASSISTANT_QUESTIONS_PER_DAY: 50
 };
 
 export const YEARLY_DISCOUNT_LABEL = "Save 17%";
@@ -28,7 +33,8 @@ export const PRICING_PLANS: IPricingPlan[] = [
       "Unlimited listening, search and playback controls",
       `Up to ${FREE_LIMITS.PLAYLISTS} playlists`,
       `Up to ${FREE_LIMITS.SONGS_PER_PLAYLIST} songs in each playlist`,
-      `Up to ${FREE_LIMITS.LIKED_SONGS} liked songs`
+      `Up to ${FREE_LIMITS.LIKED_SONGS} liked songs`,
+      `${FREE_LIMITS.ASSISTANT_QUESTIONS_PER_DAY} AI Assistant questions a day`
     ]
   },
   {
@@ -42,7 +48,8 @@ export const PRICING_PLANS: IPricingPlan[] = [
       "Everything in Free",
       "Unlimited playlists",
       "Unlimited songs in each playlist",
-      "Unlimited liked songs"
+      "Unlimited liked songs",
+      `${PREMIUM_LIMITS.ASSISTANT_QUESTIONS_PER_DAY} AI Assistant questions a day`
     ]
   }
 ];
