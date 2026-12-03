@@ -1,7 +1,9 @@
 // types
 import type {
+  IAssistantAction,
   IAssistantMessage,
   IAssistantServerMessage,
+  IAssistantToolStep,
   TAssistantRole
 } from "@/types/Assistant";
 // dataSources
@@ -13,11 +15,44 @@ export const ASSISTANT = {
 };
 
 export const ASSISTANT_SUGGESTED_QUESTIONS = [
-  "How many playlists can I create on the Free plan?",
+  "Make me a chill playlist for a rainy day",
+  "Build a workout playlist with 15 upbeat songs",
   "What do I get with Premium?",
-  "How do I cancel my Premium subscription?",
-  "How do I change my password?"
+  "How do I cancel my Premium subscription?"
 ];
+
+export const ASSISTANT_INTERRUPTED_REPLY =
+  "I made the change below, but I could not finish my reply.";
+
+const ASSISTANT_TOOL_LABELS: Record<string, string> = {
+  search_songs: "Searching for songs",
+  list_playlists: "Checking your playlists",
+  create_playlist: "Creating the playlist",
+  add_songs_to_playlist: "Adding songs to the playlist"
+};
+
+export const getAssistantToolLabel = (name: string) =>
+  ASSISTANT_TOOL_LABELS[name] ?? "Working on it";
+
+export const upsertAssistantToolStep = (
+  steps: IAssistantToolStep[] = [],
+  step: IAssistantToolStep
+) =>
+  steps.some(({ id }) => id === step.id)
+    ? steps.map((current) => (current.id === step.id ? step : current))
+    : [...steps, step];
+
+const formatSongCount = (count: number) =>
+  `${count} ${count === 1 ? "song" : "songs"}`;
+
+export const getAssistantActionSummary = ({
+  type,
+  songCount,
+  added
+}: IAssistantAction) =>
+  type === "songs_added" && added
+    ? `${formatSongCount(added)} added · ${songCount} in total`
+    : `Playlist · ${formatSongCount(songCount)}`;
 
 export const createAssistantMessage = (
   role: TAssistantRole,
@@ -35,13 +70,15 @@ export const toAssistantMessage = ({
   _id,
   role,
   content,
-  createdAt
+  createdAt,
+  actions
 }: IAssistantServerMessage): IAssistantMessage => ({
   id: _id,
   role,
   text: content,
   createdAt,
-  status: "sent"
+  status: "sent",
+  actions
 });
 
 const countMatches = (text: string, pattern: RegExp) =>

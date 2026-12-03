@@ -19,7 +19,7 @@ const AssistantEmptyState = ({
     <div className="flex flex-col gap-1">
       <p className="font-medium">Hi 👋 I&apos;m {ASSISTANT.name}</p>
       <p className="text-muted-foreground text-sm">
-        Ask me about plans, billing, playlists or your account.
+        Ask me about Bloomify, or let me build a playlist for you.
       </p>
     </div>
     <div className="flex flex-wrap justify-center gap-2">

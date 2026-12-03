@@ -20,10 +20,12 @@ import type { SetState } from "@/types/common";
 import { useChat } from "@/contexts/ChatProvider";
 // dataSources
 import {
+  ASSISTANT_INTERRUPTED_REPLY,
   createAssistantMessage,
   getAssistantQuotaResetTime,
   getAssistantRetryHint,
-  toAssistantMessage
+  toAssistantMessage,
+  upsertAssistantToolStep
 } from "@/dataSources/Assistant";
 // others
 import CONSTANTS from "@/constants";
@@ -32,7 +34,7 @@ import { showUpgradePrompt } from "@/lib/utils";
 import { askAssistantStream } from "@/services/assistant/askStream";
 import axiosClient from "@/services/axios";
 
-const { ASSISTANT_MESSAGES } = CONSTANTS.ENDPOINTS;
+const { ASSISTANT_MESSAGES, PLAYLISTS } = CONSTANTS.ENDPOINTS;
 
 const MESSAGES_QUERY_KEY = [ASSISTANT_MESSAGES];
 const NO_MESSAGES: IAssistantMessage[] = [];
@@ -139,6 +141,16 @@ export const AssistantProvider = ({
           onDelta: (text) => {
             bufferedAnswerText += text;
             flushFrameId ??= requestAnimationFrame(flushBufferedAnswerText);
+          },
+          onTool: (step) =>
+            updateMessage(answerId, (answer) => ({
+              steps: upsertAssistantToolStep(answer.steps, step)
+            })),
+          onAction: (action) => {
+            updateMessage(answerId, (answer) => ({
+              actions: [...(answer.actions ?? []), action]
+            }));
+            void queryClient.invalidateQueries({ queryKey: [PLAYLISTS] });
           }
         });
       } finally {
@@ -151,20 +163,40 @@ export const AssistantProvider = ({
     meta: { skipGlobalToast: true, skipUpgradePrompt: true },
     retry: 0,
 
-    onSuccess: ({ event, answer }, { questionId, answerId }) => {
+    onSuccess: ({ event, answer, actions }, { questionId, answerId }) => {
       const isLocalOnly = event === "refusal";
 
       updateMessage(questionId, () => ({ status: "sent", isLocalOnly }));
       updateMessage(answerId, () => ({
         text: answer,
         status: "sent",
-        isLocalOnly
+        isLocalOnly,
+        steps: undefined,
+        actions
       }));
     },
     onError: (error, { questionId, answerId, question }) => {
-      removeMessage(answerId);
-
       const { msg, status, retryAfterSeconds } = getApiError(error);
+      const hasChangedLibrary = queryClient
+        .getQueryData<IAssistantMessage[]>(MESSAGES_QUERY_KEY)
+        ?.some((message) => message.id === answerId && message.actions?.length);
+
+      if (hasChangedLibrary) {
+        updateMessage(questionId, () => ({
+          status: "sent",
+          isLocalOnly: true
+        }));
+        updateMessage(answerId, (answer) => ({
+          text: answer.text || ASSISTANT_INTERRUPTED_REPLY,
+          status: "sent",
+          isLocalOnly: true,
+          steps: undefined
+        }));
+        toast.error(msg);
+        return;
+      }
+
+      removeMessage(answerId);
 
       if (isPlanLimitError(error)) {
         removeMessage(questionId);

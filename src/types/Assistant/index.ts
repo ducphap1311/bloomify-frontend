@@ -3,6 +3,24 @@ export type TAssistantRole = "user" | "assistant";
 export type TAssistantMessageStatus =
   "pending" | "streaming" | "sent" | "failed";
 
+export type TAssistantToolStatus = "running" | "done" | "failed";
+
+export interface IAssistantToolStep {
+  id: string;
+  name: string;
+  status: TAssistantToolStatus;
+}
+
+export type TAssistantActionType = "playlist_created" | "songs_added";
+
+export interface IAssistantAction {
+  type: TAssistantActionType;
+  playlistId: string;
+  name: string;
+  songCount: number;
+  added?: number;
+}
+
 export interface IAssistantMessage {
   id: string;
   role: TAssistantRole;
@@ -10,6 +28,8 @@ export interface IAssistantMessage {
   createdAt: string;
   status: TAssistantMessageStatus;
   isLocalOnly?: boolean;
+  steps?: IAssistantToolStep[];
+  actions?: IAssistantAction[];
 }
 
 export interface IAssistantServerMessage {
@@ -17,6 +37,7 @@ export interface IAssistantServerMessage {
   role: TAssistantRole;
   content: string;
   createdAt: string;
+  actions?: IAssistantAction[];
 }
 
 export interface IAssistantMessagesResponse {
@@ -30,4 +51,11 @@ export interface IAskAssistantInput {
 export interface IAssistantStreamResult {
   event: "done" | "refusal";
   answer: string;
+  actions?: IAssistantAction[];
+}
+
+export interface IAssistantStreamHandlers {
+  onDelta: (text: string) => void;
+  onTool: (step: IAssistantToolStep) => void;
+  onAction: (action: IAssistantAction) => void;
 }

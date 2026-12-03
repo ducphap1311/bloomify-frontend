@@ -6,7 +6,6 @@ import AssistantEmptyState from "../../components/AssistantEmptyState";
 import AssistantMessageRow from "../../components/AssistantMessageRow";
 import ChatMessageSkeleton from "../../components/ChatMessageSkeleton";
 import ChatMessagesError from "../../components/ChatMessagesError";
-import ChatTypingIndicator from "../../components/ChatTypingIndicator";
 // hooks
 import { useAssistant, useAssistantScroll } from "@/hooks";
 
@@ -42,18 +41,14 @@ const AssistantMessageList = () => {
 
     return (
       <div role="log" className="flex flex-col gap-3">
-        {messages.map((message) =>
-          message.status === "streaming" && !message.text ? (
-            <ChatTypingIndicator key={message.id} variant="assistant" />
-          ) : (
-            <AssistantMessageRow
-              key={message.id}
-              message={message}
-              canRetryQuestion={canAskQuestion}
-              onRetryQuestion={retryQuestion}
-            />
-          )
-        )}
+        {messages.map((message) => (
+          <AssistantMessageRow
+            key={message.id}
+            message={message}
+            canRetryQuestion={canAskQuestion}
+            onRetryQuestion={retryQuestion}
+          />
+        ))}
       </div>
     );
   };

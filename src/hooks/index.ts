@@ -35,6 +35,7 @@ import useMarkChatRead from "./useMarkChatRead";
 import useIsDocumentVisible from "./useIsDocumentVisible";
 import useSignInWithGoogle from "./useSignInWithGoogle";
 import useAssistantScroll from "./useAssistantScroll";
+import usePlayPlaylist from "./usePlayPlaylist";
 import useSmoothText from "./useSmoothText";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 import { useChat } from "@/contexts/ChatProvider";
@@ -81,5 +82,6 @@ export {
   useSignInWithGoogle,
   useAssistant,
   useAssistantScroll,
+  usePlayPlaylist,
   useSmoothText
 };

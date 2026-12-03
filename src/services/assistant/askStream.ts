@@ -3,7 +3,10 @@ import { EventSourceParserStream } from "eventsource-parser/stream";
 // types
 import type {
   IAskAssistantInput,
-  IAssistantStreamResult
+  IAssistantAction,
+  IAssistantStreamHandlers,
+  IAssistantStreamResult,
+  IAssistantToolStep
 } from "@/types/Assistant";
 // others
 import CONSTANTS from "@/constants";
@@ -25,6 +28,7 @@ interface IStreamEventData {
   text?: string;
   answer?: string;
   msg?: string;
+  actions?: IAssistantAction[];
 }
 
 const postQuestion = async (question: string, token: string | null) => {
@@ -70,12 +74,12 @@ const readStreamMessage = async <T>(reader: ReadableStreamDefaultReader<T>) => {
   }
 };
 
-const parseEventData = (data: string) =>
-  (data ? JSON.parse(data) : {}) as IStreamEventData;
+const parseEventData = <T = IStreamEventData>(data: string): T =>
+  JSON.parse(data || "{}");
 
 export const askAssistantStream = async (
   question: string,
-  { onDelta }: { onDelta: (text: string) => void }
+  { onDelta, onTool, onAction }: IAssistantStreamHandlers
 ): Promise<IAssistantStreamResult> => {
   const response = await postWithFreshToken(question);
   const isEventStream = response.headers
@@ -96,11 +100,21 @@ export const askAssistantStream = async (
     if (done) break;
 
     const { event } = message;
+
+    if (event === "tool") {
+      onTool(parseEventData<IAssistantToolStep>(message.data));
+      continue;
+    }
+    if (event === "action") {
+      onAction(parseEventData<IAssistantAction>(message.data));
+      continue;
+    }
+
     const data = parseEventData(message.data);
 
     if (event === "delta") onDelta(data.text ?? "");
     if (event === "done" || event === "refusal") {
-      return { event, answer: data.answer ?? "" };
+      return { event, answer: data.answer ?? "", actions: data.actions };
     }
     if (event === "error") throw new ApiResponseError({ msg: data.msg });
   }
