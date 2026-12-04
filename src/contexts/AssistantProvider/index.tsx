@@ -35,6 +35,7 @@ import { askAssistantStream } from "@/services/assistant/askStream";
 import axiosClient from "@/services/axios";
 
 const { ASSISTANT_MESSAGES, PLAYLISTS } = CONSTANTS.ENDPOINTS;
+const { PLAN_LIMIT_REACHED } = CONSTANTS.ERROR_CODES;
 
 const MESSAGES_QUERY_KEY = [ASSISTANT_MESSAGES];
 const NO_MESSAGES: IAssistantMessage[] = [];
@@ -151,6 +152,9 @@ export const AssistantProvider = ({
               actions: [...(answer.actions ?? []), action]
             }));
             void queryClient.invalidateQueries({ queryKey: [PLAYLISTS] });
+          },
+          onLimit: ({ msg, code }) => {
+            if (code === PLAN_LIMIT_REACHED) showUpgradePrompt(msg);
           }
         });
       } finally {

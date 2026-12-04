@@ -16,7 +16,7 @@ export const ASSISTANT = {
 
 export const ASSISTANT_SUGGESTED_QUESTIONS = [
   "Make me a chill playlist for a rainy day",
-  "Build a workout playlist with 15 upbeat songs",
+  "Build a playlist of songs I might like",
   "What do I get with Premium?",
   "How do I cancel my Premium subscription?"
 ];
@@ -28,7 +28,10 @@ const ASSISTANT_TOOL_LABELS: Record<string, string> = {
   search_songs: "Searching for songs",
   list_playlists: "Checking your playlists",
   create_playlist: "Creating the playlist",
-  add_songs_to_playlist: "Adding songs to the playlist"
+  add_songs_to_playlist: "Adding songs to the playlist",
+  get_listening_profile: "Looking at what you listen to",
+  get_playlist_songs: "Looking at the playlist",
+  remove_songs_from_playlist: "Removing songs from the playlist"
 };
 
 export const getAssistantToolLabel = (name: string) =>
@@ -48,11 +51,18 @@ const formatSongCount = (count: number) =>
 export const getAssistantActionSummary = ({
   type,
   songCount,
-  added
-}: IAssistantAction) =>
-  type === "songs_added" && added
-    ? `${formatSongCount(added)} added · ${songCount} in total`
-    : `Playlist · ${formatSongCount(songCount)}`;
+  added,
+  removed
+}: IAssistantAction) => {
+  if (type === "songs_added" && added) {
+    return `${formatSongCount(added)} added · ${songCount} in total`;
+  }
+  if (type === "songs_removed" && removed) {
+    return `${formatSongCount(removed)} removed · ${songCount} left`;
+  }
+
+  return `Playlist · ${formatSongCount(songCount)}`;
+};
 
 export const createAssistantMessage = (
   role: TAssistantRole,

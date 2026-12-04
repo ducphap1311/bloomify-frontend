@@ -11,7 +11,8 @@ export interface IAssistantToolStep {
   status: TAssistantToolStatus;
 }
 
-export type TAssistantActionType = "playlist_created" | "songs_added";
+export type TAssistantActionType =
+  "playlist_created" | "songs_added" | "songs_removed";
 
 export interface IAssistantAction {
   type: TAssistantActionType;
@@ -19,6 +20,7 @@ export interface IAssistantAction {
   name: string;
   songCount: number;
   added?: number;
+  removed?: number;
 }
 
 export interface IAssistantMessage {
@@ -54,8 +56,14 @@ export interface IAssistantStreamResult {
   actions?: IAssistantAction[];
 }
 
+export interface IAssistantLimit {
+  msg: string;
+  code?: string;
+}
+
 export interface IAssistantStreamHandlers {
   onDelta: (text: string) => void;
   onTool: (step: IAssistantToolStep) => void;
   onAction: (action: IAssistantAction) => void;
+  onLimit: (limit: IAssistantLimit) => void;
 }

@@ -16,7 +16,7 @@ This repository is the frontend. The API lives in [bloomify-backend](https://git
 - **Accounts:** sign up with email or Google, reset a forgotten password with an emailed code, upload an avatar and manage your profile.
 - **Plans:** Free and Premium plans, with checkout and subscription management through Stripe.
 - **Support chat:** realtime chat with the Bloomify team.
-- **AI Assistant:** streamed answers to questions about plans, billing, playlists and your account, right inside the chat widget.
+- **AI Assistant:** streamed answers to questions about plans, billing, playlists and your account, right inside the chat widget. Ask it for a playlist and it builds one, shows what it is doing, and puts the result in the chat as a card you can play.
 - **Everywhere:** responsive layout from phone to desktop, with light and dark themes.
 
 ## Tech stack

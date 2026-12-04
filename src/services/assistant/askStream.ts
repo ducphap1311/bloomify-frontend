@@ -4,6 +4,7 @@ import { EventSourceParserStream } from "eventsource-parser/stream";
 import type {
   IAskAssistantInput,
   IAssistantAction,
+  IAssistantLimit,
   IAssistantStreamHandlers,
   IAssistantStreamResult,
   IAssistantToolStep
@@ -79,7 +80,7 @@ const parseEventData = <T = IStreamEventData>(data: string): T =>
 
 export const askAssistantStream = async (
   question: string,
-  { onDelta, onTool, onAction }: IAssistantStreamHandlers
+  { onDelta, onTool, onAction, onLimit }: IAssistantStreamHandlers
 ): Promise<IAssistantStreamResult> => {
   const response = await postWithFreshToken(question);
   const isEventStream = response.headers
@@ -107,6 +108,10 @@ export const askAssistantStream = async (
     }
     if (event === "action") {
       onAction(parseEventData<IAssistantAction>(message.data));
+      continue;
+    }
+    if (event === "limit") {
+      onLimit(parseEventData<IAssistantLimit>(message.data));
       continue;
     }
 
