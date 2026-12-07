@@ -11,7 +11,7 @@ import { useLikedSongs, usePlaylists } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
 
-const { ROUTES } = CONSTANTS;
+const { LIKED_QUEUE_ID, ROUTES } = CONSTANTS;
 const MAX_PLAYLISTS = 2;
 
 const ContinueListening = () => {
@@ -36,6 +36,7 @@ const ContinueListening = () => {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         <ContinueCard
           href={ROUTES.LIKED_SONGS}
+          queueId={LIKED_QUEUE_ID}
           title="Liked Songs"
           subtitle={
             likedSongs.length
@@ -53,6 +54,7 @@ const ContinueListening = () => {
               <ContinueCard
                 key={playlist._id}
                 href={`/playlists/${playlist._id}`}
+                queueId={playlist._id}
                 title={playlist.name}
                 subtitle={
                   playlist.description ||

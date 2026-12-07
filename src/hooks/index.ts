@@ -7,6 +7,8 @@ import useLikedSongs from "./useLikedSongs";
 import useSearchSongs from "./useSearchSongs";
 import useSignOut from "./useSignOut";
 import useCreatePlaylist from "./useCreatePlaylist";
+import useRenamePlaylist from "./useRenamePlaylist";
+import useDeletePlaylist from "./useDeletePlaylist";
 import usePlaylists from "./usePlaylists";
 import useAddSongToPlaylist from "./useAddSongToPlaylist";
 import { usePlayer } from "@/contexts/PlayerProvider";
@@ -36,6 +38,7 @@ import useIsDocumentVisible from "./useIsDocumentVisible";
 import useSignInWithGoogle from "./useSignInWithGoogle";
 import useAssistantScroll from "./useAssistantScroll";
 import usePlayPlaylist from "./usePlayPlaylist";
+import useQueuePlayback from "./useQueuePlayback";
 import useSmoothText from "./useSmoothText";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
 import { useChat } from "@/contexts/ChatProvider";
@@ -53,6 +56,8 @@ export {
   useSearchSongs,
   useSignOut,
   useCreatePlaylist,
+  useRenamePlaylist,
+  useDeletePlaylist,
   usePlaylists,
   useAddSongToPlaylist,
   useQueue,
@@ -83,5 +88,6 @@ export {
   useAssistant,
   useAssistantScroll,
   usePlayPlaylist,
+  useQueuePlayback,
   useSmoothText
 };

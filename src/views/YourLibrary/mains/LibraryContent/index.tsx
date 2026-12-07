@@ -11,7 +11,8 @@ import { useLikedSongs, usePlaylists, useQueryParam } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
 
-const { LIKED_SONGS } = CONSTANTS.ROUTES;
+const { LIKED_QUEUE_ID, ROUTES } = CONSTANTS;
+const { LIKED_SONGS } = ROUTES;
 
 const LibraryContent = () => {
   const [tab, setTab] = useQueryParam<TLibraryTab>(
@@ -24,7 +25,7 @@ const LibraryContent = () => {
   const { data: playlists = [], isLoading, isError, refetch } = usePlaylists();
 
   const likedItem: ILibraryItem = {
-    id: "liked",
+    id: LIKED_QUEUE_ID,
     title: "Liked Songs",
     subtitle: `${likedSongs.length} songs · Liked`,
     href: LIKED_SONGS,

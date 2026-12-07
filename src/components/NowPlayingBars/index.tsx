@@ -8,7 +8,7 @@ const BARS = [
   ""
 ];
 
-const NowPlayingBars = () => {
+const NowPlayingBars = ({ paused = false }: { paused?: boolean }) => {
   return (
     <div className="flex h-4 items-end gap-0.5">
       {BARS.map((delay, index) => (
@@ -16,7 +16,8 @@ const NowPlayingBars = () => {
           key={index}
           className={cn(
             "h-full w-0.75 origin-bottom animate-[equalize_0.9s_ease-in-out_infinite] rounded-full bg-white",
-            delay
+            delay,
+            paused && "paused"
           )}
         />
       ))}

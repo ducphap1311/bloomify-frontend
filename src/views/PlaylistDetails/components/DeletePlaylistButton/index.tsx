@@ -3,10 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 // components
-import CustomConfirmDialog from "@/components/CustomConfirmDialog";
+import DeletePlaylistDialog from "@/components/DeletePlaylistDialog";
 import DeletePlaylistTrigger from "../DeletePlaylistTrigger";
-// hooks
-import useDeletePlaylist from "../../hooks/useDeletePlaylist";
 // others
 import CONSTANTS from "@/constants";
 
@@ -21,27 +19,15 @@ const DeletePlaylistButton = ({
 }) => {
   const [open, setOpen] = useState<boolean>(false);
   const router = useRouter();
-  const { mutate: deletePlaylist, isPending } = useDeletePlaylist();
-
-  const handleDelete = () => {
-    deletePlaylist(playlistId, {
-      onSuccess: () => {
-        setOpen(false);
-        router.replace(LIBRARY);
-      }
-    });
-  };
 
   return (
-    <CustomConfirmDialog
+    <DeletePlaylistDialog
       open={open}
       onOpenChange={setOpen}
       trigger={<DeletePlaylistTrigger />}
-      title={<>Delete &ldquo;{playlistName}&rdquo;?</>}
-      description="This playlist will be permanently deleted."
-      confirmLabel="Delete"
-      isPending={isPending}
-      onConfirm={handleDelete}
+      playlistId={playlistId}
+      playlistName={playlistName}
+      onDeleted={() => router.replace(LIBRARY)}
     />
   );
 };
