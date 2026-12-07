@@ -5,15 +5,22 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useRef
+  useRef,
+  useState
 } from "react";
 // types
 import type { ISong, SetState } from "@/types/common";
+import type {
+  IPlayerPosition,
+  IPlayerProgress,
+  IQueueSnapshot
+} from "@/types/Player";
 // components
 import { PlayerProgressProvider } from "@/contexts/PlayerProgressProvider";
 // hooks
 import {
   useAddHistory,
+  usePlayerPersistence,
   useQueue,
   useRepeat,
   useVolume,
@@ -53,19 +60,23 @@ interface PlayerContextValue {
 export const PlayerContext = createContext<PlayerContextValue | null>(null);
 
 export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
-  const queueControls = useQueue();
+  const { originalQueue, restoreQueue, ...queueControls } = useQueue();
   const repeat = useRepeat();
-  const { playerRef, isPlaying, togglePlay, isPlayerReady } = useYouTubePlayer({
-    videoId: queueControls.currentTrack?.videoId,
-    onEnded: (player) => {
-      if (repeat.isRepeatRef.current) {
-        player.seekTo(0, true);
-        player.playVideo();
-      } else {
-        queueControls.playNext();
+  const [savedProgress, setSavedProgress] = useState<IPlayerProgress | null>(
+    null
+  );
+  const { playerRef, isPlaying, togglePlay, isPlayerReady, cueWithoutPlaying } =
+    useYouTubePlayer({
+      videoId: queueControls.currentTrack?.videoId,
+      onEnded: (player) => {
+        if (repeat.isRepeatRef.current) {
+          player.seekTo(0, true);
+          player.playVideo();
+        } else {
+          queueControls.playNext();
+        }
       }
-    }
-  });
+    });
   const { volume, changeVolume } = useVolume(playerRef, isPlayerReady);
   const { mutate: addHistory } = useAddHistory();
   const lastRecordedVideoIdRef = useRef<string | null>(null);
@@ -103,6 +114,30 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
     lastRecordedVideoIdRef.current = null;
   }, []);
 
+  const restorePlayer = (
+    snapshot: IQueueSnapshot,
+    position: IPlayerPosition | null
+  ) => {
+    const { videoId } = snapshot.currentTrack;
+
+    cueWithoutPlaying(videoId, position?.currentTime ?? 0);
+    restoreQueue(snapshot);
+    lastRecordedVideoIdRef.current = videoId;
+    setSavedProgress(position);
+  };
+
+  usePlayerPersistence({
+    queue: queueControls.queue,
+    originalQueue,
+    currentSongIndex: queueControls.currentSongIndex,
+    currentTrack: queueControls.currentTrack,
+    currentQueueId: queueControls.currentQueueId,
+    isShuffle: queueControls.isShuffle,
+    playerRef,
+    isPlaying,
+    onRestore: restorePlayer
+  });
+
   useEffect(() => {
     const track = queueControls.currentTrack;
     if (!isPlaying || !track) return;
@@ -128,7 +163,11 @@ export const PlayerProvider = ({ children }: { children: React.ReactNode }) => {
         seekTo
       }}
     >
-      <PlayerProgressProvider playerRef={playerRef} isPlaying={isPlaying}>
+      <PlayerProgressProvider
+        playerRef={playerRef}
+        isPlaying={isPlaying}
+        savedProgress={savedProgress}
+      >
         {children}
       </PlayerProgressProvider>
     </PlayerContext.Provider>

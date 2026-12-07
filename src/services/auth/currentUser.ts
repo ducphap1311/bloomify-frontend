@@ -6,12 +6,14 @@ import type { TPlan } from "@/types/Billing";
 import { getAccessToken } from "./tokenManager";
 
 interface ITokenPayload {
+  sub?: string;
   email: string;
   username?: string;
   plan?: TPlan;
 }
 
 export interface ICurrentUser {
+  id: string;
   email: string;
   displayName: string;
   plan: TPlan;
@@ -20,9 +22,10 @@ export interface ICurrentUser {
 const decodeUser = (token: string): ICurrentUser | null => {
   try {
     const payload = jwtDecode<ITokenPayload>(token);
-    if (!payload.email) return null;
+    if (!payload.email || !payload.sub) return null;
 
     return {
+      id: payload.sub,
       email: payload.email,
       displayName: payload.username || payload.email,
       plan: payload.plan ?? "free"

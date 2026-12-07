@@ -16,6 +16,10 @@ const useYouTubePlayer = ({
   const [isPlayerReady, setIsPlayerReady] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const onEndedRef = useRef(onEnded);
+  const pendingCueRef = useRef<{
+    videoId: string;
+    startSeconds: number;
+  } | null>(null);
 
   useEffect(() => {
     onEndedRef.current = onEnded;
@@ -59,7 +63,14 @@ const useYouTubePlayer = ({
   }, []);
 
   useEffect(() => {
-    if (isPlayerReady && videoId) {
+    if (!isPlayerReady || !videoId) return;
+
+    const cue = pendingCueRef.current;
+    pendingCueRef.current = null;
+
+    if (cue?.videoId === videoId) {
+      playerRef.current?.cueVideoById(videoId, cue.startSeconds);
+    } else {
       playerRef.current?.loadVideoById(videoId);
     }
   }, [isPlayerReady, videoId]);
@@ -72,7 +83,17 @@ const useYouTubePlayer = ({
     else player.playVideo();
   };
 
-  return { playerRef, isPlayerReady, isPlaying, togglePlay };
+  const cueWithoutPlaying = (videoId: string, startSeconds: number) => {
+    pendingCueRef.current = { videoId, startSeconds };
+  };
+
+  return {
+    playerRef,
+    isPlayerReady,
+    isPlaying,
+    togglePlay,
+    cueWithoutPlaying
+  };
 };
 
 export default useYouTubePlayer;

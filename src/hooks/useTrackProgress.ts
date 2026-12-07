@@ -1,12 +1,15 @@
 // libs
 import { useEffect, useState } from "react";
+// types
+import type { IPlayerProgress } from "@/types/Player";
 
 const useTrackProgress = (
   playerRef: React.RefObject<YT.Player | null>,
-  isPlaying: boolean
+  isPlaying: boolean,
+  savedProgress: IPlayerProgress | null = null
 ) => {
-  const [currentTime, setCurrentTime] = useState<number>(0);
-  const [duration, setDuration] = useState<number>(0);
+  const [currentTime, setCurrentTime] = useState<number | null>(null);
+  const [duration, setDuration] = useState<number | null>(null);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -32,7 +35,11 @@ const useTrackProgress = (
     setCurrentTime(seconds);
   };
 
-  return { currentTime, duration, seek };
+  return {
+    currentTime: currentTime ?? savedProgress?.currentTime ?? 0,
+    duration: duration ?? savedProgress?.duration ?? 0,
+    seek
+  };
 };
 
 export default useTrackProgress;

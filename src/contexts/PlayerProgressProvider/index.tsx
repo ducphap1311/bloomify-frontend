@@ -1,6 +1,8 @@
 "use client";
 // libs
 import { createContext, useContext } from "react";
+// types
+import type { IPlayerProgress } from "@/types/Player";
 // hooks
 import useTrackProgress from "@/hooks/useTrackProgress";
 
@@ -15,13 +17,15 @@ const PlayerProgressContext = createContext<IPlayerProgressValue | null>(null);
 export const PlayerProgressProvider = ({
   playerRef,
   isPlaying,
+  savedProgress,
   children
 }: {
   playerRef: React.RefObject<YT.Player | null>;
   isPlaying: boolean;
+  savedProgress: IPlayerProgress | null;
   children: React.ReactNode;
 }) => {
-  const progress = useTrackProgress(playerRef, isPlaying);
+  const progress = useTrackProgress(playerRef, isPlaying, savedProgress);
 
   return (
     <PlayerProgressContext.Provider value={progress}>

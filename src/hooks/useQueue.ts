@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 // types
 import type { ISong } from "@/types/common";
+import type { IQueueSnapshot } from "@/types/Player";
 // others
 import { shuffle } from "@/lib/utils";
 
@@ -130,10 +131,27 @@ const useQueue = () => {
     setIsShuffle(true);
   };
 
+  const restoreQueue = (snapshot: IQueueSnapshot) => {
+    const {
+      queue: songs,
+      currentSongIndex: index,
+      currentTrack: track
+    } = snapshot;
+
+    isCurrentRemovedRef.current = songs[index]?.videoId !== track.videoId;
+    setQueue(songs);
+    setOriginalQueue(snapshot.originalQueue);
+    setCurrentSongIndex(index);
+    setCurrentTrack(track);
+    setCurrentQueueId(snapshot.currentQueueId);
+    setIsShuffle(snapshot.isShuffle);
+  };
+
   return {
     currentTrack,
     setCurrentTrack,
     queue,
+    originalQueue,
     currentSongIndex,
     currentQueueId,
     isShuffle,
@@ -144,7 +162,8 @@ const useQueue = () => {
     addToQueue,
     reorderQueue,
     toggleShuffle,
-    startShuffled
+    startShuffled,
+    restoreQueue
   };
 };
 

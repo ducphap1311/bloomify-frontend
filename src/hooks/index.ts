@@ -38,6 +38,7 @@ import useIsDocumentVisible from "./useIsDocumentVisible";
 import useSignInWithGoogle from "./useSignInWithGoogle";
 import useAssistantScroll from "./useAssistantScroll";
 import usePlayPlaylist from "./usePlayPlaylist";
+import usePlayerPersistence from "./usePlayerPersistence";
 import useQueuePlayback from "./useQueuePlayback";
 import useSmoothText from "./useSmoothText";
 import { useSearchFocus } from "@/contexts/SearchFocusProvider";
@@ -88,6 +89,7 @@ export {
   useAssistant,
   useAssistantScroll,
   usePlayPlaylist,
+  usePlayerPersistence,
   useQueuePlayback,
   useSmoothText
 };
