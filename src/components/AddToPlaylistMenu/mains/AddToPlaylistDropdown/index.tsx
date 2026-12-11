@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import AddToPlaylistTrigger from "../AddToPlaylistTrigger";
 import SaveToLikedItem from "../SaveToLikedItem";
-import DownloadSongItem from "../DownloadSongItem";
 import AddToPlaylistGroup from "../AddToPlaylistGroup";
 import NewPlaylistItem from "../NewPlaylistItem";
 
@@ -34,7 +33,6 @@ const AddToPlaylistDropdown = ({
       >
         <DropdownMenuGroup>
           <SaveToLikedItem song={song} />
-          <DownloadSongItem song={song} />
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <AddToPlaylistGroup

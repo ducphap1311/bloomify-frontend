@@ -2,9 +2,7 @@ import {
   PLAYER_ELEMENT_ID,
   LIKED_QUEUE_ID,
   PLAYER_STORAGE_KEY,
-  DEFAULT_VOLUME,
-  SONG_WATCH_URL,
-  DOWNLOAD_SERVICE_URL
+  DEFAULT_VOLUME
 } from "./common";
 import ENDPOINTS from "./endpoints";
 import { ERROR_CODES } from "./errorCodes";
@@ -19,9 +17,7 @@ const CONSTANTS = {
   ROUTES,
   LIKED_QUEUE_ID,
   PLAYER_STORAGE_KEY,
-  DEFAULT_VOLUME,
-  SONG_WATCH_URL,
-  DOWNLOAD_SERVICE_URL
+  DEFAULT_VOLUME
 };
 
 export default CONSTANTS;
