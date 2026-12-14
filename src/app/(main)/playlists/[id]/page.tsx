@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import PlaylistDetails from "@/views/PlaylistDetails";
 import PlaylistDetailsSkeleton from "@/views/PlaylistDetails/mains/PlaylistDetailsSkeleton";
 // others
-import { getPlaylistIdFromParam } from "@/lib/playlistPath";
+import { getPlaylistIdFromParam } from "@/lib/utils";
 import createPageMetadata from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({

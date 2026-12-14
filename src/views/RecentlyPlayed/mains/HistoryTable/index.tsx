@@ -1,20 +1,15 @@
 "use client";
-// libs
-import { useState } from "react";
 // components
 import HistoryTableHeader from "../../components/HistoryTableHeader";
 import HistoryToolbar from "../../components/HistoryToolbar";
 import HistoryRowList from "../../components/HistoryRowList";
 import HistoryLoadMore from "../../components/HistoryLoadMore";
 // hooks
-import { useDebounce, useInfiniteScroll } from "@/hooks";
+import { useInfiniteScroll, useSearchQueryParam } from "@/hooks";
 import useInfiniteHistory from "../../hooks/useInfiniteHistory";
 
-const SEARCH_DEBOUNCE_MS = 400;
-
 const HistoryTable = () => {
-  const [query, setQuery] = useState<string>("");
-  const debouncedQuery = useDebounce(query, SEARCH_DEBOUNCE_MS);
+  const { query, setQuery, debouncedQuery } = useSearchQueryParam();
   const {
     data,
     isLoading,

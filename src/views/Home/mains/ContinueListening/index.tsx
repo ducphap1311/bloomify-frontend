@@ -10,7 +10,7 @@ import ContinueCardSkeleton from "../../components/ContinueCardSkeleton";
 import { useLikedSongs, usePlaylists } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
-import { getPlaylistPath } from "@/lib/playlistPath";
+import { getPlaylistPath } from "@/lib/utils";
 
 const { LIKED_QUEUE_ID, ROUTES } = CONSTANTS;
 const MAX_PLAYLISTS = 2;

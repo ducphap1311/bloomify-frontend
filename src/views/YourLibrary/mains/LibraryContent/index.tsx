@@ -10,7 +10,7 @@ import LibraryGrid from "../../components/LibraryGrid";
 import { useLikedSongs, usePlaylists, useQueryParam } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
-import { getPlaylistPath } from "@/lib/playlistPath";
+import { getPlaylistPath } from "@/lib/utils";
 
 const { LIKED_QUEUE_ID, ROUTES } = CONSTANTS;
 const { LIKED_SONGS } = ROUTES;

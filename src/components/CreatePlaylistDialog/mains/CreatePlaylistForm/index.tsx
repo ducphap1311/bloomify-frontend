@@ -12,7 +12,7 @@ import { DialogClose } from "@/components/ui/dialog";
 import { useCreatePlaylist } from "@/hooks";
 // others
 import { isPlanLimitError } from "@/lib/errors";
-import { getPlaylistPath } from "@/lib/playlistPath";
+import { getPlaylistPath } from "@/lib/utils";
 
 const CreatePlaylistForm = ({
   onClose,

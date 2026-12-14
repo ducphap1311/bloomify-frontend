@@ -9,7 +9,7 @@ import { getAssistantActionSummary } from "@/dataSources/Assistant";
 // hooks
 import { usePlayPlaylist } from "@/hooks";
 // others
-import { getPlaylistPath } from "@/lib/playlistPath";
+import { getPlaylistPath } from "@/lib/utils";
 
 const AssistantPlaylistCard = ({ action }: { action: IAssistantAction }) => {
   const { togglePlaylist, isLoading, isPlaylistPlaying } = usePlayPlaylist(
