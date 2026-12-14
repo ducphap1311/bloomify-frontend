@@ -10,6 +10,7 @@ import LibraryGrid from "../../components/LibraryGrid";
 import { useLikedSongs, usePlaylists, useQueryParam } from "@/hooks";
 // others
 import CONSTANTS from "@/constants";
+import { getPlaylistPath } from "@/lib/playlistPath";
 
 const { LIKED_QUEUE_ID, ROUTES } = CONSTANTS;
 const { LIKED_SONGS } = ROUTES;
@@ -39,7 +40,7 @@ const LibraryContent = () => {
     subtitle: `${p.songCount} songs · Playlist`,
     gradient: LIBRARY_GRADIENTS[i % LIBRARY_GRADIENTS.length],
     kind: "playlist",
-    href: `/playlists/${p._id}`
+    href: getPlaylistPath(p)
   }));
 
   const items =

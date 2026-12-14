@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import PlaylistDetails from "@/views/PlaylistDetails";
 import PlaylistDetailsSkeleton from "@/views/PlaylistDetails/mains/PlaylistDetailsSkeleton";
 // others
+import { getPlaylistIdFromParam } from "@/lib/playlistPath";
 import createPageMetadata from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
@@ -23,7 +24,7 @@ const PlaylistDetailsPage = async ({
 
   return (
     <Suspense fallback={<PlaylistDetailsSkeleton />}>
-      <PlaylistDetails id={id} />
+      <PlaylistDetails id={getPlaylistIdFromParam(id)} />
     </Suspense>
   );
 };

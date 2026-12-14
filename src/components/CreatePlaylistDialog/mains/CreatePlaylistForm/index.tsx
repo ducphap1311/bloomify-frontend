@@ -12,6 +12,7 @@ import { DialogClose } from "@/components/ui/dialog";
 import { useCreatePlaylist } from "@/hooks";
 // others
 import { isPlanLimitError } from "@/lib/errors";
+import { getPlaylistPath } from "@/lib/playlistPath";
 
 const CreatePlaylistForm = ({
   onClose,
@@ -36,7 +37,7 @@ const CreatePlaylistForm = ({
           onClose();
 
           onCreated?.(data.playlist);
-          router.push(`/playlists/${data.playlist._id}`);
+          router.push(getPlaylistPath(data.playlist));
         },
         onError: (error) => {
           if (isPlanLimitError(error)) onClose();

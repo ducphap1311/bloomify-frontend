@@ -8,6 +8,8 @@ import type { IAssistantAction } from "@/types/Assistant";
 import { getAssistantActionSummary } from "@/dataSources/Assistant";
 // hooks
 import { usePlayPlaylist } from "@/hooks";
+// others
+import { getPlaylistPath } from "@/lib/playlistPath";
 
 const AssistantPlaylistCard = ({ action }: { action: IAssistantAction }) => {
   const { togglePlaylist, isLoading, isPlaylistPlaying } = usePlayPlaylist(
@@ -30,7 +32,7 @@ const AssistantPlaylistCard = ({ action }: { action: IAssistantAction }) => {
   return (
     <div className="bg-background flex w-64 max-w-full items-center gap-2 rounded-xl border p-2">
       <Link
-        href={`/playlists/${action.playlistId}`}
+        href={getPlaylistPath({ _id: action.playlistId, name: action.name })}
         className="group flex min-w-0 flex-1 items-center gap-2.5"
       >
         <span className="bg-brand-gradient flex size-10 shrink-0 items-center justify-center rounded-lg text-white">
