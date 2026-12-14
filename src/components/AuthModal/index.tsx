@@ -18,6 +18,7 @@ const AuthModal = ({ children }: { children: React.ReactNode }) => {
       <Dialog open onOpenChange={(open) => !open && router.back()}>
         <DialogContent
           showCloseButton={false}
+          finalFocus={false}
           className="w-full border-none bg-transparent p-0 shadow-none ring-0 sm:max-w-md"
         >
           <DialogTitle className="sr-only">Authentication</DialogTitle>
